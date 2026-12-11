@@ -2435,5 +2435,144 @@
       "log": "Log my score",
       "newDate": "Set a new date"
     }
+  },
+  "lp": {
+    "hero": {
+      "eyebrow": "Digital SAT prep",
+      "title": "Your SAT score, planned week by week.",
+      "sub": "Bluebook-style tests, questions written for the digital SAT, and every wrong answer explained.",
+      "primary": "Take the free diagnostic",
+      "secondary": "See how it works",
+      "note": "Free to start. No card needed."
+    },
+    "steps": {
+      "title": "How it works",
+      "items": [
+        {
+          "title": "Take the diagnostic",
+          "body": "A short mixed test shows your score range and every skill's level."
+        },
+        {
+          "title": "Get your plan",
+          "body": "A daily plan to your test date, built from what moves your score most."
+        },
+        {
+          "title": "Practice and test",
+          "body": "Drills, a mistake notebook and full adaptive tests on a test-day screen."
+        }
+      ]
+    },
+    "runner": {
+      "title": "Practice on the screen you'll see on test day.",
+      "body": "Two adaptive modules per section, the same timer, Desmos, the reference sheet, annotate, eliminate and flag.",
+      "callouts": [
+        "Timer with a 5-minute warning",
+        "Desmos and the reference sheet",
+        "Annotate and highlight",
+        "Eliminate answer choices",
+        "Mark for review",
+        "Question navigator"
+      ]
+    },
+    "explain": {
+      "title": "Every answer explained. Every trap named.",
+      "body": "Each explanation gives the idea in one line, the steps, and why each wrong choice is wrong.",
+      "q": "If 3x + 5 = 20, what is the value of 6x?",
+      "choices": [
+        "15",
+        "30",
+        "10",
+        "45"
+      ],
+      "correct": "B",
+      "idea": "Find x first, then double the 3x you already have.",
+      "steps": "3x + 5 = 20, so 3x = 15. Then 6x = 2 × 15 = 30.",
+      "traps": [
+        "A is 15, the value of 3x: the trap of stopping one step early.",
+        "C is 10, the value of 2x: doubling x instead of 3x.",
+        "D is 45, 3 × 15: tripling instead of doubling."
+      ],
+      "ideaLabel": "Idea:",
+      "stepsLabel": "Steps:"
+    },
+    "features": {
+      "title": "Everything that moves your score",
+      "items": [
+        {
+          "title": "Adaptive mock tests",
+          "body": "Full tests that route you to an easier or harder second module, scored on the 400 to 1600 scale."
+        },
+        {
+          "title": "Mistake notebook",
+          "body": "Missed questions come back after 1, 3, 7 and 21 days until you get them right twice."
+        },
+        {
+          "title": "Score range, not a guess",
+          "body": "Your estimate is a range that narrows as you practice, with the skills worth the most points listed first."
+        },
+        {
+          "title": "Hints before answers",
+          "body": "The AI tutor asks a guiding question first, and never contradicts the answer key."
+        },
+        {
+          "title": "Vocabulary in context",
+          "body": "High-frequency SAT words in real-style sentences, on spaced repetition."
+        },
+        {
+          "title": "Works on any device",
+          "body": "Phone, tablet or laptop, in light or dark mode."
+        }
+      ]
+    },
+    "pricing": {
+      "title": "Simple pricing",
+      "sub": "Start free. Upgrade when you want the full bank.",
+      "free": "Free",
+      "freePrice": "$0",
+      "freeItems": [
+        "Diagnostic test",
+        "1 full mock test",
+        "{count} practice questions a day",
+        "10 AI hints a day"
+      ],
+      "paidItems": [
+        "Every question in the bank",
+        "Unlimited mock tests",
+        "Mistake notebook and vocab",
+        "100 AI hints a day"
+      ],
+      "start": "Start free",
+      "choose": "Choose plan",
+      "soon": "Coming soon",
+      "best": "Most chosen",
+      "per": "{days} days",
+      "testday": "Until your test date",
+      "beta": "Paid plans open after the beta. Everything is free while we're in beta."
+    },
+    "faq": {
+      "title": "Questions"
+    },
+    "final": {
+      "title": "Start with a free diagnostic.",
+      "body": "About 40 minutes. No card needed.",
+      "cta": "Start free"
+    },
+    "sketch": {
+      "section": "Section 1, Module 1: Reading and Writing",
+      "timer": "31:42",
+      "tools": "Annotate · More",
+      "p1": "Marine biologists observed that most octopuses opened the jar on their first attempt, and many opened it faster on later attempts.",
+      "p2": "The researchers concluded that the animals were learning from experience.",
+      "q": "Which choice best states the main idea of the text?",
+      "choices": [
+        "The octopuses improved with practice.",
+        "The jar was too easy to open.",
+        "Few octopuses opened the jar.",
+        "The study needs more octopuses."
+      ],
+      "name": "Student name",
+      "progress": "Question 7 of 27",
+      "next": "Next"
+    }
   }
 }

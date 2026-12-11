@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Lightbulb, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Mascot } from "@/components/mascot/mascot";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
@@ -164,7 +163,7 @@ export function AiTutor({
     <section className="space-y-3 rounded-[14px] border bg-surface p-4 shadow-sm" aria-label={t("title")}>
       <div className="flex flex-wrap items-center gap-2">
         <span className="flex items-center gap-1 text-sm font-semibold">
-          <Mascot pose={busy ? "think" : "wave"} className="w-9" /> {t("title")}
+          {t("title")}
         </span>
         {modes.map((m) => (
           <Button key={m} size="sm" variant={mode === m ? "default" : "outline"} disabled={busy} onClick={() => void ask(m)}>

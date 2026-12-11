@@ -11,7 +11,6 @@ import { dayInZone, startOfDayInZone } from "@/lib/stats/streak";
 import type { ScoreEstimate } from "@/lib/mock/scoring";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { Owl } from "@/components/mascot/owl";
 import { ScoreEntry } from "@/components/learning/score-entry";
 import { DailyQuestionButton } from "@/components/learning/review-actions";
 import { PathView, Rail, type RailData, type UnitVM } from "@/components/path/path-view";
@@ -51,7 +50,6 @@ export default async function PathPage({ searchParams }: { searchParams: Promise
   // Past test date: ask how it went first.
   const pastCard = days != null && days < 0 && (
     <div className="mb-8 flex flex-col items-center gap-5 rounded-3xl border border-border bg-surface p-6 text-center shadow-sm sm:flex-row sm:text-start">
-      <Owl pose="thinking" className="w-24" />
       <div className="flex-1">
         <h2 className="font-display text-xl font-extrabold">{t("past.title")}</h2>
         <p className="mt-1 text-muted-foreground">{t("past.body")}</p>
@@ -70,7 +68,6 @@ export default async function PathPage({ searchParams }: { searchParams: Promise
       <div className="mx-auto flex w-full max-w-[560px] flex-1 flex-col justify-center px-4 py-12">
         {pastCard}
         <div className="rounded-[32px] border border-border bg-surface p-8 text-center shadow-[0_24px_50px_-30px_rgb(15_23_42/0.3)] dark:shadow-none">
-          <Owl pose="happy" className="mx-auto w-28" />
           <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight">{t("newUser.title")}</h1>
           <p className="mt-2 text-muted-foreground">{t("newUser.body")}</p>
           <div className="mt-6 flex flex-col gap-3">

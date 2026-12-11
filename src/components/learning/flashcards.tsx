@@ -8,7 +8,6 @@ import { RotateCw } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { gradeVocabCard } from "@/server/actions/learning";
 import { Button } from "@/components/ui/button";
-import { Owl } from "@/components/mascot/owl";
 import { playSfx } from "@/lib/sfx";
 import { cn } from "@/lib/utils";
 
@@ -105,7 +104,6 @@ export function Flashcards({ cards }: { cards: Card[] }) {
   if (!card)
     return (
       <m.div role="status" className="flex flex-col items-center gap-4 rounded-[32px] border border-border bg-surface px-6 py-12 text-center shadow-sm" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
-        <Owl pose={cards.length ? "correct" : "happy"} className="w-28" />
         <p className="font-display text-2xl font-extrabold">{cards.length ? t("doneTitle") : t("nothingDue")}</p>
         {cards.length > 0 && <p className="text-muted-foreground">{t("reviewed", { count: cards.length })}</p>}
         <Button asChild variant="outline">

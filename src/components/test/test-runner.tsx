@@ -25,7 +25,6 @@ import {
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { RichText } from "@/components/content/rich-text";
 import { cn } from "@/lib/utils";
-import { MascotCheerPop } from "@/components/mascot/celebrate";
 import { useAutosave, type SaveStatus } from "./use-autosave";
 import { CountdownTimer } from "./timer";
 import { ChoiceList } from "./choice-list";
@@ -42,7 +41,6 @@ import { QuestionHeader } from "./question-header";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
 import { AiTutor } from "@/components/tutor/ai-tutor";
-import { Owl } from "@/components/mascot/owl";
 import { LessonCheckBar, LessonHeader } from "./lesson-chrome";
 
 type Annotations = Record<string, { highlights: Highlight[]; note: string | null }>;
@@ -391,7 +389,6 @@ export function TestRunner({
   if (lessonMode && view === "question") {
     const fb = item.feedback;
     const barState = fb ? (fb.isCorrect ? "right" : "wrong") : item.answer ? "ready" : "empty";
-    const owlPose = fb ? (fb.isCorrect ? "correct" : "oops") : "thinking";
     const wrong = !!fb && !fb.isCorrect;
     return (
       <div className="flex h-dvh flex-col bg-background">
@@ -435,15 +432,12 @@ export function TestRunner({
           <main ref={mainRef} id="main" className="min-h-0 min-w-0 flex-1 overflow-y-auto" style={{ fontSize: `${zoom}rem` }}>
             <m.div
               key={item.position}
-              className="mx-auto w-full max-w-[720px] space-y-6 px-4 pt-16 pb-8 sm:px-6"
+              className="mx-auto w-full max-w-[720px] space-y-6 px-4 pt-6 pb-8 sm:px-6"
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 28 }}
               animate={{ opacity: 1, x: 0 }}
               transition={spring.soft}
             >
               <div className="relative rounded-3xl border-2 border-border bg-surface p-5 sm:p-6">
-                <div className="absolute -top-[64px] right-4 w-[76px]">
-                  <Owl pose={owlPose} className="w-full" />
-                </div>
                 {item.passageHtml && <RichText html={item.passageHtml} className="passage mb-4 border-b border-border pb-4" />}
                 <RichText html={item.stemHtml} className="q-stem font-medium" />
               </div>
@@ -879,7 +873,6 @@ function FeedbackPanel({ item, feedback, timeMs, attemptId, aiEnabled }: { item:
         transition={reduce ? { duration: 0.15 } : spring.bouncy}
         className="relative flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border bg-surface-2 px-3.5 py-2 text-small"
       >
-        {feedback.isCorrect && <MascotCheerPop />}
         <span className={cn("flex items-center gap-1.5 font-semibold", feedback.isCorrect ? "text-correct-ink" : "text-danger-ink")}>
           {feedback.isCorrect ? <DrawCheck className="size-4" /> : <DrawX className="size-4" />}
           {feedback.isCorrect ? t("correct") : t("incorrect")}

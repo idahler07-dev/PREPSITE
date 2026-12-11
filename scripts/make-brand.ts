@@ -17,10 +17,7 @@
 import { writeFileSync } from "node:fs";
 import { createCanvas, GlobalFonts, loadImage, type SKRSContext2D } from "@napi-rs/canvas";
 import opentype from "opentype.js";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { CHOSEN_CONCEPT, FLAT_COLORS, GEIST_CAP_HEIGHT, WORDMARK, flatMarkInner, glossMarkInner, svgDoc } from "../src/lib/brand-mark";
-import { Mascot } from "../src/components/mascot/mascot";
 
 const OUT = "public/brand";
 const C = {
@@ -104,28 +101,6 @@ async function png(svgInner: string, size: number) {
   return c.toBuffer("image/png");
 }
 
-/** Pip as a standalone SVG (CSS variables resolved to the light theme colors). */
-function mascotSvg(pose: "wave" | "cheer" | "juggle") {
-  const vars: Record<string, string> = {
-    "--mascot-body": "#A897FF",
-    "--mascot-light": "#D3C9FF",
-    "--mascot-dark": "#7A66F2",
-    "--mascot-cap": "#2747F5",
-    "--mascot-cap-light": "#5C76FF",
-    "--mascot-cap-dark": "#1C32C4",
-    "--mascot-accent": "#FF6B4A",
-    "--mascot-eye": "#FFFFFF",
-    "--mascot-ink": "#0E1222",
-    "--flagged": "#F2A20C",
-    "--highlight": "#B7A6FF",
-    "--correct": "#12B886",
-    "--font-sans": "Geist, sans-serif",
-  };
-  let svg = renderToStaticMarkup(createElement(Mascot, { pose }));
-  for (const [k, v] of Object.entries(vars)) svg = svg.replaceAll(`var(${k})`, v);
-  return svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"');
-}
-
 /** Soft mesh gradient: cobalt, lilac and coral blobs at low opacity, as behind the hero. */
 function mesh(ctx: SKRSContext2D, w: number, h: number) {
   const blob = (x: number, y: number, r: number, color: string, a: number) => {
@@ -192,8 +167,6 @@ async function main() {
   ctx.fillRect(0, 0, W, H);
   mesh(ctx, W, H);
   ctx.drawImage(wordmark, 88, 80, (wordmark.width / wordmark.height) * 64, 64);
-  const mascot = await loadImage(Buffer.from(mascotSvg("wave")));
-  ctx.drawImage(mascot, 780, 150, 340, 340);
 
   const draw = (text: string, x: number, y: number, f: string, color: string) => {
     ctx.font = f;

@@ -7,7 +7,6 @@ import { ArrowDown, BookOpen, Check, Flame, Gift, Loader2, Lock, RotateCcw, Star
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { Owl } from "@/components/mascot/owl";
 import { useStartDrill } from "@/components/practice/use-start-drill";
 import { nodeOffset, type NodeKind, type NodeState } from "@/lib/path";
 import { cn } from "@/lib/utils";
@@ -151,11 +150,6 @@ function UnitBlock({ unit, dueReviews, currentRef }: { unit: UnitVM; dueReviews:
         {unit.nodes.map((n, i) => (
           <div key={n.id} ref={n.state === "current" ? currentRef : undefined} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: pts[i]!.x, top: pts[i]!.y }}>
             <NodeButton node={n} unitSize={unit.total} rw={rw} dueReviews={dueReviews} />
-            {n.state === "current" && (
-              <div className={cn("pointer-events-none absolute top-1/2 w-[78px] -translate-y-[60%]", nodeOffset(i) > 0 ? "right-[calc(100%+18px)]" : "left-[calc(100%+18px)]")}>
-                <Owl pose="happy" className="w-full" />
-              </div>
-            )}
           </div>
         ))}
       </div>
