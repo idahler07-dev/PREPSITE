@@ -2186,7 +2186,8 @@
     "previous": "Previous",
     "next": "Next",
     "flagged": "Flagged",
-    "spr": "Typed answer"
+    "spr": "Typed answer",
+    "officialLink": "Official College Board question IDs"
   },
   "landing": {
     "nav": {
@@ -3441,5 +3442,25 @@
     "weakRow": "{skill}: {correct} of {total} right",
     "review": "Review answers",
     "plan": "Open your study plan"
+  },
+  "official": {
+    "title": "Official question IDs",
+    "description": "Every question in College Board's free SAT Suite Question Bank, listed by ID with its domain, skill and difficulty.",
+    "howTo": "We list the IDs and labels only. To read a question, search its ID in College Board's own bank.",
+    "openBank": "Open the SAT Suite Question Bank",
+    "section": "Section",
+    "domain": "Domain",
+    "skill": "Skill",
+    "difficulty": "Difficulty",
+    "id": "Question ID",
+    "all": "All",
+    "filter": "Show",
+    "count": "{n, plural, one {# question} other {# questions}}",
+    "empty": "No question IDs match. The list may not be loaded yet.",
+    "commandOfEvidence": "Command of Evidence",
+    "pages": "Pages",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}"
   }
 }
