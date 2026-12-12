@@ -3455,6 +3455,33 @@
       "banner": "Your account is set to be deleted on {date}. Until then you can keep it.",
       "undo": "Keep my account",
       "undone": "Your account will not be deleted."
+    },
+    "home": {
+      "title": "Home",
+      "heading": "Your college applications",
+      "list": {
+        "title": "College list",
+        "value": "{n, plural, =0 {No colleges yet} one {# college} other {# colleges}}",
+        "open": "Open my list",
+        "start": "Find colleges"
+      },
+      "essays": {
+        "title": "Essays",
+        "value": "{total, plural, =0 {No essays yet} other {{done} of {total} finished}}",
+        "open": "Open essays",
+        "start": "Start an essay"
+      },
+      "apps": {
+        "title": "Applications",
+        "value": "{n} of {total} submitted",
+        "open": "Track applications"
+      },
+      "sat": {
+        "title": "SAT prep",
+        "value": "Current score {score}",
+        "none": "No score yet",
+        "open": "Go to SAT prep"
+      }
     }
   },
   "diagnostic": {

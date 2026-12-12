@@ -1,5 +1,6 @@
 /** One icon per navigation link, shared by the app menus and the command palette. */
 import {
+  Target,
   BarChart3,
   BookOpen,
   CalendarClock,
@@ -33,6 +34,7 @@ import type { NavIcon } from "@/config/navigation";
 
 export const NAV_ICONS: Record<NavIcon, LucideIcon> = {
   home: House,
+  sat: Target,
   plan: CalendarDays,
   practice: PenLine,
   tests: ClipboardList,

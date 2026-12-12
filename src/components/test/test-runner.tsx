@@ -491,7 +491,7 @@ export function TestRunner({
               <AlertDialogAction
                 onClick={async () => {
                   await autosave.flush();
-                  router.push("/home");
+                  router.push("/sat");
                 }}
               >
                 {t("exitConfirm.leave")}

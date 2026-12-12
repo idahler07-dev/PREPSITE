@@ -128,7 +128,7 @@ export async function logOfficialScore(raw: unknown) {
     });
     await generatePlan(user.id, "official-score").catch(() => null);
     revalidatePath("/resources", "page");
-    revalidatePath("/home", "page");
+    revalidatePath("/sat", "page");
     return null;
   });
 }
