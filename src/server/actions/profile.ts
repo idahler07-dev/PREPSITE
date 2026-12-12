@@ -7,6 +7,7 @@ import { signOut } from "@/lib/auth";
 import { goalSchema, daysUntil } from "@/lib/goals";
 import { requireApiUser } from "@/server/auth/session";
 import { audit } from "@/server/audit";
+import { admissionsProfileSchema, readAdmissionsForm } from "@/lib/admissions/profile";
 
 export type FormState = { ok?: boolean; errors?: Record<string, string> };
 
@@ -33,9 +34,11 @@ export async function saveGoal(_prev: FormState, form: FormData): Promise<FormSt
   const user = await requireApiUser();
   const { data, errors } = parseGoal(form);
   if (errors) return { errors };
+  // Onboarding also sends the admissions profile; a bad value there is dropped, never blocks the goal.
+  const profile = form.get("admissions") ? admissionsProfileSchema().safeParse(readAdmissionsForm(form)) : null;
   await db.user.update({
     where: { id: user.id },
-    data: { ...data, onboardedAt: user.onboardedAt ?? new Date() },
+    data: { ...data, ...(profile?.success ? profile.data : {}), onboardedAt: user.onboardedAt ?? new Date() },
   });
   revalidatePath("/", "layout");
   return { ok: true };

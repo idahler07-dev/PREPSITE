@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
+import { DeletionBanner } from "@/components/account/deletion-banner";
 import { getCurrentUser, isOwner, isReviewer } from "@/server/auth/session";
 import { AppShell, ShellMenuButton, type ShellItem, type ShellTabs } from "@/components/layout/app-shell";
 import { TopStats } from "@/components/layout/top-stats";
@@ -91,6 +92,10 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   ];
 
   const c = await getTranslations("common");
+  const format = await getFormatter();
+  const deletion = user.deletionScheduledAt ? (
+    <DeletionBanner date={format.dateTime(new Date(user.deletionScheduledAt.getTime() + 7 * 86_400_000), { dateStyle: "long" })} />
+  ) : null;
   const stats = await topBarStats(user.id, user.timeZone);
 
   const topBar = (
@@ -121,7 +126,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <AppShell items={items} more={more} tabs={tabs} topBar={topBar} banner={demo}>
+    <AppShell items={items} more={more} tabs={tabs} topBar={topBar} banner={deletion ?? demo}>
       <PageTransition>{children}</PageTransition>
       <CommandPaletteHost signedIn />
     </AppShell>

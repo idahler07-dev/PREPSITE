@@ -12,9 +12,12 @@ import { saveGoal, skipOnboarding, type FormState } from "@/server/actions/profi
 export function GoalForm({
   defaults,
   mode,
+  extra,
 }: {
   defaults: { testDate: string; targetScore: string; currentScore: string };
   mode: "onboarding" | "settings";
+  /** More fields sent with the same form (the admissions profile in onboarding). */
+  extra?: React.ReactNode;
 }) {
   const t = useTranslations("onboarding");
   const s = useTranslations("settings");
@@ -54,6 +57,7 @@ export function GoalForm({
           </p>
         </div>
       </div>
+      {extra}
       {mode === "onboarding" && <p className="rounded-md bg-primary-soft p-3 text-sm text-foreground">{t("diagnosticHint")}</p>}
       <div className="flex flex-wrap gap-3">
         <Button type="submit" disabled={pending}>

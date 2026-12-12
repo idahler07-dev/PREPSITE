@@ -12,6 +12,8 @@ import { resolvePrefs } from "@/config/notifications";
 import { db } from "@/lib/db";
 import { ThemeSegmented } from "@/components/layout/theme-toggle";
 import { SoundSwitch } from "@/components/account/sound-switch";
+import { AdmissionsProfileForm } from "@/components/admissions/profile-form";
+import { profileValue } from "@/lib/admissions/profile";
 
 export async function generateMetadata() {
   const t = await getTranslations("settings");
@@ -75,6 +77,14 @@ export default async function SettingsPage() {
               currentScore: user.currentScore?.toString() ?? "",
             }}
           />
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("admissions")}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <AdmissionsProfileForm mode="settings" value={profileValue(user)} />
         </CardContent>
       </Card>
       <Card>

@@ -1,5 +1,5 @@
 /**
- * Remove every development sample question (isSample = true) before launch.
+ * Remove every development sample question (isSample = true) and sample college (sample = true) before launch.
  * Practice attempts that used them are deleted too, since their results
  * would point at questions that no longer exist.
  *
@@ -18,14 +18,22 @@ async function main() {
     where: { modules: { some: { responses: { some: { questionId: { in: ids } } } } } },
     select: { id: true },
   });
+  const colleges = await db.college.count({ where: { sample: true } });
+  console.log(`Sample colleges: ${colleges}`);
   console.log(`Sample questions: ${ids.length}`);
   console.log(`Practice attempts that used them: ${attempts.length}`);
   if (dryRun) {
     console.log("Dry run — nothing deleted.");
     return;
   }
+  if (colleges > 0) {
+    // List entries, deadlines, essays' links and reports on them go with the college (cascade / set null).
+    await db.college.deleteMany({ where: { sample: true } });
+    await db.auditLog.create({ data: { action: "samples.remove", entity: "College", data: { colleges } } });
+    console.log(`Removed ${colleges} sample colleges.`);
+  }
   if (ids.length === 0) {
-    console.log("Nothing to remove.");
+    console.log("No sample questions to remove.");
     return;
   }
   await db.$transaction([

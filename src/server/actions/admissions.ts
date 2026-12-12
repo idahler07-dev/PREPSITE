@@ -30,6 +30,9 @@ import { APPLICATION_STATUSES, STEP_STATES } from "@/lib/admissions/tracker";
 import { counselorMessageSchema } from "@/lib/admissions/counselor";
 import { askCounselor } from "@/server/admissions/counselor";
 import { deadlineLabels } from "@/server/admissions/labels";
+import { admissionsProfileSchema } from "@/lib/admissions/profile";
+import { db } from "@/lib/db";
+import { audit } from "@/server/audit";
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string; message?: string };
 
@@ -371,5 +374,21 @@ export async function counselorTurn(messages: unknown) {
     if (!(await rateLimit(`counselor:${user.id}`, 10, 60)).ok) throw new HttpError(429, "RATE_LIMITED");
     const parsed = z.array(counselorMessageSchema).min(1).max(40).parse(messages);
     return askCounselor(user.id, parsed, await deadlineLabels());
+  });
+}
+
+// ─── Admissions profile (onboarding and settings) ─────────────────────────────
+
+export async function saveAdmissionsProfile(raw: unknown) {
+  return run(async () => {
+    const user = await requireApiUser();
+    const parsed = admissionsProfileSchema().safeParse(raw);
+    if (!parsed.success) throw new HttpError(400, "VALIDATION", parsed.error.issues[0]?.path.join(".") ?? "");
+    const data = parsed.data;
+    if (data.parentEmail && data.parentEmail === user.email?.toLowerCase()) throw new HttpError(400, "VALIDATION", "parentEmail");
+    await db.user.update({ where: { id: user.id }, data });
+    if (data.parentEmail !== undefined) await audit(user.id, "user.parent-email", "User", user.id, { set: data.parentEmail != null });
+    refresh("/settings", "/sat", "/onboarding");
+    return null;
   });
 }

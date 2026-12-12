@@ -877,10 +877,10 @@
     "exportBody": "A CSV file with every answer you have submitted.",
     "exportButton": "Download CSV",
     "deleteTitle": "Delete account",
-    "deleteBody": "This permanently deletes your account and all practice history. It cannot be undone.",
+    "deleteBody": "Your account and all practice history are deleted 7 days after you ask. Sign in before then to keep it.",
     "deleteButton": "Delete my account",
     "deleteConfirmTitle": "Delete your account?",
-    "deleteConfirmBody": "Type DELETE to confirm. All your data will be removed permanently.",
+    "deleteConfirmBody": "Type DELETE to confirm. You will be signed out, and everything is removed for good after 7 days unless you sign in and keep the account.",
     "deleteConfirmWord": "DELETE",
     "deleteConfirmButton": "Delete permanently",
     "notifications": {
@@ -920,7 +920,8 @@
       "bellOff": "Remind me to practise",
       "bellOn": "Study reminders on",
       "error": "Could not save. Please try again."
-    }
+    },
+    "admissions": "Applications and parent report"
   },
   "errors": {
     "notFoundTitle": "We can’t find that page",
@@ -3354,6 +3355,66 @@
       },
       "roundCount": "{n, plural, one {# round} other {# rounds}}",
       "viewPublic": "Open the student page"
+    },
+    "profile": {
+      "title": "About your applications",
+      "description": "This shapes your college list, deadlines and study plan. Every answer is optional.",
+      "grade": "Grade",
+      "grades": {
+        "9": "Grade 9",
+        "10": "Grade 10",
+        "11": "Grade 11",
+        "12": "Grade 12",
+        "GAP": "Gap year or finished school"
+      },
+      "country": "Country (two-letter code)",
+      "countryHint": "UZ",
+      "startYear": "Year you want to start college",
+      "applyingUS": "Applying to US colleges?",
+      "studyMinutes": "Time you can study each day",
+      "minutes": "{n} minutes",
+      "studyTime": "When you usually study",
+      "times": {
+        "MORNING": "Morning",
+        "AFTERNOON": "Afternoon",
+        "EVENING": "Evening",
+        "LATE": "Late at night"
+      },
+      "notSaying": "Prefer not to say",
+      "notSure": "Not sure yet",
+      "yes": "Yes",
+      "no": "No",
+      "parentEmail": "Parent or guardian email for a weekly report",
+      "parentHint": "They get one email a week with study time, scores and upcoming deadlines. Leave empty to stop it.",
+      "parentSeesEssays": "Include essay titles and progress in the parent report",
+      "save": "Save",
+      "saved": "Saved.",
+      "continue": "Continue",
+      "skip": "Skip for now"
+    },
+    "roadmap": {
+      "title": "Your road to college",
+      "steps": {
+        "PROFILE": "Profile",
+        "SAT": "SAT score",
+        "LIST": "College list",
+        "ESSAYS": "Essays",
+        "APPLY": "Apply"
+      },
+      "state": {
+        "done": "Done",
+        "current": "Now",
+        "later": "Later"
+      },
+      "next": "Next deadlines",
+      "noDeadlines": "No deadlines yet. Add colleges to your list to see their dates.",
+      "allDeadlines": "All deadlines",
+      "inDays": "{n, plural, =0 {today} one {in # day} other {in # days}}"
+    },
+    "deletion": {
+      "banner": "Your account is set to be deleted on {date}. Until then you can keep it.",
+      "undo": "Keep my account",
+      "undone": "Your account will not be deleted."
     }
   }
 }
