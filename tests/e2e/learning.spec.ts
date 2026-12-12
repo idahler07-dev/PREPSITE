@@ -5,8 +5,8 @@ test("plan, mistake notebook, vocabulary and notification settings", async ({ pa
   await signIn(page, uniqueEmail("learner"));
   await page.getByRole("button", { name: "Skip for now" }).click();
 
-  // Path: daily quests and the question of the day.
-  await page.goto("/home?start=1");
+  // SAT path: daily quests and the question of the day.
+  await page.goto("/sat?start=1");
   // While a route streams in, React keeps a hidden copy of the page for a moment.
   await expect(page.getByText("Daily quests", { exact: true }).filter({ visible: true })).toBeVisible();
   await page.getByRole("button", { name: "Question of the day" }).click();
