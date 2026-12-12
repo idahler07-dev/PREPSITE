@@ -1,0 +1,3077 @@
+{
+ "187f74bc": [
+  {
+   "file": "187f74bc-1.png",
+   "kind": "figure",
+   "alt": "Coordinate grid with shaded region above dashed horizontal line y=-4."
+  }
+ ],
+ "1a1a95de": [
+  {
+   "file": "1a1a95de-1.png",
+   "kind": "figure",
+   "alt": "Decreasing line from about (0, 135) to (160, 0), K-type versus M-type stars."
+  }
+ ],
+ "b0fc3166": [
+  {
+   "file": "b0fc3166-1.png",
+   "kind": "figure",
+   "alt": "Graph of two lines intersecting at the point (2, 3)."
+  }
+ ],
+ "0118f060": [
+  {
+   "file": "0118f060-1.png",
+   "kind": "figure",
+   "alt": "Regular pentagon with each side labeled n."
+  }
+ ],
+ "c10ad793": [
+  {
+   "file": "c10ad793-1.png",
+   "kind": "figure",
+   "alt": "Graph of a linear function crossing the x-axis at x=-12."
+  }
+ ],
+ "d11910d6": [
+  {
+   "file": "d11910d6-1.png",
+   "kind": "figure",
+   "alt": "Graph of a linear function with y-intercept 2 and x-intercept -5."
+  }
+ ],
+ "e6545fa8": [
+  {
+   "file": "e6545fa8-1.png",
+   "kind": "figure",
+   "alt": "Graph of two lines intersecting at (3, 4)."
+  }
+ ],
+ "0b221d05": [
+  {
+   "file": "0b221d05-1.png",
+   "kind": "figure",
+   "alt": "Graph of a steep line with a shaded region to its right."
+  }
+ ],
+ "930c2990": [
+  {
+   "file": "930c2990-1.png",
+   "kind": "figure",
+   "alt": "Graph of volume in liters versus temperature in kelvins, a linear increasing line."
+  }
+ ],
+ "b2845d88": [
+  {
+   "file": "b2845d88-1.png",
+   "kind": "figure",
+   "alt": "Small xy-plane graph of a line with negative slope."
+  }
+ ],
+ "9145ff4f": [
+  {
+   "file": "9145ff4f-1.png",
+   "kind": "figure",
+   "alt": "Graph of two lines with a shaded solution region above them."
+  }
+ ],
+ "6e6a3241": [
+  {
+   "file": "6e6a3241-1.png",
+   "kind": "choices",
+   "alt": "Four small xy-plane graphs labeled A to D, each with two lines."
+  }
+ ],
+ "af711d1b": [
+  {
+   "file": "af711d1b-1.png",
+   "kind": "figure",
+   "alt": "Table of distance in kilometers and average time in minutes, three rows."
+  }
+ ],
+ "415ab1d2": [
+  {
+   "file": "415ab1d2-1.png",
+   "kind": "figure",
+   "alt": "Graph of a steep linear function with y-intercept 3."
+  }
+ ],
+ "e1259a5a": [
+  {
+   "file": "e1259a5a-1.png",
+   "kind": "figure",
+   "alt": "Small xy-plane graph of two intersecting lines."
+  }
+ ],
+ "13294295": [
+  {
+   "file": "13294295-1.png",
+   "kind": "figure",
+   "alt": "Graph of candy bars wrapped versus time in seconds, a linear line from the origin."
+  }
+ ],
+ "197e1c77": [
+  {
+   "file": "197e1c77-1.png",
+   "kind": "figure",
+   "alt": "Graph of water height in inches versus time in minutes, decreasing line."
+  }
+ ],
+ "33e4af6b": [
+  {
+   "file": "33e4af6b-1.png",
+   "kind": "figure",
+   "alt": "Graph of a linear function with y-intercept -4."
+  }
+ ],
+ "8eb0e19e": [
+  {
+   "file": "8eb0e19e-1.png",
+   "kind": "figure",
+   "alt": "Graph of a line with y-intercept 8 and x-intercept 4."
+  }
+ ],
+ "05bb1af9": [
+  {
+   "file": "05bb1af9-1.png",
+   "kind": "figure",
+   "alt": "Graph of a line with small negative slope, passing through (0, 2)."
+  }
+ ],
+ "8368afd1": [
+  {
+   "file": "8368afd1-1.png",
+   "kind": "figure",
+   "alt": "Graph of pounds of lemons versus pounds of tangerines, linear from (0,18) to (9,0)."
+  }
+ ],
+ "720e51ac": [
+  {
+   "file": "720e51ac-1.png",
+   "kind": "figure",
+   "alt": "Graph of cost in dollars versus number of rings, linear from (0, 100)."
+  }
+ ],
+ "c307283c": [
+  {
+   "file": "c307283c-1.png",
+   "kind": "figure",
+   "alt": "Graph of a line with negative slope passing through (0, -8)."
+  }
+ ],
+ "3174f07d": [
+  {
+   "file": "3174f07d-1.png",
+   "kind": "figure",
+   "alt": "Graph of a steep decreasing line crossing the y-axis at 8."
+  }
+ ],
+ "0b46bad5": [
+  {
+   "file": "0b46bad5-1.png",
+   "kind": "choices",
+   "alt": "Four small xy-plane graphs labeled A to D, each with one line."
+  }
+ ],
+ "c362c210": [
+  {
+   "file": "c362c210-1.png",
+   "kind": "figure",
+   "alt": "Scatter plot of wallflowers versus cornflowers with five plotted points."
+  }
+ ],
+ "2e0290c3": [
+  {
+   "file": "2e0290c3-1.png",
+   "kind": "figure",
+   "alt": "Graph of Company B shares versus Company A shares, linear from (0,40) to (60,0)."
+  }
+ ],
+ "11e1ab81": [
+  {
+   "file": "11e1ab81-1.png",
+   "kind": "figure",
+   "alt": "Graph of distance traveled in feet versus time in minutes, a linear line."
+  }
+ ],
+ "c41e5688": [
+  {
+   "file": "c41e5688-1.png",
+   "kind": "figure",
+   "alt": "Graph of a dashed boundary line with shaded region to its right."
+  }
+ ],
+ "b837de6a": [
+  {
+   "file": "b837de6a-1.png",
+   "kind": "figure",
+   "alt": "Isosceles triangle with two sides labeled y and base labeled x."
+  }
+ ],
+ "59a49431": [
+  {
+   "file": "59a49431-1.png",
+   "kind": "figure",
+   "alt": "Steep line with shaded region to its right."
+  }
+ ],
+ "868fc236": [
+  {
+   "file": "868fc236-1.png",
+   "kind": "figure",
+   "alt": "Table of energy per gram of macronutrients in food calories and kilojoules."
+  }
+ ],
+ "d8539e09": [
+  {
+   "file": "d8539e09-1.png",
+   "kind": "choices",
+   "alt": "Four x-y value tables labeled A to D."
+  }
+ ],
+ "7e1bff94": [
+  {
+   "file": "7e1bff94-1.png",
+   "kind": "figure",
+   "alt": "Table of hours and plumber charges with two rows of values."
+  }
+ ],
+ "48fb34c8": [
+  {
+   "file": "48fb34c8-1.png",
+   "kind": "choices",
+   "alt": "Four x-y value tables labeled A to D."
+  }
+ ],
+ "629a0e17": [
+  {
+   "file": "629a0e17-1.png",
+   "kind": "figure",
+   "alt": "Table with three x-values of 27 and corresponding y-values 1, 2, 3."
+  }
+ ],
+ "0366d965": [
+  {
+   "file": "0366d965-1.png",
+   "kind": "figure",
+   "alt": "Table of three points on a line with unknown constants k and n."
+  }
+ ],
+ "1006cad7": [
+  {
+   "file": "1006cad7-1.png",
+   "kind": "figure",
+   "alt": "Graph of two intersecting lines, meeting at (2, 4)."
+  }
+ ],
+ "4acd05cd": [
+  {
+   "file": "4acd05cd-1.png",
+   "kind": "figure",
+   "alt": "Graph of a steep line with three marked points."
+  },
+  {
+   "file": "4acd05cd-2.png",
+   "kind": "choices",
+   "alt": "Four x-y value tables labeled A to D; the set continues onto the next image."
+  }
+ ],
+ "b2de69bd": [
+  {
+   "file": "b2de69bd-1.png",
+   "kind": "figure",
+   "alt": "Table of x and y values showing y increasing by 2 per x step."
+  }
+ ],
+ "d0cb49e8": [
+  {
+   "file": "d0cb49e8-1.png",
+   "kind": "figure",
+   "alt": "Line graph of argon pressure in psi versus temperature in kelvins."
+  }
+ ],
+ "c9355dec": [
+  {
+   "file": "c9355dec-1.png",
+   "kind": "figure",
+   "alt": "Coordinate grid with shaded region above a line crossing the y-axis at -6."
+  }
+ ],
+ "f6b055dc": [
+  {
+   "file": "f6b055dc-1.png",
+   "kind": "figure",
+   "alt": "Two intersecting lines on a coordinate grid, meeting near (2, 2)."
+  }
+ ],
+ "295a41f0": [
+  {
+   "file": "295a41f0-1.png",
+   "kind": "figure",
+   "alt": "Line graph of a linear function through (-4, 4) and (0, -4)."
+  }
+ ],
+ "97eab129": [
+  {
+   "file": "97eab129-1.png",
+   "kind": "figure",
+   "alt": "Table of roof area in square feet and gallons of water drained."
+  }
+ ],
+ "9d0396d4": [
+  {
+   "file": "9d0396d4-1.png",
+   "kind": "figure",
+   "alt": "Line graph from (0, 7) on the y-axis to (8, 0) on the x-axis."
+  }
+ ],
+ "080e75c2": [
+  {
+   "file": "080e75c2-1.png",
+   "kind": "figure",
+   "alt": "Two lines of participants in thousands versus years since 2010."
+  }
+ ],
+ "2704399f": [
+  {
+   "file": "2704399f-1.png",
+   "kind": "figure",
+   "alt": "Two intersecting lines graphed on an xy-plane with axes from -5 to 5."
+  }
+ ],
+ "eeebe166": [
+  {
+   "file": "eeebe166-1.png",
+   "kind": "figure",
+   "alt": "Line graph crossing the y-axis at 5 and the x-axis near -9."
+  }
+ ],
+ "ccc3ad6b": [
+  {
+   "file": "ccc3ad6b-1.png",
+   "kind": "figure",
+   "alt": "Two lines intersecting at (4, -5) on a coordinate grid."
+  }
+ ],
+ "e8b9be7a": [
+  {
+   "file": "e8b9be7a-1.png",
+   "kind": "figure",
+   "alt": "Line graph with y-intercept -1 passing through (5, -4)."
+  }
+ ],
+ "6f6dfe3e": [
+  {
+   "file": "6f6dfe3e-1.png",
+   "kind": "figure",
+   "alt": "Table of three x values and corresponding y values involving n."
+  }
+ ],
+ "0ea7ef01": [
+  {
+   "file": "0ea7ef01-1.png",
+   "kind": "figure",
+   "alt": "Line graph of oxygen temperature in kelvins versus pressure in atmospheres."
+  }
+ ],
+ "5f46fc76": [
+  {
+   "file": "5f46fc76-1.png",
+   "kind": "figure",
+   "alt": "Two intersecting lines on a coordinate grid, meeting at (-4, -3)."
+  }
+ ],
+ "f40552a9": [
+  {
+   "file": "f40552a9-1.png",
+   "kind": "figure",
+   "alt": "Line graph from (0, 8) on the y-axis rising to (10, 10)."
+  }
+ ],
+ "5b7599a6": [
+  {
+   "file": "5b7599a6-1.png",
+   "kind": "figure",
+   "alt": "Steep line through (0, 6) on a coordinate grid."
+  }
+ ],
+ "d02193fb": [
+  {
+   "file": "d02193fb-1.png",
+   "kind": "figure",
+   "alt": "Shaded region right of a dashed steep line on a coordinate grid."
+  }
+ ],
+ "8a1544f1": [
+  {
+   "file": "8a1544f1-1.png",
+   "kind": "figure",
+   "alt": "Steep negative-slope line on a small coordinate grid."
+  }
+ ],
+ "5e137eae": [
+  {
+   "file": "5e137eae-1.png",
+   "kind": "choices",
+   "alt": "Answer choices A and B: graphs of two linear systems."
+  },
+  {
+   "file": "5e137eae-2.png",
+   "kind": "choices",
+   "alt": "Answer choices C and D: graphs of two linear systems."
+  }
+ ],
+ "49800634": [
+  {
+   "file": "49800634-1.png",
+   "kind": "figure",
+   "alt": "Table of two x values and corresponding y values."
+  }
+ ],
+ "a8e6bd75": [
+  {
+   "file": "a8e6bd75-1.png",
+   "kind": "choices",
+   "alt": "Answer choices A to C: small graphs of linear functions."
+  },
+  {
+   "file": "a8e6bd75-2.png",
+   "kind": "choices",
+   "alt": "Answer choice D: small graph of a linear function."
+  }
+ ],
+ "00b9bd37": [
+  {
+   "file": "00b9bd37-1.png",
+   "kind": "figure",
+   "alt": "Line graph of sweatshirts versus T-shirts, falling from 35 to 90."
+  }
+ ],
+ "02060533": [
+  {
+   "file": "02060533-1.png",
+   "kind": "figure",
+   "alt": "Table of x values and corresponding g(x) values."
+  }
+ ],
+ "e9aed539": [
+  {
+   "file": "e9aed539-1.png",
+   "kind": "figure",
+   "alt": "Parabola with vertex at (2, -2) on a coordinate grid."
+  },
+  {
+   "file": "e9aed539-2.png",
+   "kind": "choices",
+   "alt": "Answer choice A: graph of a parabola on a coordinate grid."
+  },
+  {
+   "file": "e9aed539-3.png",
+   "kind": "choices",
+   "alt": "Answer choices B and C: graphs of parabolas on coordinate grids."
+  },
+  {
+   "file": "e9aed539-4.png",
+   "kind": "choices",
+   "alt": "Answer choice D: graph of a parabola on a coordinate grid."
+  }
+ ],
+ "6abec9a8": [
+  {
+   "file": "6abec9a8-1.png",
+   "kind": "figure",
+   "alt": "Curve approaching y = -4 on a coordinate grid, crossing the y-axis near -5."
+  }
+ ],
+ "52b1700c": [
+  {
+   "file": "52b1700c-1.png",
+   "kind": "figure",
+   "alt": "Table of time in years and total savings amount in dollars."
+  }
+ ],
+ "6b18d1fe": [
+  {
+   "file": "6b18d1fe-1.png",
+   "kind": "figure",
+   "alt": "Parabola, two lines, and a second curve meeting on a coordinate grid."
+  }
+ ],
+ "ff8c5844": [
+  {
+   "file": "ff8c5844-1.png",
+   "kind": "figure",
+   "alt": "Table of x values and corresponding g(x) values."
+  }
+ ],
+ "f423771c": [
+  {
+   "file": "f423771c-1.png",
+   "kind": "figure",
+   "alt": "Table of years since training start and estimated pole vault heights."
+  }
+ ],
+ "1ee962ec": [
+  {
+   "file": "1ee962ec-1.png",
+   "kind": "figure",
+   "alt": "Curve of ocean water level versus elapsed time, reaching -12 feet."
+  },
+  {
+   "file": "1ee962ec-2.png",
+   "kind": "choices",
+   "alt": "Answer choices A to D: small tables of x and y values."
+  },
+  {
+   "file": "1ee962ec-3.png",
+   "kind": "choices",
+   "alt": "Final row of answer choice D, a table of x and y values."
+  }
+ ],
+ "a0540eeb": [
+  {
+   "file": "a0540eeb-1.png",
+   "kind": "figure",
+   "alt": "Curve of area versus base length for triangular plywood pieces."
+  }
+ ],
+ "252a3b3a": [
+  {
+   "file": "252a3b3a-1.png",
+   "kind": "figure",
+   "alt": "Cubic curve with x-intercepts near -5, 0, and 4."
+  }
+ ],
+ "b39d74a0": [
+  {
+   "file": "b39d74a0-1.png",
+   "kind": "figure",
+   "alt": "Table of x and y values for x from 0 to 3."
+  },
+  {
+   "file": "b39d74a0-2.png",
+   "kind": "choices",
+   "alt": "Answer choices A to C: small cubic-type graphs."
+  },
+  {
+   "file": "b39d74a0-3.png",
+   "kind": "choices",
+   "alt": "Answer choice D: small cubic-type graph."
+  }
+ ],
+ "95d1c344": [
+  {
+   "file": "95d1c344-1.png",
+   "kind": "figure",
+   "alt": "Concave-down curve of active projects over six months."
+  }
+ ],
+ "4ca30186": [
+  {
+   "file": "4ca30186-1.png",
+   "kind": "figure",
+   "alt": "Exponential curve and a line intersecting at (2, 4)."
+  }
+ ],
+ "b5c43226": [
+  {
+   "file": "b5c43226-1.png",
+   "kind": "figure",
+   "alt": "Exponential curve crossing the y-axis at 2."
+  }
+ ],
+ "e166aca6": [
+  {
+   "file": "e166aca6-1.png",
+   "kind": "figure",
+   "alt": "Parabola with vertex at (4, 0) on a coordinate grid."
+  }
+ ],
+ "bf4a7fa0": [
+  {
+   "file": "bf4a7fa0-1.png",
+   "kind": "figure",
+   "alt": "Cubic-shaped curve on a coordinate grid with y-axis up to 16."
+  }
+ ],
+ "75a32330": [
+  {
+   "file": "75a32330-1.png",
+   "kind": "choices",
+   "alt": "Answer choice A: graph of a line and a parabola."
+  },
+  {
+   "file": "75a32330-2.png",
+   "kind": "choices",
+   "alt": "Answer choices B and C: graphs of a line and a parabola."
+  },
+  {
+   "file": "75a32330-3.png",
+   "kind": "choices",
+   "alt": "Answer choice D: graph of a line and a parabola."
+  }
+ ],
+ "97e50fa2": [
+  {
+   "file": "97e50fa2-1.png",
+   "kind": "figure",
+   "alt": "Downward-opening parabola graph of y = f(x) with vertex near (4, 10)."
+  }
+ ],
+ "c946d5bd": [
+  {
+   "file": "c946d5bd-1.png",
+   "kind": "figure",
+   "alt": "Graph of y = g(x) crossing the x-axis near -2 and touching it at 1 and 3."
+  }
+ ],
+ "ad376f1a": [
+  {
+   "file": "ad376f1a-1.png",
+   "kind": "figure",
+   "alt": "Rational-type graph of y = f(x) with a vertical asymptote near x = 5."
+  }
+ ],
+ "6ecdbcb4": [
+  {
+   "file": "6ecdbcb4-1.png",
+   "kind": "choices",
+   "alt": "Four small tables of x and y values, labelled A to D."
+  }
+ ],
+ "5f10c095": [
+  {
+   "file": "5f10c095-1.png",
+   "kind": "figure",
+   "alt": "Downward parabola and horizontal line near y = 7.2 meeting at two points."
+  }
+ ],
+ "2d394c28": [
+  {
+   "file": "2d394c28-1.png",
+   "kind": "figure",
+   "alt": "Increasing curve of residents versus years after 2010, starting at 20,000."
+  }
+ ],
+ "d675744f": [
+  {
+   "file": "d675744f-1.png",
+   "kind": "choices",
+   "alt": "Choices A to C: graphs of exponential curves, labelled A, B and C."
+  },
+  {
+   "file": "d675744f-2.png",
+   "kind": "choices",
+   "alt": "Choice D: increasing exponential curve rising steeply to the right."
+  }
+ ],
+ "79e6ec70": [
+  {
+   "file": "79e6ec70-1.png",
+   "kind": "figure",
+   "alt": "Decreasing curve crossing the x-axis near x = 5."
+  }
+ ],
+ "36b6f8ba": [
+  {
+   "file": "36b6f8ba-1.png",
+   "kind": "figure",
+   "alt": "Decreasing exponential-type curve with y-intercept near 8."
+  }
+ ],
+ "44076c7d": [
+  {
+   "file": "44076c7d-1.png",
+   "kind": "figure",
+   "alt": "Table of x and f(x) values for x = -1, 0 and 1."
+  }
+ ],
+ "3f8d5876": [
+  {
+   "file": "3f8d5876-1.png",
+   "kind": "figure",
+   "alt": "Exponential-type and linear curves intersecting at (4, 5)."
+  }
+ ],
+ "d3f7c429": [
+  {
+   "file": "d3f7c429-1.png",
+   "kind": "figure",
+   "alt": "Absolute value graph and a line intersecting at (1, 5)."
+  }
+ ],
+ "f547a8b1": [
+  {
+   "file": "f547a8b1-1.png",
+   "kind": "figure",
+   "alt": "Exponential-type curve crossing the y-axis at (0, 8)."
+  }
+ ],
+ "0121a235": [
+  {
+   "file": "0121a235-1.png",
+   "kind": "figure",
+   "alt": "Table of x and p(x) values for a polynomial function p."
+  }
+ ],
+ "7160cbb3": [
+  {
+   "file": "7160cbb3-1.png",
+   "kind": "figure",
+   "alt": "Curve levelling off at y = -5 for positive x, y-intercept near -6."
+  }
+ ],
+ "f123e039": [
+  {
+   "file": "f123e039-1.png",
+   "kind": "figure",
+   "alt": "Line through the origin and parabola with vertex (0, -8) graphed together."
+  }
+ ],
+ "7fe7cf26": [
+  {
+   "file": "7fe7cf26-1.png",
+   "kind": "figure",
+   "alt": "Height of a launched ball over time from a platform, peaking near 8 feet."
+  },
+  {
+   "file": "7fe7cf26-2.png",
+   "kind": "choices",
+   "alt": "Choices A and B: height-versus-time graphs for the second part."
+  },
+  {
+   "file": "7fe7cf26-3.png",
+   "kind": "choices",
+   "alt": "Choices C and D: height-versus-time graphs with different starting heights."
+  }
+ ],
+ "cef0eada": [
+  {
+   "file": "cef0eada-1.png",
+   "kind": "figure",
+   "alt": "Cubic-type curve y = f(x) with a marked point at (0, 3)."
+  }
+ ],
+ "dd8ac009": [
+  {
+   "file": "dd8ac009-1.png",
+   "kind": "figure",
+   "alt": "Table of time in years and total dollars for years 0, 1 and 2."
+  }
+ ],
+ "d0e8e8f5": [
+  {
+   "file": "d0e8e8f5-1.png",
+   "kind": "figure",
+   "alt": "Parabola and horizontal line y = 1 touching at the point (4, 1)."
+  }
+ ],
+ "54777964": [
+  {
+   "file": "54777964-1.png",
+   "kind": "figure",
+   "alt": "Curve decreasing steeply after crossing the x-axis near x = 5."
+  }
+ ],
+ "99269e03": [
+  {
+   "file": "99269e03-1.png",
+   "kind": "figure",
+   "alt": "Table of x and y values for x = 1, 2 and 3, with y = 11 and 19 given."
+  }
+ ],
+ "d46da42c": [
+  {
+   "file": "d46da42c-1.png",
+   "kind": "choices",
+   "alt": "Four small parabola graphs labelled A to D."
+  }
+ ],
+ "5c7d5744": [
+  {
+   "file": "5c7d5744-1.png",
+   "kind": "figure",
+   "alt": "Line and decaying exponential-type curve meeting at (-2, 6)."
+  }
+ ],
+ "dba7432e": [
+  {
+   "file": "dba7432e-1.png",
+   "kind": "figure",
+   "alt": "Table of x and f(x) values for x = 0 to 3 with fractional outputs."
+  }
+ ],
+ "ca4ee54e": [
+  {
+   "file": "ca4ee54e-1.png",
+   "kind": "figure",
+   "alt": "Decreasing curve of predicted vehicle value versus years after purchase."
+  }
+ ],
+ "dd3a910a": [
+  {
+   "file": "dd3a910a-1.png",
+   "kind": "figure",
+   "alt": "Absolute value graph and a line intersecting at (1, 5)."
+  }
+ ],
+ "b63e49c3": [
+  {
+   "file": "b63e49c3-1.png",
+   "kind": "figure",
+   "alt": "Exponential-growth curve of bacteria count versus time, starting near 52."
+  }
+ ],
+ "aa95fb33": [
+  {
+   "file": "aa95fb33-1.png",
+   "kind": "figure",
+   "alt": "Rational-type curve f decreasing from near 12 toward 0 for x from 1 to 10."
+  },
+  {
+   "file": "aa95fb33-2.png",
+   "kind": "choices",
+   "alt": "Choice A: decreasing curve starting near 12 and dropping below zero."
+  },
+  {
+   "file": "aa95fb33-3.png",
+   "kind": "choices",
+   "alt": "Choices B and C: decreasing rational-type curves in the xy-plane."
+  },
+  {
+   "file": "aa95fb33-4.png",
+   "kind": "choices",
+   "alt": "Choice D: decreasing curve from near 12 leveling off near 6."
+  }
+ ],
+ "494d247d": [
+  {
+   "file": "494d247d-1.png",
+   "kind": "figure",
+   "alt": "Absolute value graph and a line intersecting near (-3.5, 4.5)."
+  }
+ ],
+ "dc8fe4be": [
+  {
+   "file": "dc8fe4be-1.png",
+   "kind": "figure",
+   "alt": "Upward-opening parabola with y-intercept at (0, 6)."
+  }
+ ],
+ "43926bd9": [
+  {
+   "file": "43926bd9-1.png",
+   "kind": "figure",
+   "alt": "Table of x and f(x) values for x = 1, 2 and 3 in terms of a."
+  }
+ ],
+ "044c1cb7": [
+  {
+   "file": "044c1cb7-1.png",
+   "kind": "choices",
+   "alt": "Four small tables of x and h(x) values labelled A to D."
+  }
+ ],
+ "4d037075": [
+  {
+   "file": "4d037075-1.png",
+   "kind": "figure",
+   "alt": "Partial graph of a rational function dropping steeply near x = -4.5."
+  }
+ ],
+ "782a8a53": [
+  {
+   "file": "782a8a53-1.png",
+   "kind": "figure",
+   "alt": "Upward-opening parabola with vertex at (0, 2)."
+  }
+ ],
+ "69a28a0d": [
+  {
+   "file": "69a28a0d-1.png",
+   "kind": "figure",
+   "alt": "Arch-shaped depth graph peaking near 340 meters at 6 minutes."
+  }
+ ],
+ "82aaa0a1": [
+  {
+   "file": "82aaa0a1-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of points forming a U-shape over x from 0 to 6."
+  }
+ ],
+ "1353b86e": [
+  {
+   "file": "1353b86e-1.png",
+   "kind": "figure",
+   "alt": "Table of marble colors and counts: red 8, blue 10, green 22."
+  }
+ ],
+ "29fa7970": [
+  {
+   "file": "29fa7970-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of days by battery charge in kWh, with 6 days at 0 kWh."
+  }
+ ],
+ "d89c1513": [
+  {
+   "file": "d89c1513-1.png",
+   "kind": "figure",
+   "alt": "Two-way table of gasoline and beverage purchases with row and column totals."
+  }
+ ],
+ "e1ad3d41": [
+  {
+   "file": "e1ad3d41-1.png",
+   "kind": "figure",
+   "alt": "Two-way table of coat color by eye color for 48 kittens."
+  }
+ ],
+ "8baf2118": [
+  {
+   "file": "8baf2118-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of x and y points with a downward-sloping line of best fit."
+  }
+ ],
+ "46545dd6": [
+  {
+   "file": "46545dd6-1.png",
+   "kind": "figure",
+   "alt": "Table of high school summer internship counts by year for two schools."
+  }
+ ],
+ "fb866265": [
+  {
+   "file": "fb866265-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of points with a decreasing exponential curve through them."
+  }
+ ],
+ "15d87c0f": [
+  {
+   "file": "15d87c0f-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of student counts in chess, drama, robotics and yearbook."
+  }
+ ],
+ "d2f63b67": [
+  {
+   "file": "d2f63b67-1.png",
+   "kind": "figure",
+   "alt": "Table of sweatshirt counts by size and Tigers or Badgers team."
+  }
+ ],
+ "0231050d": [
+  {
+   "file": "0231050d-1.png",
+   "kind": "figure",
+   "alt": "Line graph of annual snowfall in inches from 2003 to 2015."
+  }
+ ],
+ "4a2264b3": [
+  {
+   "file": "4a2264b3-1.png",
+   "kind": "figure",
+   "alt": "Line graph of percent of used cars for sale by model year, 2010 to 2019."
+  }
+ ],
+ "15ce8207": [
+  {
+   "file": "15ce8207-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of points rising steeply, x from 0 to 7, y up to 5,000."
+  },
+  {
+   "file": "15ce8207-2.png",
+   "kind": "choices",
+   "alt": "Answer choices A and B: scatterplots with a rising line and a falling line."
+  },
+  {
+   "file": "15ce8207-3.png",
+   "kind": "choices",
+   "alt": "Answer choices C and D: scatterplots with rising exponential curves."
+  }
+ ],
+ "d4413871": [
+  {
+   "file": "d4413871-1.png",
+   "kind": "figure",
+   "alt": "Table of blood type counts by rhesus factor, with one entry x."
+  }
+ ],
+ "0301c5dc": [
+  {
+   "file": "0301c5dc-1.png",
+   "kind": "figure",
+   "alt": "Table of state parks by camping facilities and bicycle paths."
+  }
+ ],
+ "fe6a49d6": [
+  {
+   "file": "fe6a49d6-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of containers by walnut count, 75 to 78 walnuts."
+  }
+ ],
+ "2e74e403": [
+  {
+   "file": "2e74e403-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot with a decreasing line of best fit, x from 0 to 10."
+  }
+ ],
+ "2e8027b0": [
+  {
+   "file": "2e8027b0-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of data set E with an increasing line of best fit."
+  }
+ ],
+ "47624288": [
+  {
+   "file": "47624288-1.png",
+   "kind": "figure",
+   "alt": "Table of mascot votes by grade level for 80 students."
+  }
+ ],
+ "03a16790": [
+  {
+   "file": "03a16790-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot with a decreasing line of best fit, x from 0 to 14."
+  }
+ ],
+ "60caadfd": [
+  {
+   "file": "60caadfd-1.png",
+   "kind": "figure",
+   "alt": "Frequency table of rocks: igneous 10, metamorphic 33, sedimentary 27."
+  }
+ ],
+ "dbd89c59": [
+  {
+   "file": "dbd89c59-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of swan counts rising over 0 to 50 years since 1970."
+  }
+ ],
+ "f46139df": [
+  {
+   "file": "f46139df-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of points with a decreasing line of best fit, x 24 to 34."
+  }
+ ],
+ "07f2829b": [
+  {
+   "file": "07f2829b-1.png",
+   "kind": "figure",
+   "alt": "Table of international tourist arrivals in 2012 and 2013 for nine countries."
+  }
+ ],
+ "2905ded0": [
+  {
+   "file": "2905ded0-1.png",
+   "kind": "figure",
+   "alt": "Two-way table of organization members by age and river side."
+  }
+ ],
+ "d230e963": [
+  {
+   "file": "d230e963-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot with an increasing line of best fit, x from 0 to 8."
+  }
+ ],
+ "7fd284ac": [
+  {
+   "file": "7fd284ac-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of percent of expenses on programs versus income, with best-fit line."
+  }
+ ],
+ "ecbdbe84": [
+  {
+   "file": "ecbdbe84-1.png",
+   "kind": "figure",
+   "alt": "Table of restaurant counts by employee-count ranges."
+  }
+ ],
+ "f8a322d9": [
+  {
+   "file": "f8a322d9-1.png",
+   "kind": "figure",
+   "alt": "Two histograms, Data Set A and Data Set B, of integer frequencies."
+  }
+ ],
+ "ec7b0eb8": [
+  {
+   "file": "ec7b0eb8-1.png",
+   "kind": "figure",
+   "alt": "Two-way table of texting behavior by whether teens talk on cell phones daily."
+  }
+ ],
+ "e17babed": [
+  {
+   "file": "e17babed-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot with a line of best fit through the origin, x 0 to 10."
+  }
+ ],
+ "1e1027a7": [
+  {
+   "file": "1e1027a7-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of ice cream sales versus temperature with best-fit line."
+  }
+ ],
+ "ea95087d": [
+  {
+   "file": "ea95087d-1.png",
+   "kind": "figure",
+   "alt": "Table of average store employees by store type in 2016."
+  }
+ ],
+ "3d985614": [
+  {
+   "file": "3d985614-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of high jump height versus long jump distance for twenty students."
+  }
+ ],
+ "1f4c57d7": [
+  {
+   "file": "1f4c57d7-1.png",
+   "kind": "figure",
+   "alt": "Table of piglet counts for three litters."
+  }
+ ],
+ "912cd125": [
+  {
+   "file": "912cd125-1.png",
+   "kind": "figure",
+   "alt": "Two-way table of weekday and weekend rain counts over 12 weeks."
+  }
+ ],
+ "bd95327c": [
+  {
+   "file": "bd95327c-1.png",
+   "kind": "figure",
+   "alt": "Frequency table of data values 10, 20, 30 and 40."
+  }
+ ],
+ "16988f9c": [
+  {
+   "file": "16988f9c-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of five points rising from lower left, x 0 to 10."
+  }
+ ],
+ "3c5b19ef": [
+  {
+   "file": "3c5b19ef-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of railroad museum visitors, 1968 to 1980, with best-fit line."
+  }
+ ],
+ "ae32cc3c": [
+  {
+   "file": "ae32cc3c-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of twelve points with a rising best-fit line, x up to 1,800."
+  }
+ ],
+ "c5ee6ac0": [
+  {
+   "file": "c5ee6ac0-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot with an increasing line of best fit, x from 0 to 14."
+  }
+ ],
+ "d0430601": [
+  {
+   "file": "d0430601-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of beach visitors versus average temperature with best-fit line."
+  }
+ ],
+ "9296553d": [
+  {
+   "file": "9296553d-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of points decreasing from (0, 6) to (5, 1)."
+  }
+ ],
+ "d1db8def": [
+  {
+   "file": "d1db8def-1.png",
+   "kind": "figure",
+   "alt": "Frequency table of movie theater survey responses, total 200."
+  }
+ ],
+ "ab7740a8": [
+  {
+   "file": "ab7740a8-1.png",
+   "kind": "choices",
+   "alt": "Answer choices A-D: four small tables of x and y values"
+  }
+ ],
+ "6e3ab4bf": [
+  {
+   "file": "6e3ab4bf-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of volunteers choosing gifts A, B, C, D"
+  }
+ ],
+ "90ba8f98": [
+  {
+   "file": "90ba8f98-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of data points with line of best fit"
+  }
+ ],
+ "2e511919": [
+  {
+   "file": "2e511919-1.png",
+   "kind": "figure",
+   "alt": "Line graph of estimated chipmunks by year, 1989 to 1999"
+  }
+ ],
+ "38525983": [
+  {
+   "file": "38525983-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of x and y points with line of best fit"
+  }
+ ],
+ "a478f9f5": [
+  {
+   "file": "a478f9f5-1.png",
+   "kind": "figure",
+   "alt": "Frequency table of three gemstone colors"
+  }
+ ],
+ "dae79de4": [
+  {
+   "file": "dae79de4-1.png",
+   "kind": "figure",
+   "alt": "Two-way table of customers by age and number of visits"
+  }
+ ],
+ "b6569d0e": [
+  {
+   "file": "b6569d0e-1.png",
+   "kind": "figure",
+   "alt": "Table of US presidents by age when first took office"
+  }
+ ],
+ "57481175": [
+  {
+   "file": "57481175-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of monkey counts by type in a sanctuary"
+  }
+ ],
+ "57f45509": [
+  {
+   "file": "57f45509-1.png",
+   "kind": "figure",
+   "alt": "Box plot on number line from 2 to 8"
+  }
+ ],
+ "f496d2c0": [
+  {
+   "file": "f496d2c0-1.png",
+   "kind": "figure",
+   "alt": "Table of room proportions by seating capacity"
+  }
+ ],
+ "8156d446": [
+  {
+   "file": "8156d446-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of beach visitors versus temperature with best-fit line"
+  }
+ ],
+ "9b9da812": [
+  {
+   "file": "9b9da812-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of points on x-y grid, values from 0 to 6"
+  }
+ ],
+ "e821a26d": [
+  {
+   "file": "e821a26d-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of nuclear electric energy over 10 years"
+  }
+ ],
+ "9eb896c5": [
+  {
+   "file": "9eb896c5-1.png",
+   "kind": "figure",
+   "alt": "Small scatterplot of points rising from left to right"
+  }
+ ],
+ "93779b53": [
+  {
+   "file": "93779b53-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of students voting for five activities"
+  }
+ ],
+ "a067c926": [
+  {
+   "file": "a067c926-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of students born in July to October"
+  }
+ ],
+ "5f3ee607": [
+  {
+   "file": "5f3ee607-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of decreasing points on x-y grid"
+  }
+ ],
+ "60512da5": [
+  {
+   "file": "60512da5-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of points with upward trend"
+  }
+ ],
+ "4cc05491": [
+  {
+   "file": "4cc05491-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot with line of best fit through origin"
+  }
+ ],
+ "89f20d9e": [
+  {
+   "file": "89f20d9e-1.png",
+   "kind": "figure",
+   "alt": "Table of age and group for 90 participants"
+  }
+ ],
+ "7b1a3200": [
+  {
+   "file": "7b1a3200-1.png",
+   "kind": "figure",
+   "alt": "Dot plot of sea star diameters from 16 to 20 inches"
+  }
+ ],
+ "79137c1b": [
+  {
+   "file": "79137c1b-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of house size versus sale price in Town H"
+  }
+ ],
+ "fdfc90e4": [
+  {
+   "file": "fdfc90e4-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot with downward-sloping line of best fit"
+  }
+ ],
+ "54d93874": [
+  {
+   "file": "54d93874-1.png",
+   "kind": "figure",
+   "alt": "Table of rock masses for Andrew and Maria"
+  }
+ ],
+ "e9129a5c": [
+  {
+   "file": "e9129a5c-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot with gently rising line of best fit"
+  }
+ ],
+ "916ffe9b": [
+  {
+   "file": "916ffe9b-1.png",
+   "kind": "figure",
+   "alt": "Poll results table for Angel Cruz and Terry Smith"
+  }
+ ],
+ "9ee22c16": [
+  {
+   "file": "9ee22c16-1.png",
+   "kind": "figure",
+   "alt": "Table of votes for Candidates A and B by gender"
+  }
+ ],
+ "70a2776f": [
+  {
+   "file": "70a2776f-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of lake temperature versus depth"
+  }
+ ],
+ "ecf8d15f": [
+  {
+   "file": "ecf8d15f-1.png",
+   "kind": "figure",
+   "alt": "Table of children choosing each sandwich type"
+  }
+ ],
+ "f8696cd8": [
+  {
+   "file": "f8696cd8-1.png",
+   "kind": "figure",
+   "alt": "Table of degree levels for HR and Accounting staff"
+  }
+ ],
+ "bc59c2d9": [
+  {
+   "file": "bc59c2d9-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of temperature versus altitude with best-fit line"
+  }
+ ],
+ "50b2807e": [
+  {
+   "file": "50b2807e-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of points with downward trend"
+  }
+ ],
+ "94237701": [
+  {
+   "file": "94237701-1.png",
+   "kind": "figure",
+   "alt": "Frequency table of scores for groups A and B"
+  }
+ ],
+ "24a1e6a7": [
+  {
+   "file": "24a1e6a7-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot with downward-sloping line of best fit"
+  }
+ ],
+ "39aa146d": [
+  {
+   "file": "39aa146d-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot with positive-slope line of best fit"
+  }
+ ],
+ "8d63b6f1": [
+  {
+   "file": "8d63b6f1-1.png",
+   "kind": "figure",
+   "alt": "Scatterplot of gray wolf weight versus offspring count"
+  }
+ ],
+ "3e4e2ab0": [
+  {
+   "file": "3e4e2ab0-1.png",
+   "kind": "figure",
+   "alt": "Two triangles ABC and CDE sharing point C, angles labeled"
+  }
+ ],
+ "f88f27e5": [
+  {
+   "file": "f88f27e5-1.png",
+   "kind": "figure",
+   "alt": "Intersecting lines r, s, t with angles 106, 23 and x"
+  }
+ ],
+ "5207e508": [
+  {
+   "file": "5207e508-1.png",
+   "kind": "figure",
+   "alt": "Parallel lines m and n cut by transversal t, angles 170 and w"
+  }
+ ],
+ "ecc98c87": [
+  {
+   "file": "ecc98c87-1.png",
+   "kind": "figure",
+   "alt": "Line k crossing lines r and s with angles w, x, y, z labeled"
+  }
+ ],
+ "9342ca50": [
+  {
+   "file": "9342ca50-1.png",
+   "kind": "figure",
+   "alt": "Quadrilateral BCDA with line t through A and C, angles x and y"
+  }
+ ],
+ "d12bca0a": [
+  {
+   "file": "d12bca0a-1.png",
+   "kind": "figure",
+   "alt": "Circle centered at origin through points (2, k) and (8, 0)"
+  }
+ ],
+ "659cb706": [
+  {
+   "file": "659cb706-1.png",
+   "kind": "figure",
+   "alt": "Right triangle XYZ with legs 27 and 35"
+  }
+ ],
+ "f6c32d0e": [
+  {
+   "file": "f6c32d0e-1.png",
+   "kind": "figure",
+   "alt": "Right triangle with sides x times root 3, x, and 2x"
+  }
+ ],
+ "947a3cde": [
+  {
+   "file": "947a3cde-1.png",
+   "kind": "figure",
+   "alt": "Segments MQ and NR intersecting at P, angles 70 and 60 labeled"
+  }
+ ],
+ "d5f349b7": [
+  {
+   "file": "d5f349b7-1.png",
+   "kind": "figure",
+   "alt": "Similar right triangles PQR and STU"
+  }
+ ],
+ "babd7461": [
+  {
+   "file": "babd7461-1.png",
+   "kind": "figure",
+   "alt": "Similar right triangles JKL and RST"
+  }
+ ],
+ "902dc959": [
+  {
+   "file": "902dc959-1.png",
+   "kind": "figure",
+   "alt": "Right triangle ABC with sides 29, 20, and 21"
+  }
+ ],
+ "096c7ef5": [
+  {
+   "file": "096c7ef5-1.png",
+   "kind": "figure",
+   "alt": "Coordinate grid with three points defining a circle"
+  }
+ ],
+ "51f26ce8": [
+  {
+   "file": "51f26ce8-1.png",
+   "kind": "figure",
+   "alt": "Triangles QPR and STR sharing vertex R on segment PT"
+  }
+ ],
+ "124bc42b": [
+  {
+   "file": "124bc42b-1.png",
+   "kind": "figure",
+   "alt": "Coordinate grid with rectangle ABCD"
+  }
+ ],
+ "c24e1bda": [
+  {
+   "file": "c24e1bda-1.png",
+   "kind": "figure",
+   "alt": "Parallel lines m and n cut by transversal t, angle 134 labeled"
+  }
+ ],
+ "c8345903": [
+  {
+   "file": "c8345903-1.png",
+   "kind": "figure",
+   "alt": "Circle with center O and points A, B, C, D on it"
+  }
+ ],
+ "2bddbc1b": [
+  {
+   "file": "2bddbc1b-1.png",
+   "kind": "figure",
+   "alt": "Right triangle ABC with hypotenuse 42 and leg 41"
+  }
+ ],
+ "bd87bc09": [
+  {
+   "file": "bd87bc09-1.png",
+   "kind": "figure",
+   "alt": "Right triangle ABC with hypotenuse 26"
+  }
+ ],
+ "87a9a2d4": [
+  {
+   "file": "87a9a2d4-1.png",
+   "kind": "figure",
+   "alt": "Right triangle ABC with leg 35 and hypotenuse 171"
+  }
+ ],
+ "e6f2ace7": [
+  {
+   "file": "e6f2ace7-1.png",
+   "kind": "figure",
+   "alt": "Right triangle with legs 3 and 7"
+  }
+ ],
+ "b0c5ece5": [
+  {
+   "file": "b0c5ece5-1.png",
+   "kind": "figure",
+   "alt": "Right triangle with hypotenuse 19, legs 4 and b"
+  }
+ ],
+ "52f7b898": [
+  {
+   "file": "52f7b898-1.png",
+   "kind": "figure",
+   "alt": "Right triangle ABC with hypotenuse 54 and 30 degree angle at B"
+  }
+ ],
+ "69b0d79d": [
+  {
+   "file": "69b0d79d-1.png",
+   "kind": "figure",
+   "alt": "Circle with center O, chord AB, and point C"
+  }
+ ],
+ "6b838d7d": [
+  {
+   "file": "6b838d7d-1.png",
+   "kind": "figure",
+   "alt": "Right triangle JKL with hypotenuse 95"
+  }
+ ],
+ "2757549e": [
+  {
+   "file": "2757549e-1.png",
+   "kind": "figure",
+   "alt": "Right triangle ADE with segment BC parallel to DE"
+  }
+ ],
+ "4c95c7d4": [
+  {
+   "file": "4c95c7d4-1.png",
+   "kind": "figure",
+   "alt": "Logo of two shaded triangles forming a trapezoid"
+  }
+ ],
+ "933fee1a": [
+  {
+   "file": "933fee1a-1.png",
+   "kind": "figure",
+   "alt": "Triangles ABC and DEF with 32 and 58 degree angles"
+  }
+ ],
+ "64c1f044": [
+  {
+   "file": "64c1f044-1.png",
+   "kind": "figure",
+   "alt": "Right triangle with legs 7 and 26"
+  }
+ ],
+ "2f7c92ad": [
+  {
+   "file": "2f7c92ad-1.png",
+   "kind": "figure",
+   "alt": "Triangles CAE and CBD sharing vertex C, with right angles"
+  }
+ ],
+ "9d078710": [
+  {
+   "file": "9d078710-1.png",
+   "kind": "figure",
+   "alt": "Line l crossing parallel-candidate lines j and k with angles labeled"
+  }
+ ],
+ "94f7c9e2": [
+  {
+   "file": "94f7c9e2-1.png",
+   "kind": "figure",
+   "alt": "Right triangle QRS with leg RS of 18"
+  }
+ ],
+ "e0874bc2": [
+  {
+   "file": "e0874bc2-1.png",
+   "kind": "figure",
+   "alt": "Table of perimeters of similar triangles TUV and XYZ"
+  }
+ ],
+ "fc5ef8d3": [
+  {
+   "file": "fc5ef8d3-1.png",
+   "kind": "figure",
+   "alt": "Table of perimeters of similar triangles TUV and XYZ"
+  }
+ ],
+ "a4c05a1b": [
+  {
+   "file": "a4c05a1b-1.png",
+   "kind": "figure",
+   "alt": "Parallel lines r and s cut by transversal m"
+  }
+ ],
+ "331270b2": [
+  {
+   "file": "331270b2-1.png",
+   "kind": "figure",
+   "alt": "Rectangle labeled 5 centimeters by 20 centimeters"
+  }
+ ],
+ "0d3f51dc": [
+  {
+   "file": "0d3f51dc-1.png",
+   "kind": "figure",
+   "alt": "Parallel lines m and n cut by transversal t"
+  }
+ ],
+ "b5d62bba": [
+  {
+   "file": "b5d62bba-1.png",
+   "kind": "figure",
+   "alt": "Lines LQ, MP, LM, and PQ forming triangles LMR and PQR"
+  }
+ ],
+ "55bb437a": [
+  {
+   "file": "55bb437a-1.png",
+   "kind": "figure",
+   "alt": "Right triangle ABC with segment DE parallel to AC"
+  }
+ ],
+ "69f4bbdc": [
+  {
+   "file": "69f4bbdc-1.png",
+   "kind": "figure",
+   "alt": "Right triangle with a 13 degree angle and angle a"
+  }
+ ],
+ "de550be0": [
+  {
+   "file": "de550be0-1.png",
+   "kind": "figure",
+   "alt": "Right triangle with hypotenuse 21 and leg 6"
+  }
+ ],
+ "800e71b8": [
+  {
+   "file": "800e71b8-1.png",
+   "kind": "figure",
+   "alt": "Circle with points M, N, and P on the circumference"
+  }
+ ],
+ "2adbf1b1": [
+  {
+   "file": "2adbf1b1-1.png",
+   "kind": "figure",
+   "alt": "Parallel lines m and n cut by transversal t"
+  }
+ ],
+ "7268586c": [
+  {
+   "file": "7268586c-1.png",
+   "kind": "figure",
+   "alt": "Triangle PQR with angles 24 and 132 degrees and x at R."
+  }
+ ],
+ "4a141e77": [
+  {
+   "file": "4a141e77-1.png",
+   "kind": "figure",
+   "alt": "Parallel lines p and r cut by transversal t, with angles x and 72 degrees."
+  }
+ ],
+ "014edcb7": [
+  {
+   "file": "014edcb7-1.png",
+   "kind": "figure",
+   "alt": "Triangle PQR with side QR extended through R to point S."
+  }
+ ],
+ "a6097ec2": [
+  {
+   "file": "a6097ec2-1.png",
+   "kind": "figure",
+   "alt": "Right triangle with hypotenuse 73, base 63, and angle x at top."
+  }
+ ],
+ "eeb4143c": [
+  {
+   "file": "eeb4143c-1.png",
+   "kind": "figure",
+   "alt": "Triangle ABC with base segments 5 and 7, heights x and y labeled."
+  }
+ ],
+ "a456f28c": [
+  {
+   "file": "a456f28c-1.png",
+   "kind": "figure",
+   "alt": "Two intersecting lines forming vertical angles labeled 1 and 2."
+  }
+ ],
+ "6933b3d9": [
+  {
+   "file": "6933b3d9-1.png",
+   "kind": "figure",
+   "alt": "Right triangle RST with sides 12 and 5 labeled."
+  }
+ ],
+ "afa3c48b": [
+  {
+   "file": "afa3c48b-1.png",
+   "kind": "figure",
+   "alt": "Transversal crossing parallel lines m and n, with angles x and 26 degrees."
+  }
+ ],
+ "1c3d613c": [
+  {
+   "file": "1c3d613c-1.png",
+   "kind": "figure",
+   "alt": "Triangles ABC and DEF, not drawn to scale."
+  }
+ ],
+ "e9c5bfb2": [
+  {
+   "file": "e9c5bfb2-1.png",
+   "kind": "figure",
+   "alt": "Two rectangles ABCD and QRST with labeled side lengths 12, 5 and 10 inches."
+  }
+ ],
+ "f3f06c3a": [
+  {
+   "file": "f3f06c3a-1.png",
+   "kind": "figure",
+   "alt": "Rectangle with sides labeled x on top and y on the right."
+  }
+ ],
+ "1318dfea": [
+  {
+   "file": "1318dfea-1.png",
+   "kind": "figure",
+   "alt": "Segments WZ and XY intersecting at Q, with angles a at W and Y."
+  }
+ ],
+ "29e9b28c": [
+  {
+   "file": "29e9b28c-1.png",
+   "kind": "figure",
+   "alt": "Triangle with sides labeled x, y, and z."
+  }
+ ],
+ "cab8f907": [
+  {
+   "file": "cab8f907-1.png",
+   "kind": "figure",
+   "alt": "Right triangle with legs labeled 9 and 4."
+  }
+ ],
+ "bf8d843e": [
+  {
+   "file": "bf8d843e-1.png",
+   "kind": "figure",
+   "alt": "Triangle ABC with altitude BD, angles 30 and 60 degrees, side 12."
+  }
+ ],
+ "d71550d0": [
+  {
+   "file": "d71550d0-1.png",
+   "kind": "figure",
+   "alt": "Two intersecting lines with angles r and s marked."
+  }
+ ],
+ "de9148c4": [
+  {
+   "file": "de9148c4-1.png",
+   "kind": "figure",
+   "alt": "Right triangle with legs 12 and 3, hypotenuse c."
+  }
+ ],
+ "36661021": [
+  {
+   "file": "36661021-1.png",
+   "kind": "figure",
+   "alt": "Right triangle with legs 9 and 6, hypotenuse c."
+  }
+ ],
+ "95ba2d09": [
+  {
+   "file": "95ba2d09-1.png",
+   "kind": "figure",
+   "alt": "Circle centered at O with points P, Q, R, T on labeled axes."
+  }
+ ],
+ "adae6543": [
+  {
+   "file": "adae6543-1.png",
+   "kind": "figure",
+   "alt": "Segment LQ crossing MP at R, with LM parallel to PQ."
+  }
+ ],
+ "0815a5af": [
+  {
+   "file": "0815a5af-1.png",
+   "kind": "figure",
+   "alt": "Circle with center O and diameters PR and QS, points labeled."
+  }
+ ],
+ "d21270da": [
+  {
+   "file": "d21270da-1.png",
+   "kind": "figure",
+   "alt": "Line t intersecting lines r and s, with angles 24 and x."
+  }
+ ],
+ "c9f8d1e9": [
+  {
+   "file": "c9f8d1e9-1.png",
+   "kind": "figure",
+   "alt": "Right triangle with legs a and b and hypotenuse c."
+  }
+ ],
+ "697b3954": [
+  {
+   "file": "697b3954-1.png",
+   "kind": "figure",
+   "alt": "Triangles ABC and BDE sharing vertex B, with sides r and s."
+  }
+ ],
+ "64d1f49f": [
+  {
+   "file": "64d1f49f-1.png",
+   "kind": "figure",
+   "alt": "Two intersecting lines with angles w and z marked."
+  }
+ ],
+ "13d9a1c3": [
+  {
+   "file": "13d9a1c3-1.png",
+   "kind": "figure",
+   "alt": "Right triangle PQR with hypotenuse 8 and 30-degree angle at R."
+  }
+ ],
+ "099526fc": [
+  {
+   "file": "099526fc-1.png",
+   "kind": "figure",
+   "alt": "Coordinate grid with segment from (-6, 4) to (3, 10)."
+  }
+ ],
+ "ffc39dc5": [
+  {
+   "file": "ffc39dc5-1.png",
+   "kind": "figure",
+   "alt": "Quadrilateral CDEF with diagonal DF, angles x and y marked."
+  }
+ ],
+ "8364487a": [
+  {
+   "file": "8364487a-1.png",
+   "kind": "figure",
+   "alt": "Right triangle TUV with right angle at U, angle 25 at V, side 76."
+  }
+ ],
+ "a38c0183": [
+  {
+   "file": "a38c0183-1.png",
+   "kind": "figure",
+   "alt": "Coordinate grid with a circle centered at (-2, 0) on labeled axes."
+  }
+ ],
+ "dba6a25a": [
+  {
+   "file": "dba6a25a-1.png",
+   "kind": "figure",
+   "alt": "Triangle with segment BD parallel to AE, sides 6, 8 and 18 labeled."
+  }
+ ],
+ "0013adbd": [
+  {
+   "file": "0013adbd-1.png",
+   "kind": "figure",
+   "alt": "Line t intersecting parallel lines j and k, with angles labeled."
+  }
+ ],
+ "053e5e9f": [
+  {
+   "file": "053e5e9f-1.png",
+   "kind": "figure",
+   "alt": "Right triangle QRS with right angle at R and side 25 labeled."
+  }
+ ],
+ "e0d2e21a": [
+  {
+   "file": "e0d2e21a-1.png",
+   "kind": "figure",
+   "alt": "Triangle ABC with 60 degree angle at A beside larger triangle XYZ."
+  }
+ ],
+ "6c67dd47": [
+  {
+   "file": "6c67dd47-1.png",
+   "kind": "figure",
+   "alt": "Triangle XYZ with altitude from Z to side XY."
+  }
+ ],
+ "145337bc": [
+  {
+   "file": "145337bc-1.png",
+   "kind": "figure",
+   "alt": "Right triangle with 45-degree angles, leg 24 and base x."
+  }
+ ],
+ "6a3fbec3": [
+  {
+   "file": "6a3fbec3-1.png",
+   "kind": "figure",
+   "alt": "Right triangle ABC with altitude BD to side AC."
+  }
+ ],
+ "3b44439b": [
+  {
+   "file": "3b44439b-1.png",
+   "kind": "figure",
+   "alt": "Parallel lines p and q cut by transversal t, with angles x and 142."
+  }
+ ],
+ "cce343bd": [
+  {
+   "file": "cce343bd-1.png",
+   "kind": "figure",
+   "alt": "Parallel lines g and h cut by transversal j, with angles x and 48."
+  }
+ ],
+ "a15b3219": [
+  {
+   "file": "a15b3219-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of municipality responses to inquiries by announcement timing."
+  }
+ ],
+ "1b47897e": [
+  {
+   "file": "1b47897e-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of bloom time for tomato and mustard plants by bumblebee damage."
+  }
+ ],
+ "75e07a4d": [
+  {
+   "file": "75e07a4d-1.png",
+   "kind": "figure",
+   "alt": "Table of sample Gemini mission food items by day and meal."
+  }
+ ],
+ "702eb7e3": [
+  {
+   "file": "702eb7e3-1.png",
+   "kind": "figure",
+   "alt": "Grouped bar chart of UK economic policy uncertainty, 2005-2010."
+  }
+ ],
+ "1281dfd5": [
+  {
+   "file": "1281dfd5-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of lizard species by percent of maximal speed, escaping vs pursuing."
+  }
+ ],
+ "d83c3d54": [
+  {
+   "file": "d83c3d54-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of Provo River bank grass, bare soil, and forest cover areas, 1987-2006."
+  }
+ ],
+ "95388117": [
+  {
+   "file": "95388117-1.png",
+   "kind": "figure",
+   "alt": "Table of land area covered by two Antarctic flowering plant species, 2009 and 2018."
+  }
+ ],
+ "403fb4e4": [
+  {
+   "file": "403fb4e4-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of female farmer percentage by crop type in three Ondo State regions."
+  }
+ ],
+ "0147b080": [
+  {
+   "file": "0147b080-1.png",
+   "kind": "figure",
+   "alt": "Table of four pyramids with country, height, and age."
+  }
+ ],
+ "040583a5": [
+  {
+   "file": "040583a5-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of banana ripening time with and without ethylene at four temperatures."
+  }
+ ],
+ "7a1877be": [
+  {
+   "file": "7a1877be-1.png",
+   "kind": "figure",
+   "alt": "Table of nucleobase concentrations in Murchison meteorite and soil samples."
+  }
+ ],
+ "69d913d1": [
+  {
+   "file": "69d913d1-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of fur seal REM sleep as percent of baseline, Day 1 and Day 2."
+  }
+ ],
+ "bc7b1a04": [
+  {
+   "file": "bc7b1a04-1.png",
+   "kind": "figure",
+   "alt": "Table of three studies' estimated average velocity of the LMC."
+  }
+ ],
+ "d6e97054": [
+  {
+   "file": "d6e97054-1.png",
+   "kind": "figure",
+   "alt": "Table of four food-choice studies by location, context, population, and participants."
+  }
+ ],
+ "3dc911d6": [
+  {
+   "file": "3dc911d6-1.png",
+   "kind": "figure",
+   "alt": "Line chart of percent of Congress members who were veterans, House vs Senate, 1953-2023."
+  }
+ ],
+ "d5b9ed0d": [
+  {
+   "file": "d5b9ed0d-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of mean ratings for three review conditions on two measures."
+  }
+ ],
+ "6a6bbac3": [
+  {
+   "file": "6a6bbac3-1.png",
+   "kind": "figure",
+   "alt": "Table of clamshell tools by depth and whether collected from beach or seafloor."
+  }
+ ],
+ "be19faa1": [
+  {
+   "file": "be19faa1-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of sites by local heating needs met under two surface temperatures."
+  }
+ ],
+ "645fd11a": [
+  {
+   "file": "645fd11a-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of average individuals reporting directly to CEOs, three periods."
+  }
+ ],
+ "6177abc5": [
+  {
+   "file": "6177abc5-1.png",
+   "kind": "figure",
+   "alt": "Table of video game availability percentages by initial release years."
+  }
+ ],
+ "a9040290": [
+  {
+   "file": "a9040290-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of additional electricity wind turbines could generate, West and Midwest."
+  }
+ ],
+ "bc1b8a42": [
+  {
+   "file": "bc1b8a42-1.png",
+   "kind": "figure",
+   "alt": "Table of bus stops with shaded shelter by highest average surface temperature."
+  }
+ ],
+ "15873d14": [
+  {
+   "file": "15873d14-1.png",
+   "kind": "figure",
+   "alt": "Line chart of maize export percentages for Argentina, Brazil, and US, 2009-2014."
+  }
+ ],
+ "8a584241": [
+  {
+   "file": "8a584241-1.png",
+   "kind": "figure",
+   "alt": "Line chart of seed germination percent over time with and without H2S treatment."
+  }
+ ],
+ "7edfb2c5": [
+  {
+   "file": "7edfb2c5-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of estimated temperatures Evron Quarry artifacts were exposed to."
+  }
+ ],
+ "f452410b": [
+  {
+   "file": "f452410b-1.png",
+   "kind": "figure",
+   "alt": "Table of footprint analysis results for two La Torre theropod track sets."
+  }
+ ],
+ "a16128e2": [
+  {
+   "file": "a16128e2-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of ULE attribution to urban population and GDP per capita growth by region."
+  }
+ ],
+ "0cf13ece": [
+  {
+   "file": "0cf13ece-1.png",
+   "kind": "figure",
+   "alt": "Table of recording years for four female bottlenose dolphins."
+  }
+ ],
+ "da438257": [
+  {
+   "file": "da438257-1.png",
+   "kind": "figure",
+   "alt": "Grouped bar chart of China's imports by type for 2000, 2003, and 2006."
+  }
+ ],
+ "01f19bf3": [
+  {
+   "file": "01f19bf3-1.png",
+   "kind": "figure",
+   "alt": "Line chart of median first-marriage ages by sex and country, 1900-2000."
+  }
+ ],
+ "f8244f7c": [
+  {
+   "file": "f8244f7c-1.png",
+   "kind": "figure",
+   "alt": "Table of thrasher bill surface area and habitat temperature ranges by species."
+  }
+ ],
+ "9debe79a": [
+  {
+   "file": "9debe79a-1.png",
+   "kind": "figure",
+   "alt": "Table of July temperatures at four Navajo Nation locations."
+  }
+ ],
+ "3fc06a91": [
+  {
+   "file": "3fc06a91-1.png",
+   "kind": "figure",
+   "alt": "Table of employment percentages by sector in France and the US, 1800-2012."
+  }
+ ],
+ "8a668840": [
+  {
+   "file": "8a668840-1.png",
+   "kind": "figure",
+   "alt": "Line chart of monthly sunshine hours, April to September, Anchorage and Fairbanks."
+  }
+ ],
+ "68905c1f": [
+  {
+   "file": "68905c1f-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of spoiled vs unspoiled average enjoyment ratings for six stories."
+  }
+ ],
+ "b8199d5a": [
+  {
+   "file": "b8199d5a-1.png",
+   "kind": "figure",
+   "alt": "Table of total area and 2022 population for Kuwait, Bahrain, and Qatar."
+  }
+ ],
+ "30c3aa98": [
+  {
+   "file": "30c3aa98-1.png",
+   "kind": "figure",
+   "alt": "Line graph of copper production in Montana, Arizona, and Michigan, 1889-1909."
+  }
+ ],
+ "239d3535": [
+  {
+   "file": "239d3535-1.png",
+   "kind": "figure",
+   "alt": "Line graph of population of four Canadian cities, 1871-1901."
+  }
+ ],
+ "4042ff0b": [
+  {
+   "file": "4042ff0b-1.png",
+   "kind": "figure",
+   "alt": "Table of comfort ratings and preferred temperature adjustments for three participants."
+  }
+ ],
+ "b30a2613": [
+  {
+   "file": "b30a2613-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of spider population count with and without lizards, days 1-30."
+  }
+ ],
+ "b71861fc": [
+  {
+   "file": "b71861fc-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of percent of participants mentioning three factors."
+  }
+ ],
+ "f0602c99": [
+  {
+   "file": "f0602c99-1.png",
+   "kind": "figure",
+   "alt": "Table of average monetized productivity loss at 12 weeks and 12 months."
+  }
+ ],
+ "a95075c5": [
+  {
+   "file": "a95075c5-1.png",
+   "kind": "figure",
+   "alt": "Table of mean ratings after 21 days for placebo-aware and control groups."
+  }
+ ],
+ "742fd8ba": [
+  {
+   "file": "742fd8ba-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of zinc and iron metal content with and without kanamycin exposure."
+  }
+ ],
+ "84b6fb49": [
+  {
+   "file": "84b6fb49-1.png",
+   "kind": "figure",
+   "alt": "Line graph of mean adhesion strength of graphite-AAm pair at 0-3 V."
+  }
+ ],
+ "a9ac31e4": [
+  {
+   "file": "a9ac31e4-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of areas of three Swiss glaciers in the 2016 inventory."
+  }
+ ],
+ "df34b586": [
+  {
+   "file": "df34b586-1.png",
+   "kind": "figure",
+   "alt": "Line graph of Singer sewing machine sales in four countries, 1903-1918."
+  }
+ ],
+ "b29c520a": [
+  {
+   "file": "b29c520a-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of energy density of four fuels in MJ/L."
+  }
+ ],
+ "7c21b4b5": [
+  {
+   "file": "7c21b4b5-1.png",
+   "kind": "figure",
+   "alt": "Table of survey percentages choosing two sign-in methods in UK, Japan, India."
+  }
+ ],
+ "f71802d6": [
+  {
+   "file": "f71802d6-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of nonhexagonal cell percentages in three honeybee species."
+  }
+ ],
+ "e1546fd6": [
+  {
+   "file": "e1546fd6-1.png",
+   "kind": "figure",
+   "alt": "Table of nitrate and phosphate concentrations in lava-affected and outside seawater."
+  }
+ ],
+ "9452092c": [
+  {
+   "file": "9452092c-1.png",
+   "kind": "figure",
+   "alt": "Table of mycorrhizal fungi effects on mass of three plant species."
+  }
+ ],
+ "626a1308": [
+  {
+   "file": "626a1308-1.png",
+   "kind": "figure",
+   "alt": "Table of data sources for Neptune temperature analysis instruments."
+  }
+ ],
+ "3233c162": [
+  {
+   "file": "3233c162-1.png",
+   "kind": "figure",
+   "alt": "Line graph of manganese-to-calcium ratio, Alboran Sea and Mauritanian coast."
+  }
+ ],
+ "d74b9bc6": [
+  {
+   "file": "d74b9bc6-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of days per winter lakes have surface ice, 1980-81 and 2005-06."
+  }
+ ],
+ "a2b0fc3b": [
+  {
+   "file": "a2b0fc3b-1.png",
+   "kind": "figure",
+   "alt": "Line graph of urban population percentages for four countries, 1970-2020."
+  }
+ ],
+ "d5da74be": [
+  {
+   "file": "d5da74be-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of jasmonic and salicylic acid levels in tomato plants by treatment."
+  }
+ ],
+ "4411e15b": [
+  {
+   "file": "4411e15b-1.png",
+   "kind": "figure",
+   "alt": "Table of fiber diameters for Mouflon, Navajo-Churro, and Spanish Merino sheep."
+  }
+ ],
+ "81498c6a": [
+  {
+   "file": "81498c6a-1.png",
+   "kind": "figure",
+   "alt": "Table of average citrus prices received by US growers, 2020-2021."
+  }
+ ],
+ "38e79659": [
+  {
+   "file": "38e79659-1.png",
+   "kind": "figure",
+   "alt": "Table of attendance and hosting cost for four US world's fairs."
+  }
+ ],
+ "02848335": [
+  {
+   "file": "02848335-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of power conversion efficiency for spray and spin coated ETLs."
+  }
+ ],
+ "25b70215": [
+  {
+   "file": "25b70215-1.png",
+   "kind": "figure",
+   "alt": "Table of effect values of neighboring species on pollinator visits."
+  }
+ ],
+ "55df0275": [
+  {
+   "file": "55df0275-1.png",
+   "kind": "figure",
+   "alt": "Table of ablation rates for iron, potassium, and sodium by dust source"
+  }
+ ],
+ "1703403b": [
+  {
+   "file": "1703403b-1.png",
+   "kind": "figure",
+   "alt": "Line graph of average monthly rainfall in four Puerto Rican cities, May to September"
+  }
+ ],
+ "cbecb873": [
+  {
+   "file": "cbecb873-1.png",
+   "kind": "figure",
+   "alt": "Table of whale body length, filter time, and lunges per dive"
+  }
+ ],
+ "eb775f90": [
+  {
+   "file": "eb775f90-1.png",
+   "kind": "figure",
+   "alt": "Table of annual US car production and companies, 1910 to 1925"
+  }
+ ],
+ "80fd9454": [
+  {
+   "file": "80fd9454-1.png",
+   "kind": "figure",
+   "alt": "Table of percentage of available eggs eaten by cane toad tadpoles"
+  }
+ ],
+ "c4bee178": [
+  {
+   "file": "c4bee178-1.png",
+   "kind": "figure",
+   "alt": "Table of dwarf planets, their moon counts, and moon names"
+  }
+ ],
+ "b470d853": [
+  {
+   "file": "b470d853-1.png",
+   "kind": "figure",
+   "alt": "Line graph of 2021 monthly recreation visits to four national parks"
+  }
+ ],
+ "ff18829b": [
+  {
+   "file": "ff18829b-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of average ratings of urban agriculture contributions by group"
+  }
+ ],
+ "e2829dd7": [
+  {
+   "file": "e2829dd7-1.png",
+   "kind": "figure",
+   "alt": "Line graph of infrared beam breaks by mice sex and CNO or saline treatment"
+  }
+ ],
+ "a7c52fa4": [
+  {
+   "file": "a7c52fa4-1.png",
+   "kind": "figure",
+   "alt": "Table of mean seconds spent per flower for four pollinator genera"
+  }
+ ],
+ "ccf414c9": [
+  {
+   "file": "ccf414c9-1.png",
+   "kind": "figure",
+   "alt": "Table of e-book sales percentages by genre in 2006, 2011, and 2016"
+  }
+ ],
+ "e18d75ea": [
+  {
+   "file": "e18d75ea-1.png",
+   "kind": "figure",
+   "alt": "Table of depth ranges for four deep-sea fish species"
+  }
+ ],
+ "a04807d8": [
+  {
+   "file": "a04807d8-1.png",
+   "kind": "figure",
+   "alt": "Table of museum visits in millions, 2016 to 2019, for two museums"
+  }
+ ],
+ "a0203977": [
+  {
+   "file": "a0203977-1.png",
+   "kind": "figure",
+   "alt": "Table of annual international tourist spending in four Asian countries"
+  }
+ ],
+ "0992bd73": [
+  {
+   "file": "0992bd73-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of UK survey trust ratings by year and relationship type"
+  }
+ ],
+ "6af80ff3": [
+  {
+   "file": "6af80ff3-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of banded sand catsharks found in three sponges by sex"
+  }
+ ],
+ "0ec15b5a": [
+  {
+   "file": "0ec15b5a-1.png",
+   "kind": "figure",
+   "alt": "Table of incorporated and unincorporated self-employment rates, 2015"
+  }
+ ],
+ "cf7491c1": [
+  {
+   "file": "cf7491c1-1.png",
+   "kind": "figure",
+   "alt": "Table of characteristics of five recently discovered gas exoplanets"
+  }
+ ],
+ "df37c087": [
+  {
+   "file": "df37c087-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of weight in grams for three aerial robots"
+  }
+ ],
+ "b6de3fee": [
+  {
+   "file": "b6de3fee-1.png",
+   "kind": "figure",
+   "alt": "Line graph of Chesapeake Bay seagrass area by type, 2012 to 2019"
+  }
+ ],
+ "5d453dcc": [
+  {
+   "file": "5d453dcc-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of voting probability by political orientation and information level"
+  }
+ ],
+ "d102706f": [
+  {
+   "file": "d102706f-1.png",
+   "kind": "figure",
+   "alt": "Table of tyrannosaurid bite force estimates by study and method"
+  }
+ ],
+ "23b5cb59": [
+  {
+   "file": "23b5cb59-1.png",
+   "kind": "figure",
+   "alt": "Table of electoral college and popular votes in the 1844 election"
+  }
+ ],
+ "cebfb2c6": [
+  {
+   "file": "cebfb2c6-1.png",
+   "kind": "figure",
+   "alt": "Table of dated ages of lunar samples from select missions"
+  }
+ ],
+ "7933a3c7": [
+  {
+   "file": "7933a3c7-1.png",
+   "kind": "figure",
+   "alt": "Table of projected annual costs and profits of three biofuel models"
+  }
+ ],
+ "e441da80": [
+  {
+   "file": "e441da80-1.png",
+   "kind": "figure",
+   "alt": "Line graph of investigative articles per year in the Albuquerque Journal, 2010 to 2019"
+  }
+ ],
+ "c73620ab": [
+  {
+   "file": "c73620ab-1.png",
+   "kind": "figure",
+   "alt": "Line graph of fracture toughness by temperature for two alloys"
+  }
+ ],
+ "e37f79a7": [
+  {
+   "file": "e37f79a7-1.png",
+   "kind": "figure",
+   "alt": "Table of US housing starts for January through April 2022"
+  }
+ ],
+ "82bdf676": [
+  {
+   "file": "82bdf676-1.png",
+   "kind": "figure",
+   "alt": "Line graph of likability ratings by ignoble-trait score and candidate type"
+  }
+ ],
+ "0b634641": [
+  {
+   "file": "0b634641-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of percent of drawings containing mammals, birds, and insects"
+  }
+ ],
+ "e35aa99b": [
+  {
+   "file": "e35aa99b-1.png",
+   "kind": "figure",
+   "alt": "Bar chart of mortar compressive strength by shell aggregate mixture, days 7 and 28"
+  }
+ ],
+ "11f49b56": [
+  {
+   "file": "11f49b56-1.png",
+   "kind": "figure",
+   "alt": "Table of observed broadleaf arrowhead traits by flowering day"
+  }
+ ],
+ "dd349efc": [
+  {
+   "file": "dd349efc-1.png",
+   "kind": "figure",
+   "alt": "Table: likelihood ratings that robots can work effectively in five occupations"
+  }
+ ],
+ "629fb8a9": [
+  {
+   "file": "629fb8a9-1.png",
+   "kind": "figure",
+   "alt": "Table: percent of resolution makers by resolution type and age bracket"
+  }
+ ],
+ "010fa3f0": [
+  {
+   "file": "010fa3f0-1.png",
+   "kind": "figure",
+   "alt": "Table: simulated aquifer input and irrigation change by precipitation concentration"
+  }
+ ],
+ "2c06139b": [
+  {
+   "file": "2c06139b-1.png",
+   "kind": "figure",
+   "alt": "Table: tadpole body mass and toxin measures by population density"
+  }
+ ],
+ "e99a38ec": [
+  {
+   "file": "e99a38ec-1.png",
+   "kind": "figure",
+   "alt": "Bar graph: average humility scores for three participant groups"
+  }
+ ],
+ "01c1d9ee": [
+  {
+   "file": "01c1d9ee-1.png",
+   "kind": "figure",
+   "alt": "Table: Swahili speakers and population percentage in three countries"
+  }
+ ],
+ "0b96fa93": [
+  {
+   "file": "0b96fa93-1.png",
+   "kind": "figure",
+   "alt": "Table: maximum height and North American nativity of five maple trees"
+  }
+ ],
+ "b074cc05": [
+  {
+   "file": "b074cc05-1.png",
+   "kind": "figure",
+   "alt": "Bar graph: Hawaii technology jobs by category in 2010 and 2019"
+  }
+ ],
+ "1db1a9a6": [
+  {
+   "file": "1db1a9a6-1.png",
+   "kind": "figure",
+   "alt": "Bar graph: cantaloupe yield by year, control versus nitrogen fertilizer"
+  }
+ ],
+ "37a49687": [
+  {
+   "file": "37a49687-1.png",
+   "kind": "figure",
+   "alt": "Line graph: young fish collected at Red Sea mangrove sites by season"
+  }
+ ],
+ "89f71526": [
+  {
+   "file": "89f71526-1.png",
+   "kind": "figure",
+   "alt": "Bar graph: deformation rate of five volcanoes in centimeters per month"
+  }
+ ],
+ "3430be35": [
+  {
+   "file": "3430be35-1.png",
+   "kind": "figure",
+   "alt": "Bar graph: mean chosen ticket prices in two studies by messaging condition"
+  }
+ ],
+ "5cf5c0d3": [
+  {
+   "file": "5cf5c0d3-1.png",
+   "kind": "figure",
+   "alt": "Table: credited film output of four early Indigenous film figures"
+  }
+ ],
+ "2df00359": [
+  {
+   "file": "2df00359-1.png",
+   "kind": "figure",
+   "alt": "Table: organic compounds detected in sequential extracts from sample A0106"
+  }
+ ],
+ "b2e54b50": [
+  {
+   "file": "b2e54b50-1.png",
+   "kind": "figure",
+   "alt": "Table: correlations of congestion ratings with crowd density and velocity"
+  }
+ ],
+ "cca6fae9": [
+  {
+   "file": "cca6fae9-1.png",
+   "kind": "figure",
+   "alt": "Table: delta 15-N values in seagrass samples from four Yucatan sites"
+  }
+ ],
+ "8af28416": [
+  {
+   "file": "8af28416-1.png",
+   "kind": "figure",
+   "alt": "Bar graph: US states with the greatest number of organic farms in 2016"
+  }
+ ],
+ "7bc877e6": [
+  {
+   "file": "7bc877e6-1.png",
+   "kind": "figure",
+   "alt": "Table: electricity capacity trends for four renewable technologies in Indonesia"
+  }
+ ],
+ "303bcc41": [
+  {
+   "file": "303bcc41-1.png",
+   "kind": "figure",
+   "alt": "Bar graph: global biomass of the top four wild land mammal species"
+  }
+ ],
+ "145da981": [
+  {
+   "file": "145da981-1.png",
+   "kind": "figure",
+   "alt": "Table: revenue change after paywall introduction for five newspapers"
+  }
+ ],
+ "224428ac": [
+  {
+   "file": "224428ac-1.png",
+   "kind": "figure",
+   "alt": "Line graph: California condor populations, captive and wild, 2014 to 2020"
+  }
+ ],
+ "ede3f942": [
+  {
+   "file": "ede3f942-1.png",
+   "kind": "figure",
+   "alt": "Table: total areas of five tribal nations in California"
+  }
+ ],
+ "7dab4d5d": [
+  {
+   "file": "7dab4d5d-1.png",
+   "kind": "figure",
+   "alt": "Bar graph: mean attentiveness scores by leave condition and test administration"
+  }
+ ],
+ "014b3394": [
+  {
+   "file": "014b3394-1.png",
+   "kind": "figure",
+   "alt": "Table: torpor and arousal measures for Alaska marmots and Arctic ground squirrels"
+  }
+ ],
+ "46e45728": [
+  {
+   "file": "46e45728-1.png",
+   "kind": "figure",
+   "alt": "Table: daily distance traveled by adult mountain lions by season and sex"
+  }
+ ],
+ "84136d69": [
+  {
+   "file": "84136d69-1.png",
+   "kind": "figure",
+   "alt": "Table: survey responses on actions to conserve energy, by action category"
+  }
+ ],
+ "43f4013a": [
+  {
+   "file": "43f4013a-1.png",
+   "kind": "figure",
+   "alt": "Table: global strontium seawater curve, 87Sr/86Sr ratios and ages"
+  }
+ ],
+ "faaf484f": [
+  {
+   "file": "faaf484f-1.png",
+   "kind": "figure",
+   "alt": "Table: percent of residents in favor of more bike paths by city area"
+  }
+ ],
+ "627d93e3": [
+  {
+   "file": "627d93e3-1.png",
+   "kind": "figure",
+   "alt": "Bar graph: modeled radial growth of sugar maple trees by climate scenario"
+  }
+ ],
+ "df9c5a1d": [
+  {
+   "file": "df9c5a1d-1.png",
+   "kind": "figure",
+   "alt": "Table: juvenile plants on bare ground and in vegetation patches, five species"
+  }
+ ],
+ "46a31ca1": [
+  {
+   "file": "46a31ca1-1.png",
+   "kind": "figure",
+   "alt": "Bar graph: relative contributions of processes to fungal and prokaryotic assembly"
+  }
+ ],
+ "23e2421a": [
+  {
+   "file": "23e2421a-1.png",
+   "kind": "figure",
+   "alt": "Bar graph: number of university improvement suggestions by suggestion type"
+  }
+ ],
+ "522f37a1": [
+  {
+   "file": "522f37a1-1.png",
+   "kind": "figure",
+   "alt": "Table: start and end times of total eclipse in four US cities"
+  }
+ ],
+ "df8caadd": [
+  {
+   "file": "df8caadd-1.png",
+   "kind": "figure",
+   "alt": "Table: partial list of candidate de-extinction species and extinction dates"
+  }
+ ],
+ "94c726fb": [
+  {
+   "file": "94c726fb-1.png",
+   "kind": "figure",
+   "alt": "Table: millions of metric tons of copper mined in 1995 and 2020"
+  }
+ ],
+ "a81a6f89": [
+  {
+   "file": "a81a6f89-1.png",
+   "kind": "figure",
+   "alt": "Table: percentage of hermit crabs trying to flip a shell by vibration level"
+  }
+ ],
+ "5ff1ba73": [
+  {
+   "file": "5ff1ba73-1.png",
+   "kind": "figure",
+   "alt": "Table of guilds, inhabitants, and guilds per inhabitant in four French cities"
+  }
+ ],
+ "94978129": [
+  {
+   "file": "94978129-1.png",
+   "kind": "figure",
+   "alt": "Table of speech rate and information rate for five languages"
+  }
+ ],
+ "0014477f": [
+  {
+   "file": "0014477f-1.png",
+   "kind": "figure",
+   "alt": "Table of total areas of five Pueblo nations in New Mexico"
+  }
+ ],
+ "5c73f0cc": [
+  {
+   "file": "5c73f0cc-1.png",
+   "kind": "figure",
+   "alt": "Bar graph of lithium recovered by two recycling processes for two battery types"
+  }
+ ],
+ "805bd1d6": [
+  {
+   "file": "805bd1d6-1.png",
+   "kind": "figure",
+   "alt": "Line graph of rotor diameter shares for newly installed US wind turbines, 2011-2021"
+  }
+ ],
+ "cc21a85b": [
+  {
+   "file": "cc21a85b-1.png",
+   "kind": "figure",
+   "alt": "Line graph of camp counts by season and terrain type"
+  }
+ ],
+ "800771e5": [
+  {
+   "file": "800771e5-1.png",
+   "kind": "figure",
+   "alt": "Line graph of science research submissions by topic, 2016-2019"
+  }
+ ],
+ "35ec767c": [
+  {
+   "file": "35ec767c-1.png",
+   "kind": "figure",
+   "alt": "Table of corn-related vocabulary across Southeastern language families"
+  }
+ ],
+ "24c1b7e4": [
+  {
+   "file": "24c1b7e4-1.png",
+   "kind": "figure",
+   "alt": "Table of percentage point changes in US outlays by congressional status"
+  }
+ ],
+ "11c00ab9": [
+  {
+   "file": "11c00ab9-1.png",
+   "kind": "figure",
+   "alt": "Table of estimated impacts of invasive predators on threatened species"
+  }
+ ],
+ "56f477fb": [
+  {
+   "file": "56f477fb-1.png",
+   "kind": "figure",
+   "alt": "Table of ecosystem services affected by invasive species by region and type"
+  }
+ ],
+ "af125459": [
+  {
+   "file": "af125459-1.png",
+   "kind": "figure",
+   "alt": "Table of clamshell tools by depth and collection origin in a cave"
+  }
+ ],
+ "cbdd5287": [
+  {
+   "file": "cbdd5287-1.png",
+   "kind": "figure",
+   "alt": "Line graph of fruit fly survival rates after infection by genotype"
+  }
+ ],
+ "995bbe7e": [
+  {
+   "file": "995bbe7e-1.png",
+   "kind": "figure",
+   "alt": "Line graph of agriculture and forestry employment in Czech Republic and Austria"
+  }
+ ],
+ "6317295c": [
+  {
+   "file": "6317295c-1.png",
+   "kind": "figure",
+   "alt": "Table of properties of five rotating radio transients"
+  }
+ ],
+ "ab94d40a": [
+  {
+   "file": "ab94d40a-1.png",
+   "kind": "figure",
+   "alt": "Table of time spent reading about five London museums by ranking group"
+  }
+ ],
+ "54be8f96": [
+  {
+   "file": "54be8f96-1.png",
+   "kind": "figure",
+   "alt": "Table of orbital periods and radii of TRAPPIST-1 planets and Earth"
+  }
+ ]
+}
