@@ -48,8 +48,12 @@ export function recurringMistakes(
     if (s.count < min) continue;
     let cause: MistakeCause | null = null;
     let best = 1;
-    for (const [c, n] of s.causes)
-      if (n > best) ((best = n), (cause = c as MistakeCause));
+    for (const [c, n] of s.causes) {
+      if (n > best) {
+        best = n;
+        cause = c as MistakeCause;
+      }
+    }
     out.push({
       skill,
       count: s.count,
