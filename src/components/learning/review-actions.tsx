@@ -61,12 +61,15 @@ export function StartReviewButton({
   );
 }
 
-export function DailyQuestionButton({ label }: { label: string }) {
+export function DailyQuestionButton({ label, srLabel }: { label: string; /** Full name for screen readers when the label is short, e.g. "Open". */ srLabel?: string }) {
   const [pending, start] = useTransition();
   const fail = useLimitToast();
   return (
     <Button
       variant="outline"
+      size={srLabel ? "sm" : undefined}
+      aria-label={srLabel}
+      className={srLabel ? "shrink-0" : undefined}
       disabled={pending}
       onClick={() =>
         start(async () => {

@@ -1,19 +1,20 @@
 import { getFormatter, getTranslations } from "next-intl/server";
+import { ChevronRight } from "lucide-react";
 import { requireUser } from "@/server/auth/session";
 import { getDashboardStats } from "@/server/stats/dashboard";
 import { activityDays } from "@/server/stats/analytics";
 import { topBarStats } from "@/server/stats/topbar";
 import { notebookCounts } from "@/server/review/service";
-import { db } from "@/lib/db";
 import { daysUntil } from "@/lib/goals";
-import { buildPath } from "@/lib/path";
-import { dayInZone, startOfDayInZone } from "@/lib/stats/streak";
-import type { ScoreEstimate } from "@/lib/mock/scoring";
+import { buildPath, MASTERY, MIN_ANSWERS } from "@/lib/path";
+import { dayInZone } from "@/lib/stats/streak";
+import { DOMAINS } from "@/lib/taxonomy";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
+import { Container, Facts, PageHeader, Panel, PanelHeader } from "@/components/layout/page-header";
 import { ScoreEntry } from "@/components/learning/score-entry";
 import { DailyQuestionButton } from "@/components/learning/review-actions";
-import { PathView, Rail, type RailData, type UnitVM } from "@/components/path/path-view";
+import { PracticeButton } from "@/components/practice/practice-button";
 
 const DAILY_QUESTIONS = 20;
 
@@ -22,25 +23,23 @@ export async function generateMetadata() {
   return { title: t("title") };
 }
 
-/** SAT overview (brief §6): the skill path on the left, score/week/quests/weak spots on the right. */
+/**
+ * SAT overview (layout plan §19, "grouped list" template): the score in a few facts,
+ * then today's three steps and the weakest skills, each row with one action.
+ */
 export default async function SatOverviewPage({ searchParams }: { searchParams: Promise<{ start?: string }> }) {
   const user = await requireUser("/sat");
   const t = await getTranslations("path");
   const tx = await getTranslations("taxonomy");
-  const td = await getTranslations("dashboard");
   const tc = await getTranslations("coach");
   const format = await getFormatter();
   const { start } = await searchParams;
 
-  const since = startOfDayInZone(new Date(), user.timeZone);
-  const [s, notebook, week, top, mocks, official, todaysDrills] = await Promise.all([
+  const [s, notebook, week, top] = await Promise.all([
     getDashboardStats(user.id, user.timeZone),
     notebookCounts(user.id),
     activityDays(user.id, user.timeZone, 1),
-    topBarStats(user.id, user.timeZone),
-    db.attempt.findMany({ where: { userId: user.id, kind: "MOCK", status: "COMPLETED" }, orderBy: { completedAt: "asc" }, take: 12, select: { scores: true } }),
-    db.officialScore.findMany({ where: { userId: user.id }, orderBy: { takenOn: "asc" }, take: 12, select: { total: true } }),
-    db.attempt.findMany({ where: { userId: user.id, kind: "DRILL", status: "COMPLETED", completedAt: { gte: since } }, select: { correctCount: true, totalCount: true } }),
+    topBarStats(user.id),
   ]);
 
   const todayUtc = new Date().toISOString().slice(0, 10);
@@ -49,101 +48,143 @@ export default async function SatOverviewPage({ searchParams }: { searchParams: 
 
   // Past test date: ask how it went first.
   const pastCard = days != null && days < 0 && (
-    <div className="mb-8 flex flex-col items-center gap-5 rounded-3xl border border-border bg-surface p-6 text-center shadow-sm sm:flex-row sm:text-start">
-      <div className="flex-1">
-        <h2 className="font-display text-xl font-extrabold">{t("past.title")}</h2>
-        <p className="mt-1 text-muted-foreground">{t("past.body")}</p>
+    <Panel className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0">
+        <h2 className="text-lg font-semibold tracking-tight">{t("past.title")}</h2>
+        <p className="text-sm text-muted-foreground">{t("past.body")}</p>
       </div>
-      <div className="flex flex-col gap-2 sm:items-end">
+      <div className="flex shrink-0 flex-wrap items-center gap-3">
         <ScoreEntry today={todayUtc} trigger={<Button>{t("past.log")}</Button>} />
         <Link href="/settings" className="text-sm font-semibold text-primary hover:underline">
           {t("past.newDate")}
         </Link>
       </div>
-    </div>
+    </Panel>
   );
 
   if (isNew) {
     return (
-      <div className="mx-auto flex w-full max-w-[560px] flex-1 flex-col justify-center px-4 py-12">
+      <Container size="narrow">
+        <PageHeader title={t("title")} />
         {pastCard}
-        <div className="rounded-[32px] border border-border bg-surface p-8 text-center shadow-[0_24px_50px_-30px_rgb(15_23_42/0.3)] dark:shadow-none">
-          <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight">{t("newUser.title")}</h1>
-          <p className="mt-2 text-muted-foreground">{t("newUser.body")}</p>
-          <div className="mt-6 flex flex-col gap-3">
+        <Panel className="space-y-5 p-6 text-center">
+          <div className="space-y-1">
+            <h2 className="text-xl font-semibold tracking-tight">{t("newUser.title")}</h2>
+            <p className="text-muted-foreground">{t("newUser.body")}</p>
+          </div>
+          <div className="flex flex-col gap-3">
             <Button asChild size="lg">
               <Link href="/sat/tests">{t("newUser.test")}</Link>
             </Button>
             <ScoreEntry today={todayUtc} trigger={<Button size="lg" variant="outline">{t("newUser.have")}</Button>} />
-            <Link href="/sat?start=1" className="mt-1 text-sm font-semibold text-muted-foreground hover:text-foreground">
+            <Link href="/sat?start=1" className="text-sm font-semibold text-muted-foreground hover:text-foreground">
               {t("newUser.skip")}
             </Link>
           </div>
-        </div>
-      </div>
+        </Panel>
+      </Container>
     );
   }
 
-  const { units } = buildPath(s.bySkill, notebook.due);
-  const unitVMs: UnitVM[] = units.map((u) => {
-    let lesson = 0;
-    return {
-      index: u.index,
-      domain: u.domain,
-      title: tx(`domains.${u.domain as "ALGEBRA"}`),
-      section: u.section,
-      done: u.done,
-      total: u.total,
-      nodes: u.nodes.map((n) => ({
-        id: n.id,
-        kind: n.kind,
-        state: n.state,
-        key: n.key,
-        mastery: n.mastery,
-        title: n.kind === "lesson" ? tx(`skills.${n.key as "INFERENCES"}`) : "",
-        lesson: n.kind === "lesson" ? ++lesson : undefined,
-      })),
-    };
-  });
-
+  const { current } = buildPath(s.bySkill, notebook.due);
+  const nextSkill = current?.kind === "lesson" ? current.key : null;
   const todayLocal = dayInZone(new Date(), user.timeZone);
   const answeredToday = week.find((d) => d.day === todayLocal)?.count ?? 0;
-  const bestDrill = todaysDrills.some((a) => (a.totalCount ?? 0) >= 5 && (a.correctCount ?? 0) / (a.totalCount ?? 1) >= 0.9);
-  const history = [
-    ...official.map((o) => o.total),
-    ...mocks.map((a) => (a.scores as ScoreEstimate | null)?.total?.score).filter((v): v is number => typeof v === "number"),
-  ].slice(-8);
+  const allSkills = DOMAINS.flatMap((d) => [...d.skills]);
+  const mastered = s.bySkill.filter((r) => r.total >= MIN_ANSWERS && r.correct / r.total >= MASTERY).length;
+  const weak = s.weakSkills.slice(0, 3);
+  const skillName = (k: string) => tx(`skills.${k as "INFERENCES"}`);
 
-  const rail: RailData = {
-    score: top.score,
-    history,
-    week: week.map((d) => {
-      const name = format.dateTime(new Date(`${d.day}T12:00:00Z`), { weekday: "long", timeZone: "UTC" });
-      const state = (d.count ?? 0) > 0 ? "done" : d.day === todayLocal ? "today" : d.count == null ? "future" : "missed";
-      const key = state === "done" ? "weekDone" : state === "today" ? "weekToday" : state === "missed" ? "weekMissed" : "weekFuture";
-      return { label: format.dateTime(new Date(`${d.day}T12:00:00Z`), { weekday: "narrow", timeZone: "UTC" }), state, description: td(key, { day: name }) };
-    }),
-    quests: [
-      { label: t("rail.q1", { n: DAILY_QUESTIONS }), n: answeredToday, of: DAILY_QUESTIONS, tone: "primary" },
-      { label: t("rail.q2"), n: bestDrill ? 1 : 0, of: 1, tone: "correct" },
-      { label: t("rail.q3"), n: 0, of: notebook.due, tone: "review" },
-    ],
-    weak: s.weakSkills.slice(0, 3).map((w) => ({ key: w.key, label: tx(`skills.${w.key as "INFERENCES"}`), pct: Math.round((w.correct / w.total) * 100) })),
-    units: unitVMs.map((u) => ({ index: u.index, title: u.title, done: u.done, total: u.total, section: u.section })),
-  };
+  const rowCls = "flex items-center justify-between gap-4 px-5 py-4";
+  const linkButton = (href: string, label: string, sr: string) => (
+    <Button asChild variant="outline" size="sm" className="shrink-0">
+      <Link href={href}>
+        {label}
+        <span className="sr-only">{sr}</span>
+        <ChevronRight aria-hidden />
+      </Link>
+    </Button>
+  );
 
   return (
-    <div className="mx-auto w-full max-w-[1280px] px-4 pt-6 pb-16 sm:px-6 lg:px-10 lg:pt-10">
-      <h1 className="sr-only">{t("title")}</h1>
+    <Container size="narrow">
+      <PageHeader
+        title={t("title")}
+        description={t("intro")}
+        actions={<ScoreEntry today={todayUtc} trigger={<Button variant="outline">{t("addScore")}</Button>} />}
+      />
       {pastCard}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
-        <aside className="min-w-0 lg:sticky lg:top-24 lg:order-2 lg:self-start">
-          <Rail data={rail} questSlot={<DailyQuestionButton label={tc("dailyQuestion")} />} scoreSlot={<ScoreEntry today={todayUtc} trigger={<Button size="sm" variant="outline">{t("rail.addScore")}</Button>} />} />
-        </aside>
-        <div className="min-w-0 lg:order-1">
-          <PathView units={unitVMs} dueReviews={notebook.due} />
-        </div>
-      </div>
-    </div>
+
+      <Panel className="p-5">
+        <Facts
+          items={[
+            { label: t("score"), value: top.score ?? t("noScore") },
+            {
+              label: t("testDate"),
+              value:
+                days != null && days >= 0 && user.testDate ? (
+                  t("daysLeft", { days, date: format.dateTime(user.testDate, { dateStyle: "medium" }) })
+                ) : (
+                  <Link href="/settings" className="text-primary hover:underline">
+                    {t("setDate")}
+                  </Link>
+                ),
+            },
+            { label: t("masteredLabel"), value: t("masteredValue", { done: mastered, total: allSkills.length }) },
+            { label: t("today"), value: t("answeredToday", { n: answeredToday, of: DAILY_QUESTIONS }) },
+          ]}
+        />
+      </Panel>
+
+      <section aria-labelledby="sat-today">
+        <Panel className="overflow-hidden">
+          <PanelHeader id="sat-today" title={t("todayTitle")} meta={t("todayMeta")} />
+          <ul className="divide-y divide-border">
+            {nextSkill && (
+              <li className={rowCls}>
+                <div className="min-w-0">
+                  <p className="font-medium">{skillName(nextSkill)}</p>
+                  <p className="text-sm text-muted-foreground">{t("nextSkill")}</p>
+                </div>
+                <PracticeButton skill={nextSkill} label={t("practice")} srLabel={t("practiceNamed", { name: skillName(nextSkill) })} className="shrink-0" />
+              </li>
+            )}
+            <li className={rowCls}>
+              <div className="min-w-0">
+                <p className="font-medium">{t("mistakes")}</p>
+                <p className="text-sm text-muted-foreground">{t("mistakesMeta", { count: notebook.due })}</p>
+              </div>
+              {linkButton("/sat/review", t("review"), t("mistakes"))}
+            </li>
+            <li className={rowCls}>
+              <div className="min-w-0">
+                <p className="font-medium">{tc("dailyQuestion")}</p>
+                <p className="text-sm text-muted-foreground">{t("dailyMeta")}</p>
+              </div>
+              <DailyQuestionButton label={t("open")} srLabel={tc("dailyQuestion")} />
+            </li>
+          </ul>
+        </Panel>
+      </section>
+
+      {weak.length > 0 && (
+        <section aria-labelledby="sat-weak">
+          <Panel className="overflow-hidden">
+            <PanelHeader id="sat-weak" title={t("weakTitle")} meta={t("weakMeta")} />
+            <ul className="divide-y divide-border">
+              {weak.map((w) => (
+                <li key={w.key} className={rowCls}>
+                  <div className="min-w-0">
+                    <p className="font-medium">{skillName(w.key)}</p>
+                    <p className="text-sm text-muted-foreground">{t("weakRow", { pct: Math.round((w.correct / w.total) * 100), count: w.total })}</p>
+                  </div>
+                  <PracticeButton skill={w.key} label={t("practice")} srLabel={t("practiceNamed", { name: skillName(w.key) })} className="shrink-0" />
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        </section>
+      )}
+    </Container>
   );
 }

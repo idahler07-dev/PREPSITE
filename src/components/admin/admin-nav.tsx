@@ -6,7 +6,6 @@ import {
   BarChart3,
   LineChart,
   BookOpen,
-  Languages,
   CreditCard,
   Ticket,
   ClipboardCheck,
@@ -45,7 +44,6 @@ export function AdminNav({
         { href: "/manage/ai-drafts", label: t("aiDrafts"), icon: Sparkles },
         { href: "/manage/sources", label: t("sources"), icon: Library },
         { href: "/manage/mocks", label: t("mocks"), icon: FileText },
-        { href: "/manage/vocab", label: t("vocab"), icon: Languages },
       ],
     },
     {

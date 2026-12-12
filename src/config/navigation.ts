@@ -6,7 +6,7 @@
  * Structure (two levels, never three). Admissions is the main goal, so it comes first:
  *   Home (the admissions dashboard)
  *   Admissions: Colleges, My list, Deadlines, Essays, Applications, Financial aid
- *   SAT prep:   Overview, Study plan, Practice, Practice tests, Review, Question bank, Vocabulary, Progress
+ *   SAT prep:   Overview, Study plan, Practice, Practice tests, Review, Question bank, Progress
  *   AI counselor
  *   Account (sidebar foot): Settings, Plan and billing, then role-only pages
  * A page's own sub-pages show as tabs under the top bar (e.g. Progress: Overview, History).
@@ -26,7 +26,6 @@ export type NavIcon =
   | "diagnostic"
   | "review"
   | "bank"
-  | "vocab"
   | "progress"
   | "history"
   | "colleges"
@@ -129,7 +128,6 @@ export const APP_NAV: NavSectionDef[] = [
       },
       { key: "review", href: "/sat/review", label: "review" },
       { key: "bank", href: "/sat/question-bank", label: "questionBank" },
-      { key: "vocab", href: "/sat/vocab", label: "vocab" },
       {
         key: "progress",
         href: "/sat/progress",
@@ -188,7 +186,8 @@ export const MOVED_PATHS: { from: string; to: string; exact?: boolean }[] = [
   { from: "/diagnostic", to: "/sat/diagnostic" },
   { from: "/review", to: "/sat/review" },
   { from: "/question-bank", to: "/sat/question-bank" },
-  { from: "/vocab", to: "/sat/vocab" },
+  { from: "/vocab", to: "/sat" },
+  { from: "/sat/vocab", to: "/sat" },
   { from: "/analytics", to: "/sat/progress" },
   { from: "/history", to: "/sat/progress/history" },
   { from: "/billing", to: "/settings/billing" },

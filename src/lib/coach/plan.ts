@@ -4,6 +4,7 @@ import { DOMAINS } from "@/lib/taxonomy";
  * The study coach's weekly plan, built with fixed rules (the AI only writes
  * a short note on top). Days run Monday to Sunday.
  */
+/** "vocab" only appears in plans saved before the vocabulary page was removed; those tasks are hidden. */
 export type TaskKind = "drill" | "review" | "mock" | "vocab" | "rest";
 
 export interface PlanTask {
@@ -147,8 +148,6 @@ export function buildWeeklyPlan(input: CoachInput): WeeklyPlan {
       reviewLeft -= n;
       minutes -= Math.ceil(n * 1.5);
     }
-    tasks.push({ kind: "vocab", minutes: 5 });
-    minutes -= 5;
     if (minutes >= 5 && focusSkills.length) {
       const skill = focusSkills[focus++ % focusSkills.length]!;
       tasks.push({
@@ -190,7 +189,7 @@ function carryMissed(
   for (const d of days) {
     if (d.date >= today || active.has(d.date)) continue;
     const study = d.tasks.filter(
-      (t) => t.kind === "drill" || t.kind === "review" || t.kind === "vocab",
+      (t) => t.kind === "drill" || t.kind === "review",
     );
     if (!study.length) continue;
     for (const t of study) {

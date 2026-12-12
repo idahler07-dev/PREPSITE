@@ -13,7 +13,6 @@ import {
   startReview,
 } from "@/server/review/service";
 import { MISTAKE_CAUSES } from "@/lib/srs/patterns";
-import { gradeWord } from "@/server/vocab/service";
 import { generatePlan } from "@/server/coach/service";
 import { db } from "@/lib/db";
 import { DOMAINS } from "@/lib/taxonomy";
@@ -87,16 +86,7 @@ export async function tagMistake(raw: unknown) {
   });
 }
 
-// ─── Vocabulary, official scores, study plan ────────────────────────────────
-
-export async function gradeVocabCard(raw: unknown) {
-  return run(async () => {
-    const user = await requireApiUser();
-    if (!(await rateLimit(`vocab:${user.id}`, 600, 3600)).ok)
-      throw new HttpError(429, "RATE_LIMITED");
-    return gradeWord(user.id, raw);
-  });
-}
+// ─── Official scores, study plan ────────────────────────────────────────────
 
 const scoreSchema = z
   .object({

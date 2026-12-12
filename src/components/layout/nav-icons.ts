@@ -2,7 +2,6 @@
 import {
   Target,
   BarChart3,
-  BookOpen,
   CalendarClock,
   CalendarDays,
   ClipboardList,
@@ -40,7 +39,6 @@ export const NAV_ICONS: Record<NavIcon, LucideIcon> = {
   diagnostic: Gauge,
   review: NotebookPen,
   bank: ListChecks,
-  vocab: BookOpen,
   progress: BarChart3,
   history: History,
   colleges: GraduationCap,

@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "title": "{name}: SAT prep with a plan you can see working",
-    "description": "Practice for the digital SAT with questions written by teachers, a calm exam-like test screen, AI explanations and progress you can trust.",
-    "ogAlt": "{name}: Your SAT score, planned and proven."
+    "title": "{name}: US college applications and SAT prep in one place",
+    "description": "Build your college list, track deadlines and essays, and prepare for the SAT with one account.",
+    "ogAlt": "{name}: US college applications and SAT prep in one place."
   },
   "common": {
     "loading": "Loading…",
@@ -78,7 +78,6 @@
     "billing": "Plan and payments",
     "plan": "Plan",
     "review": "Review",
-    "vocab": "Vocabulary",
     "howItWorks": "How it works",
     "mistakes": "Mistakes",
     "analytics": "Analytics",
@@ -142,122 +141,6 @@
     "dark": "Dark",
     "darkMode": "Dark mode",
     "system": "System"
-  },
-  "home": {
-    "title": "Your SAT score, <i>planned</i> and <hl>proven</hl>.",
-    "subtitle": "Teacher-written questions, an exam-like test screen and a study plan that adapts to you. Practise a little every day and watch your estimate climb.",
-    "ctaPrimary": "Start free practice",
-    "ctaSecondary": "Take a diagnostic",
-    "noCard": "Free to start. No card needed.",
-    "question": {
-      "label": "Try a question",
-      "check": "Check answer",
-      "correct": "Correct!",
-      "incorrect": "Not quite. The answer is {key}.",
-      "explanation": "Why",
-      "more": "Practise 10 more",
-      "again": "Try again",
-      "choice": "Choice {key}",
-      "pick": "Pick an answer, then check it."
-    },
-    "how": {
-      "label": "How it works",
-      "title": "Three steps, <i>every</i> week",
-      "body": "Start with a short diagnostic, follow the plan it builds for you, and practise the skills that move your score most.",
-      "steps": {
-        "diagnose": {
-          "title": "Diagnose",
-          "body": "A short mixed test shows where you stand in each skill."
-        },
-        "plan": {
-          "title": "Plan",
-          "body": "A weekly plan that fits your test date and the time you have."
-        },
-        "practice": {
-          "title": "Practise",
-          "body": "Drills and full tests on an exam-like screen, with help when you're stuck."
-        }
-      }
-    },
-    "pricing": {
-      "label": "Pricing",
-      "title": "Simple <i>pricing</i>",
-      "subtitle": "Start free. Upgrade when you want unlimited practice.",
-      "cta": "Compare all plans",
-      "recommended": "Recommended"
-    },
-    "final": {
-      "title": "Your next score starts <i>today</i>.",
-      "body": "Ten questions a day is enough to feel the difference in two weeks.",
-      "cta": "Start free"
-    },
-    "publishedCount": "{count, plural, one {# question} other {# questions}} in our bank so far",
-    "mini": {
-      "score": "Estimated score",
-      "scoreRange": "Range {low}–{high}",
-      "streak": "Day streak",
-      "streakDays": "{count, plural, one {# day} other {# days}}",
-      "timer": "Time left",
-      "sample": "Sample data"
-    },
-    "nav": {
-      "features": "Features",
-      "pricing": "Pricing",
-      "faq": "FAQ",
-      "login": "Log in",
-      "start": "Start free"
-    },
-    "bank": {
-      "label": "Question bank",
-      "title": "Stuck? <i>Ask</i> the owl.",
-      "body": "Every question is written and checked by teachers. When you get one wrong, the owl explains it step by step, and every explanation is checked against the answer key.",
-      "cta": "Try a drill"
-    },
-    "plan": {
-      "label": "Study plan",
-      "title": "A plan that <hl>fits</hl> your week",
-      "body": "Set your target score and test date. Satify spreads the work across the days you have and adjusts after every test.",
-      "cta": "Build my plan",
-      "bubble": "Tuesday: 20 minutes of algebra. You've got this!",
-      "week": "This week",
-      "countdown": "Test day",
-      "days": "{count, plural, one {# day} other {# days}} to go"
-    },
-    "mocks": {
-      "label": "Mock tests",
-      "title": "The real thing, <i>minus</i> the nerves",
-      "body": "Full adaptive practice tests with two modules per section, a timer, question navigator, calculator and highlighter, so test day feels familiar.",
-      "cta": "See practice tests"
-    },
-    "analytics": {
-      "label": "Analytics",
-      "title": "Know <i>exactly</i> what to practise",
-      "body": "Every answer updates your skill map. See your weakest skills, your score trend and how you pace each module.",
-      "cta": "Start practising",
-      "skills": "Skill map",
-      "trend": "Score trend",
-      "pacing": "Pacing",
-      "pacingBody": "Average time per question, by module",
-      "module": "Module {n}",
-      "secs": "{count}s"
-    },
-    "faq": {
-      "label": "FAQ",
-      "title": "Questions, <i>answered</i>"
-    },
-    "skillsStrip": "Every skill on the Digital SAT, practised one by one",
-    "showcase": {
-      "title": "One place for",
-      "words": [
-        "Math",
-        "Reading and Writing",
-        "full practice tests",
-        "your study plan",
-        "every mistake"
-      ],
-      "sub": "Your plan, your score and your next drill on one calm screen. Scroll to see it.",
-      "alt": "The Satify dashboard: today's plan, the estimated score and the skill map"
-    }
   },
   "about": {
     "title": "About us",
@@ -1130,7 +1013,6 @@
       "aiUsage": "AI usage",
       "orders": "Orders",
       "promos": "Promo codes",
-      "vocab": "Vocabulary",
       "analytics": "Analytics",
       "colleges": "Colleges",
       "collegeReports": "College reports",
@@ -1642,27 +1524,6 @@
       "activate": "Activate",
       "deactivate": "Deactivate"
     },
-    "vocab": {
-      "title": "Vocabulary",
-      "subtitle": "Flashcard words. Write your own example sentences.",
-      "new": "New word",
-      "edit": "Edit “{word}”",
-      "hidden": "hidden",
-      "learners": "{count, plural, =0 {not studied yet} one {# student} other {# students}}",
-      "saved": "Saved.",
-      "duplicate": "This word already exists.",
-      "invalid": "Fill in the word, part of speech, definition and example.",
-      "word": "Word",
-      "partOfSpeech": "Part of speech",
-      "definition": "Definition (English)",
-      "example": "Example sentence",
-      "exampleHelp": "One sentence that shows the meaning from context.",
-      "uz": "Uzbek translation",
-      "ru": "Russian translation",
-      "save": "Save",
-      "hide": "Hide",
-      "show": "Show"
-    },
     "analytics": {
       "title": "Analytics",
       "subtitle": "How students use the site and how the questions perform. Last 30 days unless noted.",
@@ -1985,34 +1846,6 @@
       "tagHint": "Tag why you missed each question below to see what trips you up."
     }
   },
-  "vocab": {
-    "title": "Vocabulary",
-    "subtitle": "Words in context, on a spaced schedule.",
-    "doneSession": "Session done! Come back tomorrow for the next cards.",
-    "nothingDue": "No cards are due right now.",
-    "back": "Back to your path",
-    "error": "Could not save. Please try again.",
-    "progress": "Card {current} of {total}",
-    "card": "Flashcard",
-    "new": "new",
-    "show": "Show meaning",
-    "howWell": "How well did you know it?",
-    "grades": {
-      "again": "Again",
-      "hard": "Hard",
-      "good": "Good",
-      "easy": "Easy"
-    },
-    "stats": {
-      "due": "Due",
-      "learning": "Learning",
-      "new": "New"
-    },
-    "flip": "Flip card",
-    "doneTitle": "Deck cleared!",
-    "reviewed": "{count, plural, one {# card} other {# cards}} reviewed",
-    "keys": "Keys 1 to 4"
-  },
   "coach": {
     "title": "Study plan",
     "subtitle": "Your plan for this week: about {minutes} minutes a day.",
@@ -2106,9 +1939,6 @@
     "appNavigation": "App navigation",
     "menu": "Menu",
     "openMenu": "Open menu",
-    "countdown": "{days, plural, =0 {Test day!} one {# day to test day} other {# days to test day}}",
-    "countdownShort": "{days, plural, =0 {Today} other {#d}}",
-    "countdownLabel": "Your SAT is on {date}",
     "closeMenu": "Close menu",
     "groups": {
       "study": "Study",
@@ -2116,11 +1946,6 @@
       "account": "Account"
     },
     "more": "More",
-    "streak": "{count, plural, one {# day streak} other {# day streak}}",
-    "xp": "{count} XP",
-    "score": "Estimated score {score}",
-    "noScore": "No estimate yet",
-    "daysLeft": "{days, plural, =0 {Test day} one {# day to your SAT} other {# days to your SAT}}",
     "toggleSection": "Show or hide {section}",
     "sectionPages": "{section} pages",
     "pageTabs": "Pages in {page}",
@@ -2238,228 +2063,11 @@
   },
   "landing": {
     "nav": {
-      "how": "How it works",
       "calc": "Score calculator",
       "pricing": "Pricing",
       "start": "Start free",
       "login": "Log in",
-      "dashboard": "Open Satify"
-    },
-    "hero": {
-      "badge": "Built for the Digital SAT",
-      "title": "SAT prep that actually",
-      "words": [
-        "sticks.",
-        "works.",
-        "feels fun.",
-        "pays off."
-      ],
-      "sub": "Bite-size lessons, real test practice, and an owl that keeps you going.",
-      "start": "Start free",
-      "calc": "Calculate my score",
-      "alt": "The Satify learning path: finished lessons, today's lesson and what comes next"
-    },
-    "mock": {
-      "brand": "satify",
-      "nav": [
-        "Path",
-        "Practice",
-        "Tests",
-        "Progress",
-        "Mistakes",
-        "Profile"
-      ],
-      "unit": "Unit 3: Algebra",
-      "unitTitle": "Systems of equations",
-      "start": "Start",
-      "days": "31",
-      "streak": "12",
-      "xp": "340",
-      "score": "1340",
-      "scoreMax": "/ 1600",
-      "scoreDelta": "+50",
-      "week": "Week",
-      "weekDays": [
-        "M",
-        "T",
-        "W",
-        "T",
-        "F",
-        "S",
-        "S"
-      ],
-      "weekCount": "3/5",
-      "quests": "Daily quests",
-      "quest1": "20 questions",
-      "quest1n": "14/20",
-      "quest2": "90% on a drill",
-      "quest2n": "1/1",
-      "quest3": "Review mistakes",
-      "quest3n": "0/4",
-      "weak": "Weak spots",
-      "weak1": "Inferences",
-      "weak1n": "30%",
-      "weak2": "Trig",
-      "weak2n": "22%",
-      "chipStreak": "12",
-      "chipScore": "+50",
-      "chipCorrect": "Correct!"
-    },
-    "marquee": {
-      "label": "Every skill on the test, one at a time",
-      "features": [
-        "Bluebook-style tests",
-        "Desmos built in",
-        "Mistakes come back",
-        "Daily quests",
-        "Streaks and XP",
-        "Owl explanations",
-        "Vocabulary decks",
-        "Score calculator",
-        "Works on any phone",
-        "Dark mode"
-      ]
-    },
-    "stats": {
-      "skills": "SAT skills",
-      "practice": "practice on paid plans",
-      "free": "Free",
-      "freeLabel": "to start"
-    },
-    "how": {
-      "title": "How it works",
-      "steps": [
-        {
-          "title": "Find your score",
-          "body": "A short check shows where you stand."
-        },
-        {
-          "title": "Get your path",
-          "body": "Lessons ordered by what moves your score most."
-        },
-        {
-          "title": "Practise daily",
-          "body": "Five minutes a day. The owl keeps the streak alive."
-        },
-        {
-          "title": "Take real tests",
-          "body": "Full adaptive tests on a Bluebook-style screen."
-        }
-      ],
-      "q": "Most octopuses opened the jar, and many opened it faster on later attempts.",
-      "choices": [
-        "Faster on later tries",
-        "Refused other food",
-        "Only a few opened it"
-      ],
-      "estimate": "Your estimate",
-      "rw": "Reading and Writing",
-      "math": "Math"
-    },
-    "bento": {
-      "title": "Everything that moves your score",
-      "bluebook": {
-        "title": "Bluebook practice",
-        "body": "The same screen, tools and timer as test day."
-      },
-      "owl": {
-        "title": "Owl explanations",
-        "body": "Wrong answer? Three short steps, not an essay.",
-        "steps": [
-          "Find the claim",
-          "Match the evidence",
-          "Cross out the rest"
-        ]
-      },
-      "mistakes": {
-        "title": "Mistakes come back",
-        "due": "4",
-        "dueLabel": "due today"
-      },
-      "streaks": {
-        "title": "Streaks and quests"
-      },
-      "climb": {
-        "title": "Watch your score climb"
-      },
-      "calc": {
-        "title": "Score calculator",
-        "cta": "Try it"
-      }
-    },
-    "testday": {
-      "title": "Feels like test day.",
-      "section": "Section 1, Module 1: Reading and Writing",
-      "directions": "Directions",
-      "hide": "Hide",
-      "show": "Show",
-      "tools": [
-        "Highlights & Notes",
-        "Line Reader",
-        "Text Size",
-        "More"
-      ],
-      "passage": "Marine biologist Dilnoza Karimova studies how octopuses solve problems. In one experiment, she placed food inside a jar sealed with a screw-top lid. Most octopuses opened the jar within minutes, and <hl>many opened it faster on later attempts</hl>. Karimova argues that this improvement shows the animals were not simply trying random movements but were remembering what had worked before.",
-      "number": "4",
-      "mark": "Mark for Review",
-      "prompt": "Which choice best states the reason Karimova believes the octopuses were remembering their earlier attempts?",
-      "choices": [
-        "The octopuses opened the jar more quickly on later attempts.",
-        "The octopuses refused food that was not placed in a jar.",
-        "Only a few octopuses were able to open the jar at all.",
-        "The jar was sealed with a lid that was difficult to turn."
-      ],
-      "check": "Check answer",
-      "hint": "Press A to D to choose",
-      "correct": "Nice one! +10 XP",
-      "wrong": "Not quite. Answer: A",
-      "again": "Try again",
-      "elim": "Cross out choice {key}",
-      "resize": "Resize panes"
-    },
-    "testimonials": {
-      "title": "Students say"
-    },
-    "pricing": {
-      "title": "Start free. Go further when ready.",
-      "uzs": "UZS",
-      "usd": "USD",
-      "free": "Free",
-      "freePrice": "0",
-      "freeNote": "{count} questions a day",
-      "start": "Start",
-      "choose": "Choose",
-      "best": "Best value",
-      "monthlyNote": "Unlimited practice",
-      "testdayNote": "Until your SAT",
-      "perDay": "≈ {amount} a day",
-      "pay": "Payme or Click. No automatic renewals.",
-      "soon": "Coming soon"
-    },
-    "faq": {
-      "title": "Questions"
-    },
-    "final": {
-      "title": "Your first lesson takes 5 minutes.",
-      "cta": "Start free"
-    },
-    "ribbon": {
-      "a": [
-        "Practise daily",
-        "Bluebook-ready",
-        "Five minutes a day",
-        "Mistakes come back",
-        "Streaks and XP",
-        "Built for the Digital SAT"
-      ],
-      "b": [
-        "Reading and Writing",
-        "Math",
-        "Desmos built in",
-        "Real test timing",
-        "Owl explanations",
-        "Score calculator"
-      ]
+      "dashboard": "Open the app"
     }
   },
   "calc": {
@@ -2497,43 +2105,37 @@
     "rwShort": "R&W"
   },
   "path": {
-    "title": "Your path",
-    "unit": "Unit {n}",
-    "start": "Start",
-    "startBubble": "Start",
-    "again": "Practise again",
+    "title": "SAT prep",
+    "intro": "Your score, today's practice and the skills to work on next.",
+    "addScore": "Add a score",
+    "score": "Estimated score",
+    "noScore": "No score yet",
+    "testDate": "Test date",
+    "daysLeft": "{date} ({days, plural, =0 {today} one {# day left} other {# days left}})",
+    "setDate": "Set a date",
+    "masteredLabel": "Skills mastered",
+    "masteredValue": "{done} of {total}",
+    "today": "Today",
+    "answeredToday": "{n} of {of} questions",
+    "todayTitle": "Today",
+    "todayMeta": "Three short steps. Each one opens on its own.",
+    "nextSkill": "Next skill to master",
+    "practice": "Practice",
+    "practiceNamed": "Practice {name}",
+    "mistakes": "Mistakes to review",
+    "mistakesMeta": "{count, plural, =0 {Nothing due right now} one {# question is ready for another try} other {# questions are ready for another try}}",
     "review": "Review",
-    "lesson": "Lesson {i} of {n}",
-    "mastered": "Mastered",
-    "progress": "{pct}% right so far",
-    "notStarted": "10 questions on this skill",
-    "lockedTitle": "Locked",
-    "lockedBody": "Finish the lessons before this one to open it.",
-    "chest": "Unit review",
-    "chestBody": "10 mixed questions from this unit.",
-    "test": "Unit test",
-    "testBody": "20 questions on this unit, timed.",
-    "reviewNode": "Mistakes due",
-    "reviewBody": "{count, plural, one {# question is} other {# questions are}} ready for another try.",
-    "units": "Units",
-    "jump": "Jump to the current lesson",
-    "rail": {
-      "score": "Estimated score",
-      "noScore": "No score yet",
-      "addScore": "Add a score",
-      "week": "This week",
-      "quests": "Daily quests",
-      "q1": "Answer {n} questions",
-      "q2": "Score 90% on a drill",
-      "q3": "Clear your mistakes",
-      "weak": "Weak spots"
-    },
+    "dailyMeta": "One question, a new one each day.",
+    "open": "Open",
+    "weakTitle": "Weak spots",
+    "weakMeta": "Your lowest scores so far.",
+    "weakRow": "{pct}% correct · {count, plural, one {# question} other {# questions}}",
     "newUser": {
       "title": "Find your starting score",
       "body": "Take a short practice test, or add a score you already have.",
       "test": "Take a practice test",
       "have": "I have a score",
-      "skip": "Start at Unit 1"
+      "skip": "Skip and start practising"
     },
     "past": {
       "title": "How did it go?",
@@ -2543,143 +2145,26 @@
     }
   },
   "lp": {
-    "hero": {
-      "eyebrow": "Digital SAT prep",
-      "title": "Your SAT score, planned week by week.",
-      "sub": "Bluebook-style tests, questions written for the digital SAT, and every wrong answer explained.",
-      "primary": "Take the free diagnostic",
-      "secondary": "See how it works",
-      "note": "Free to start. No card needed."
-    },
-    "steps": {
-      "title": "How it works",
-      "items": [
-        {
-          "title": "Take the diagnostic",
-          "body": "A short mixed test shows your score range and every skill's level."
-        },
-        {
-          "title": "Get your plan",
-          "body": "A daily plan to your test date, built from what moves your score most."
-        },
-        {
-          "title": "Practice and test",
-          "body": "Drills, a mistake notebook and full adaptive tests on a test-day screen."
-        }
-      ]
-    },
-    "runner": {
-      "title": "Practice on the screen you'll see on test day.",
-      "body": "Two adaptive modules per section, the same timer, Desmos, the reference sheet, annotate, eliminate and flag.",
-      "callouts": [
-        "Timer with a 5-minute warning",
-        "Desmos and the reference sheet",
-        "Annotate and highlight",
-        "Eliminate answer choices",
-        "Mark for review",
-        "Question navigator"
-      ]
-    },
-    "explain": {
-      "title": "Every answer explained. Every trap named.",
-      "body": "Each explanation gives the idea in one line, the steps, and why each wrong choice is wrong.",
-      "q": "If 3x + 5 = 20, what is the value of 6x?",
-      "choices": [
-        "15",
-        "30",
-        "10",
-        "45"
-      ],
-      "correct": "B",
-      "idea": "Find x first, then double the 3x you already have.",
-      "steps": "3x + 5 = 20, so 3x = 15. Then 6x = 2 × 15 = 30.",
-      "traps": [
-        "A is 15, the value of 3x: the trap of stopping one step early.",
-        "C is 10, the value of 2x: doubling x instead of 3x.",
-        "D is 45, 3 × 15: tripling instead of doubling."
-      ],
-      "ideaLabel": "Idea:",
-      "stepsLabel": "Steps:"
-    },
-    "features": {
-      "title": "Everything that moves your score",
-      "items": [
-        {
-          "title": "Adaptive mock tests",
-          "body": "Full tests that route you to an easier or harder second module, scored on the 400 to 1600 scale."
-        },
-        {
-          "title": "Mistake notebook",
-          "body": "Missed questions come back after 1, 3, 7 and 21 days until you get them right twice."
-        },
-        {
-          "title": "Score range, not a guess",
-          "body": "Your estimate is a range that narrows as you practice, with the skills worth the most points listed first."
-        },
-        {
-          "title": "Hints before answers",
-          "body": "The AI tutor asks a guiding question first, and never contradicts the answer key."
-        },
-        {
-          "title": "Vocabulary in context",
-          "body": "High-frequency SAT words in real-style sentences, on spaced repetition."
-        },
-        {
-          "title": "Works on any device",
-          "body": "Phone, tablet or laptop, in light or dark mode."
-        }
-      ]
-    },
-    "pricing": {
-      "title": "Simple pricing",
-      "sub": "Start free. Upgrade when you want the full bank.",
-      "free": "Free",
-      "freePrice": "$0",
-      "freeItems": [
-        "Diagnostic test",
-        "1 full mock test",
-        "{count} practice questions a day",
-        "10 AI hints a day"
-      ],
-      "paidItems": [
-        "Every question in the bank",
-        "Unlimited mock tests",
-        "Mistake notebook and vocab",
-        "100 AI hints a day"
-      ],
-      "start": "Start free",
-      "choose": "Choose plan",
-      "soon": "Coming soon",
-      "best": "Most chosen",
-      "per": "{days} days",
-      "testday": "Until your test date",
-      "beta": "Paid plans open after the beta. Everything is free while we're in beta."
-    },
-    "faq": {
-      "title": "Questions"
-    },
-    "final": {
-      "title": "Start with a free diagnostic.",
-      "body": "About 40 minutes. No card needed.",
-      "cta": "Start free"
-    },
-    "sketch": {
-      "section": "Section 1, Module 1: Reading and Writing",
-      "timer": "31:42",
-      "tools": "Annotate · More",
-      "p1": "Marine biologists observed that most octopuses opened the jar on their first attempt, and many opened it faster on later attempts.",
-      "p2": "The researchers concluded that the animals were learning from experience.",
-      "q": "Which choice best states the main idea of the text?",
-      "choices": [
-        "The octopuses improved with practice.",
-        "The jar was too easy to open.",
-        "Few octopuses opened the jar.",
-        "The study needs more octopuses."
-      ],
-      "name": "Student name",
-      "progress": "Question 7 of 27",
-      "next": "Next"
-    }
+    "eyebrow": "College admissions and SAT prep",
+    "title": "Plan your US college applications in one place.",
+    "sub": "Build your college list, keep deadlines and essays on track, and prepare for the SAT with one account.",
+    "primary": "Get started free",
+    "secondary": "See pricing",
+    "note": "Free to start. No card needed.",
+    "points": [
+      {
+        "title": "Colleges",
+        "body": "Search colleges, compare them and keep your list in order."
+      },
+      {
+        "title": "Deadlines and essays",
+        "body": "Every deadline and essay for your list, in one place."
+      },
+      {
+        "title": "SAT prep",
+        "body": "Practice by skill, take full practice tests and review your mistakes."
+      }
+    ]
   },
   "adm": {
     "errors": {

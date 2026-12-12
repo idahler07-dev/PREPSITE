@@ -7,7 +7,6 @@ import { makeUser, resetDb } from "./helpers";
 process.env.EMAIL_TRANSPORT = "outbox";
 const { createDrill, getRunnerState, saveResponses, checkResponse, submitModule } = await import("@/server/attempts/service");
 const { startReview, startDailyQuestion, saveQuestionNote, notebookCounts } = await import("@/server/review/service");
-const { gradeWord, vocabSession } = await import("@/server/vocab/service");
 const { generatePlan, currentPlan } = await import("@/server/coach/service");
 const { sendEveningReminders } = await import("@/server/notify/jobs");
 
@@ -80,20 +79,8 @@ describe("mistake notebook (SM-2)", () => {
   });
 });
 
-describe("vocabulary and coach", () => {
+describe("coach", () => {
   beforeEach(resetDb);
-
-  it("introduces new words and schedules them", async () => {
-    const user = await makeUser();
-    await db.vocabWord.createMany({ data: ["alpha", "beta", "gamma"].map((word) => ({ word, partOfSpeech: "noun", definition: "d", example: `An ${word} example.` })) });
-    const first = await vocabSession(user.id);
-    expect(first.map((w) => w.word)).toEqual(["alpha", "beta", "gamma"]);
-    expect(first.every((w) => w.isNew)).toBe(true);
-    await gradeWord(user.id, { wordId: first[0]!.id, grade: "good" });
-    await gradeWord(user.id, { wordId: first[1]!.id, grade: "again" });
-    const next = await vocabSession(user.id, new Date(Date.now() + 2 * 86_400_000));
-    expect(next.filter((w) => !w.isNew).map((w) => w.word).sort()).toEqual(["alpha", "beta"]);
-  });
 
   it("builds this week's plan from practice and the test date", async () => {
     await bank(6);

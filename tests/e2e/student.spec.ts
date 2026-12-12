@@ -29,9 +29,10 @@ test("sign up → onboarding → drill → results → dashboard", async ({ page
   await expect(page.getByRole("heading", { name: "Drill results" })).toBeVisible();
   await expect(page.getByText(/^(sample|mk)-/i)).toHaveCount(0); // question codes only appear in the question bank
 
-  // The SAT path now has a first lesson to start, and the top bar shows XP.
+  // The SAT overview now lists today's steps, with the next skill to practise first.
   await page.goto("/sat");
-  await expect(page.getByRole("heading", { name: "Information and Ideas" }).filter({ visible: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Today", exact: true }).filter({ visible: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Practice / }).filter({ visible: true }).first()).toBeVisible();
 });
 
 test("answers survive a reload in the middle of a drill", async ({ page }) => {
