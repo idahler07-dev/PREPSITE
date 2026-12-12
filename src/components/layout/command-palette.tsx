@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Command } from "cmdk";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { BookOpen, CreditCard, LayoutDashboard, Library, Monitor, Moon, Search, Sun, Target, Zap } from "lucide-react";
+import { BookOpen, CreditCard, LayoutDashboard, Monitor, Moon, Search, Sun, Target, Zap } from "lucide-react";
 import { navForRoles } from "@/config/navigation";
 import { NAV_ICONS } from "@/components/layout/nav-icons";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -58,12 +58,11 @@ export function CommandPalette({ signedIn, openOnMount = false }: { signedIn: bo
   const publicPages = [
     { href: "/", label: nav("home"), icon: LayoutDashboard },
     { href: "/pricing", label: nav("pricing"), icon: CreditCard },
-    { href: "/resources", label: nav("resources"), icon: Library },
     { href: "/faq", label: nav("faq"), icon: BookOpen },
     { href: "/login", label: nav("signIn"), icon: Target },
   ];
   const groups = signedIn
-    ? [...sections, { key: "help", heading: nav("resources"), pages: [{ href: "/resources", label: nav("resources"), icon: Library }] }]
+    ? sections
     : [{ key: "pages", heading: t("pages"), pages: publicPages }];
 
   const item = "flex cursor-pointer items-center gap-3 rounded-[var(--radius-input)] px-3 py-2.5 text-sm aria-selected:bg-primary-soft aria-selected:text-foreground [&_svg]:size-4 [&_svg]:text-muted-foreground";

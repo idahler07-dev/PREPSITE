@@ -5,19 +5,10 @@ test("plan, mistake notebook and notification settings", async ({ page }) => {
   await signIn(page, uniqueEmail("learner"));
   await page.getByRole("button", { name: "Skip for now" }).click();
 
-  // SAT overview: today's steps and the question of the day.
+  // SAT overview: today's steps.
   await page.goto("/sat?start=1");
   // While a route streams in, React keeps a hidden copy of the page for a moment.
   await expect(page.getByRole("heading", { name: "Today", exact: true }).filter({ visible: true })).toBeVisible();
-  await page.getByRole("button", { name: "Question of the day" }).click();
-  await expect(page).toHaveURL(/\/test\//);
-  // The daily question changes by date: multiple choice or a typed answer.
-  const typed = page.getByLabel("Your answer");
-  await expect(page.getByRole("radio").first().or(typed).first()).toBeVisible();
-  if (await typed.isVisible()) await typed.fill("0");
-  else await page.getByRole("radio").first().check({ force: true });
-  await page.getByRole("button", { name: "Check", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: /Nice one|Not quite/ })).toBeVisible();
 
   await page.goto("/sat/plan");
   await expect(page.getByRole("heading", { name: "Study plan" })).toBeVisible();

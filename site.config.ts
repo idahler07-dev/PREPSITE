@@ -87,26 +87,6 @@ export const siteConfig = {
      */
     reportsToUnpublish: 1,
   },
-
-  /** Official free resources we link to (never host). */
-  officialResources: [
-    {
-      id: "questionBank",
-      url: "https://satsuitequestionbank.collegeboard.org/",
-    },
-    {
-      id: "bluebook",
-      url: "https://bluebook.collegeboard.org/students/download-bluebook",
-    },
-    {
-      id: "practiceTests",
-      url: "https://satsuite.collegeboard.org/digital/digital-practice-preparation/practice-tests",
-    },
-    {
-      id: "khanAcademy",
-      url: "https://www.khanacademy.org/test-prep/digital-sat",
-    },
-  ],
 } as const;
 
 export type SiteConfig = typeof siteConfig;

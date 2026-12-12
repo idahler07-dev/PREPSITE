@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { CreditCard, House, Library, LogOut, Settings, Shield } from "lucide-react";
+import { CreditCard, House, LogOut, Settings, Shield } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import {
@@ -45,11 +45,6 @@ export function UserMenu({ name, email, isOwner }: { name: string | null; email:
         <DropdownMenuItem asChild>
           <Link href="/settings/billing">
             <CreditCard aria-hidden /> {t("billing")}
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/resources">
-            <Library aria-hidden /> {t("resources")}
           </Link>
         </DropdownMenuItem>
         {isOwner && (

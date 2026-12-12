@@ -3,10 +3,9 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Bookmark, CalendarCheck, Loader2, X } from "lucide-react";
+import { Bookmark, Loader2, X } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import {
-  openDailyQuestion,
   removeNotebookItem,
   startReviewSession,
   tagMistake,
@@ -57,34 +56,6 @@ export function StartReviewButton({
       }
     >
       {pending && <Loader2 className="animate-spin" aria-hidden />} {label}
-    </Button>
-  );
-}
-
-export function DailyQuestionButton({ label, srLabel }: { label: string; /** Full name for screen readers when the label is short, e.g. "Open". */ srLabel?: string }) {
-  const [pending, start] = useTransition();
-  const fail = useLimitToast();
-  return (
-    <Button
-      variant="outline"
-      size={srLabel ? "sm" : undefined}
-      aria-label={srLabel}
-      className={srLabel ? "shrink-0" : undefined}
-      disabled={pending}
-      onClick={() =>
-        start(async () => {
-          const res = await openDailyQuestion();
-          if (res.ok) openTest(res.data);
-          else fail(res);
-        })
-      }
-    >
-      {pending ? (
-        <Loader2 className="animate-spin" aria-hidden />
-      ) : (
-        <CalendarCheck aria-hidden />
-      )}{" "}
-      {label}
     </Button>
   );
 }

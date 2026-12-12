@@ -12,7 +12,6 @@ import { NotificationSettings } from "@/components/account/notification-settings
 import { resolvePrefs } from "@/config/notifications";
 import { db } from "@/lib/db";
 import { ThemeSegmented } from "@/components/layout/theme-toggle";
-import { SoundSwitch } from "@/components/account/sound-switch";
 import { AdmissionsProfileForm } from "@/components/admissions/profile-form";
 import { profileValue } from "@/lib/admissions/profile";
 
@@ -50,14 +49,10 @@ export default async function SettingsPage() {
       <SettingsGroup title={t("admissions")}>
           <AdmissionsProfileForm mode="settings" value={profileValue(user)} />
       </SettingsGroup>
-      <SettingsGroup title={t("preferences")} className="divide-y divide-border">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+      <SettingsGroup title={t("preferences")}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-sm font-semibold">{t("theme")}</span>
             <ThemeSegmented signedIn />
-          </div>
-          <div className="flex items-center justify-between gap-3 pt-4">
-            <span className="text-sm font-semibold">{t("sound")}</span>
-            <SoundSwitch />
           </div>
       </SettingsGroup>
       <SettingsGroup title={t("notifications.title")}>

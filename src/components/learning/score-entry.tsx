@@ -11,7 +11,6 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Odometer } from "@/components/motion/odometer";
-import { playSfx } from "@/lib/sfx";
 import { ScoreRuler } from "./score-ruler";
 
 /** Enter the score of a practice test already taken: one tape-measure ruler per section, the total rolls as they move. */
@@ -29,7 +28,6 @@ export function ScoreEntry({ trigger, initial, today }: { trigger: ReactNode; in
     start(async () => {
       const res = await logOfficialScore({ testName: t("testName"), takenOn: date, rw, math, missedSkills: [] });
       if (res.ok) {
-        playSfx("done");
         toast.success(t("saved"));
         setOpen(false);
         router.refresh();

@@ -42,8 +42,7 @@ export type NavIcon =
   | "settings"
   | "billing"
   | "reviews"
-  | "admin"
-  | "resources";
+  | "admin";
 
 export interface NavLinkDef {
   key: NavIcon;
@@ -191,4 +190,5 @@ export const MOVED_PATHS: { from: string; to: string; exact?: boolean }[] = [
   { from: "/analytics", to: "/sat/progress" },
   { from: "/history", to: "/sat/progress/history" },
   { from: "/billing", to: "/settings/billing" },
+  { from: "/resources", to: "/" },
 ];

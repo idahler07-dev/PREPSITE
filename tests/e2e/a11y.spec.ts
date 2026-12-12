@@ -12,7 +12,7 @@ async function check(page: Page, url: string) {
 }
 
 test("public pages", async ({ page }) => {
-  for (const url of ["/", "/pricing", "/login", "/resources", "/faq"]) await check(page, url);
+  for (const url of ["/", "/pricing", "/login", "/faq"]) await check(page, url);
 });
 
 test("student pages", async ({ page }) => {

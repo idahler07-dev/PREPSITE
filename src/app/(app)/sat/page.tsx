@@ -13,7 +13,6 @@ import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Container, Facts, PageHeader, Panel, PanelHeader } from "@/components/layout/page-header";
 import { ScoreEntry } from "@/components/learning/score-entry";
-import { DailyQuestionButton } from "@/components/learning/review-actions";
 import { PracticeButton } from "@/components/practice/practice-button";
 
 const DAILY_QUESTIONS = 20;
@@ -31,7 +30,6 @@ export default async function SatOverviewPage({ searchParams }: { searchParams: 
   const user = await requireUser("/sat");
   const t = await getTranslations("path");
   const tx = await getTranslations("taxonomy");
-  const tc = await getTranslations("coach");
   const format = await getFormatter();
   const { start } = await searchParams;
 
@@ -155,13 +153,6 @@ export default async function SatOverviewPage({ searchParams }: { searchParams: 
                 <p className="text-sm text-muted-foreground">{t("mistakesMeta", { count: notebook.due })}</p>
               </div>
               {linkButton("/sat/review", t("review"), t("mistakes"))}
-            </li>
-            <li className={rowCls}>
-              <div className="min-w-0">
-                <p className="font-medium">{tc("dailyQuestion")}</p>
-                <p className="text-sm text-muted-foreground">{t("dailyMeta")}</p>
-              </div>
-              <DailyQuestionButton label={t("open")} srLabel={tc("dailyQuestion")} />
             </li>
           </ul>
         </Panel>

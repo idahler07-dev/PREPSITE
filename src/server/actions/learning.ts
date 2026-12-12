@@ -9,7 +9,6 @@ import {
   removeFromNotebook,
   saveQuestionNote,
   setMistakeCause,
-  startDailyQuestion,
   startReview,
 } from "@/server/review/service";
 import { MISTAKE_CAUSES } from "@/lib/srs/patterns";
@@ -42,13 +41,6 @@ export async function startReviewSession(raw: unknown) {
     if (!(await rateLimit(`review:${user.id}`, 60, 3600)).ok)
       throw new HttpError(429, "RATE_LIMITED");
     return (await startReview(user.id, raw)).id;
-  });
-}
-
-export async function openDailyQuestion() {
-  return run(async () => {
-    const user = await requireApiUser();
-    return (await startDailyQuestion(user.id)).id;
   });
 }
 
@@ -117,7 +109,6 @@ export async function logOfficialScore(raw: unknown) {
       },
     });
     await generatePlan(user.id, "official-score").catch(() => null);
-    revalidatePath("/resources", "page");
     revalidatePath("/sat", "page");
     return null;
   });
@@ -129,7 +120,6 @@ export async function deleteOfficialScore(id: string) {
     await db.officialScore.deleteMany({
       where: { id: z.string().max(40).parse(id), userId: user.id },
     });
-    revalidatePath("/resources", "page");
     return null;
   });
 }
