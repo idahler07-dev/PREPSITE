@@ -121,8 +121,24 @@ export function Split({ children, aside, asideFirst = false, className }: { chil
 }
 
 /** The one bordered surface for lists and grouped content. `list` adds dividers between rows. */
-export function Panel({ children, className, list = false, as: Tag = "div" }: { children: ReactNode; className?: string; list?: boolean; as?: "div" | "ul" | "ol" }) {
-  return <Tag className={cn("rounded-2xl border bg-surface", list && "divide-y divide-border overflow-hidden", className)}>{children}</Tag>;
+export function Panel({
+  children,
+  className,
+  list = false,
+  as: Tag = "div",
+  "aria-label": ariaLabel,
+}: {
+  children: ReactNode;
+  className?: string;
+  list?: boolean;
+  as?: "div" | "ul" | "ol";
+  "aria-label"?: string;
+}) {
+  return (
+    <Tag aria-label={ariaLabel} className={cn("rounded-2xl border bg-surface", list && "divide-y divide-border overflow-hidden", className)}>
+      {children}
+    </Tag>
+  );
 }
 
 /** Label/value pairs for key facts (cost, dates, scores), two to a row. */
@@ -136,5 +152,60 @@ export function Facts({ items, className }: { items: { label: ReactNode; value: 
         </div>
       ))}
     </dl>
+  );
+}
+
+/**
+ * A tinted top band for a Panel that holds a group: the group's name, one line of progress, and its one main action.
+ * The rows of the group follow under it (pattern from the practice-page reference, section 19).
+ */
+export function PanelHeader({
+  id,
+  title,
+  meta,
+  action,
+  className,
+}: {
+  id?: string;
+  title: ReactNode;
+  meta?: ReactNode;
+  action?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex flex-col gap-4 border-b bg-surface-2/60 px-5 py-5 sm:flex-row sm:items-center sm:justify-between", className)}>
+      <div className="min-w-0 space-y-1">
+        <h2 id={id} className="text-lg font-semibold tracking-tight">
+          {title}
+        </h2>
+        {meta && <p className="text-sm text-muted-foreground">{meta}</p>}
+      </div>
+      {action && <div className="flex shrink-0 flex-col sm:flex-row">{action}</div>}
+    </div>
+  );
+}
+
+/**
+ * Two or three views of one page (e.g. Reading and Writing | Math), as links so each view has its own address.
+ * Styled as a segmented control; the current one carries aria-current.
+ */
+export function ViewTabs({ items, label, className }: { items: { href: string; label: ReactNode; active: boolean; icon?: ReactNode }[]; label: string; className?: string }) {
+  return (
+    <nav aria-label={label} className={cn("grid auto-cols-fr grid-flow-col rounded-2xl bg-surface-2 p-1 sm:inline-grid", className)}>
+      {items.map((it) => (
+        <Link
+          key={it.href}
+          href={it.href}
+          aria-current={it.active ? "page" : undefined}
+          className={cn(
+            "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none",
+            it.active ? "bg-surface text-primary shadow-sm" : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          {it.icon}
+          {it.label}
+        </Link>
+      ))}
+    </nav>
   );
 }

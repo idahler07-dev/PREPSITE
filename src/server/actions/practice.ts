@@ -57,14 +57,14 @@ export async function saveDrillTemplate(name: string, config: unknown): Promise<
   // Only the filters are kept; a question-bank selection or return page is not a reusable setting.
   const { questionIds: _ids, returnTo: _r, ...rest } = cfg.data;
   const saved = await db.savedDrill.create({ data: { userId: user.id, name: title.data, config: rest } });
-  revalidatePath("/sat/practice");
+  revalidatePath("/sat/practice/custom");
   return { ok: true, id: saved.id };
 }
 
 export async function deleteDrillTemplate(id: string): Promise<{ ok: boolean }> {
   const user = await requireApiUser();
   await db.savedDrill.deleteMany({ where: { id: String(id).slice(0, 40), userId: user.id } });
-  revalidatePath("/sat/practice");
+  revalidatePath("/sat/practice/custom");
   return { ok: true };
 }
 

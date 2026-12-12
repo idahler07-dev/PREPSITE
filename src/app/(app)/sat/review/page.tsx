@@ -133,7 +133,7 @@ export default async function ReviewPage() {
                   variant="secondary"
                   className="mt-auto self-start"
                 >
-                  <Link href={`/sat/practice?skill=${encodeURIComponent(p.skill)}`}>
+                  <Link href={`/sat/practice/custom?skill=${encodeURIComponent(p.skill)}`}>
                     {t("patterns.drill")}
                   </Link>
                 </Button>

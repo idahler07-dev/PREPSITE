@@ -10,6 +10,8 @@ test("sign up → onboarding → drill → results → dashboard", async ({ page
   await page.getByRole("button", { name: "Save and continue" }).click();
   await expect(page).toHaveURL(/\/sat\/practice$/);
 
+  // The quick-start mixes live on the custom drill page.
+  await page.goto("/sat/practice/custom");
   await page.getByRole("button", { name: "10 math questions" }).click();
   await expect(page).toHaveURL(/\/test\//);
 
@@ -35,7 +37,7 @@ test("sign up → onboarding → drill → results → dashboard", async ({ page
 test("answers survive a reload in the middle of a drill", async ({ page }) => {
   await signIn(page, uniqueEmail("reload"), "link");
   await page.getByRole("button", { name: "Skip for now" }).click();
-  await page.goto("/sat/practice");
+  await page.goto("/sat/practice/custom");
   await page.getByRole("button", { name: "10 reading & writing questions" }).click();
   await expect(page).toHaveURL(/\/test\//);
   await page.getByRole("radio", { name: "Choice C" }).check({ force: true });
@@ -83,4 +85,19 @@ test("public pages: disclaimer, and old locale links redirect to English pages",
   await page.goto("/uz");
   await expect(page).toHaveURL(/:\d+\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("practice page: one section at a time, a drill from a skill row", async ({ page }) => {
+  await signIn(page, uniqueEmail("practice-rows"));
+  await page.getByRole("button", { name: "Skip for now" }).click();
+  await page.goto("/sat/practice");
+  await expect(page.getByRole("heading", { name: "Information and Ideas" }).filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("0 of 11 skills mastered").filter({ visible: true })).toBeVisible();
+  const tabs = page.getByRole("navigation", { name: "Section", exact: true });
+  await expect(tabs.getByRole("link", { name: "Reading and Writing" })).toHaveAttribute("aria-current", "page");
+  await expect(tabs.getByRole("link", { name: "Math", exact: true })).toHaveAttribute("href", "/sat/practice?section=MATH");
+  await page.goto("/sat/practice?section=MATH");
+  await expect(page.getByRole("heading", { name: "Algebra" }).filter({ visible: true })).toBeVisible();
+  await page.getByRole("button", { name: "Practice Linear functions" }).filter({ visible: true }).click();
+  await expect(page).toHaveURL(/\/test\//);
 });
