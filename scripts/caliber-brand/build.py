@@ -4,7 +4,7 @@
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import logo as L, tart as T, palette as PAL
+import logo as L, tart as T, palette as PAL, mark2 as M
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PUB = os.path.join(ROOT, 'public', 'brand', 'caliber'); os.makedirs(PUB, exist_ok=True)
 INK, CYAN, CORAL, BRIGHT = L.INK, L.CYAN, L.CORAL, '#22B8DA'
@@ -14,28 +14,29 @@ def svgdoc(vb, inner, w_=None, h_=None, extra=''):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"{wh}{extra}>{inner}</svg>\n'
 def icon_inner(bg, c, cap, tas, pad=.17, r=.225):
     return L.icon(0, bg, c, cap, tas, pad, r).split('>', 1)[1].rsplit('</svg>', 1)[0]
-# ---------- logo SVGs ----------
+# ---------- logo SVGs (v2: the C with a coral tip; the cap is the i-dot) ----------
 lock_vb = '0 0 275.3 78'
-def lock_inner(c=CYAN, cap=INK, tas=CORAL, word=INK, dot=CORAL):
-    return L.lockup(78, c, cap, tas, word, dot).split('>', 1)[1].rsplit('</svg>', 1)[0]
+def icon_inner(bg, body, tip, pad=.16, r=.225, plate=None):
+    # mark visual box: x/y 14..106 (92 square, centre 60/60)
+    s = 120*(1-2*pad)/92
+    return (f'<rect width="120" height="120" rx="{120*r:.1f}" fill="{bg}"/>'
+            f'<g transform="translate({60-60*s:.2f} {60-60*s:.2f}) scale({s:.4f})">{M.mark_inner(body, tip)}</g>')
 ICONS = {
-    'app-icon': (CYAN, '#FFFFFF', INK, CORAL),        # main app icon: cyan tile, white C, ink cap
-    'app-icon-ink': (INK, BRIGHT, '#FFFFFF', CORAL),  # dark alternative
+    'app-icon': (INK, BRIGHT, CORAL),        # main app icon: ink tile, bright cyan C, coral tip
+    'app-icon-cyan': (CYAN, '#FFFFFF', INK), # alternative: cyan tile, white C, ink tip
 }
 FILES = {
-    'logo.svg': svgdoc(lock_vb, lock_inner()),
-    'logo-on-dark.svg': svgdoc(lock_vb, lock_inner(BRIGHT, '#FFFFFF', CORAL, '#FFFFFF', CORAL)),
-    'logo-mono.svg': svgdoc(lock_vb, lock_inner(INK, INK, INK, INK, INK)),
-    'mark.svg': svgdoc('0 0 120 120', L.mark_inner()),
-    'mark-on-dark.svg': svgdoc('0 0 120 120', L.mark_inner(BRIGHT, '#FFFFFF', CORAL)),
-    'mark-mono.svg': svgdoc('0 0 120 120', L.mark_inner(INK, INK, INK)),
+    'logo.svg': svgdoc(lock_vb, M.lockup_inner()),
+    'logo-on-dark.svg': svgdoc(lock_vb, M.lockup_inner(BRIGHT, CORAL, '#FFFFFF')),
+    'logo-mono.svg': svgdoc(lock_vb, M.lockup_inner(INK, INK, INK)),
+    'wordmark.svg': svgdoc('95 20 180 52', M.word_inner()),
+    'mark.svg': svgdoc('12 12 96 96', M.mark_inner()),
+    'mark-on-dark.svg': svgdoc('12 12 96 96', M.mark_inner(BRIGHT, CORAL)),
+    'mark-mono.svg': svgdoc('12 12 96 96', M.mark_inner(INK, INK)),
     'app-icon.svg': svgdoc('0 0 120 120', icon_inner(*ICONS['app-icon'])),
-    'app-icon-ink.svg': svgdoc('0 0 120 120', icon_inner(*ICONS['app-icon-ink'])),
-    'favicon.svg': svgdoc('0 0 120 120', icon_inner(CYAN, '#FFFFFF', INK, CORAL, pad=.08, r=.24)),
-    # 16-32px: the cap turns to mush, so the small favicon is the C alone (allowed form of the mark)
-    'favicon-small.svg': svgdoc('0 0 120 120', f'<rect width="120" height="120" rx="28" fill="{CYAN}"/>'
-                                f'<g transform="translate({62-56.08*1.3:.2f} {56-81.2*1.3:.2f}) scale(1.3)"><path d="{L.C}" fill="#FFFFFF"/></g>'),
-    'icon-maskable.svg': svgdoc('0 0 120 120', icon_inner(CYAN, '#FFFFFF', INK, CORAL, pad=.24, r=0)),
+    'app-icon-cyan.svg': svgdoc('0 0 120 120', icon_inner(*ICONS['app-icon-cyan'])),
+    'favicon.svg': svgdoc('0 0 120 120', icon_inner(INK, BRIGHT, CORAL, pad=.1, r=.26)),
+    'icon-maskable.svg': svgdoc('0 0 120 120', icon_inner(INK, BRIGHT, CORAL, pad=.24, r=0)),
 }
 # ---------- tutor SVGs (standalone: ids get a fixed prefix) ----------
 def tut(inner, vb='0 0 160 160'): return svgdoc(vb, f'<g style="color:{INK}">{inner}</g>', extra=' overflow="visible"')
@@ -48,8 +49,8 @@ FILES['spinner.svg'] = svgdoc('0 0 24 24', T.spinner().replace('currentColor', C
 for n, s in FILES.items(): w(os.path.join(PUB, n), s)
 # ---------- PNG jobs ----------
 PNG = [('app-icon.svg', s, f'app-icon-{s}.png') for s in (1024, 512, 192, 180)]
-PNG += [('app-icon-ink.svg', 512, 'app-icon-ink-512.png'), ('icon-maskable.svg', 512, 'icon-maskable-512.png')]
-PNG += [('favicon-small.svg', s, f'favicon-{s}.png') for s in (16, 32)] + [('favicon.svg', 48, 'favicon-48.png')]
+PNG += [('app-icon-cyan.svg', 512, 'app-icon-cyan-512.png'), ('icon-maskable.svg', 512, 'icon-maskable-512.png')]
+PNG += [('favicon.svg', s, f'favicon-{s}.png') for s in (16, 32, 48)]
 PNG += [('tutor-avatar.svg', s, f'tutor-avatar-{s}.png') for s in (512, 256, 128, 64)]
 PNG += [('logo.svg', 1200, 'logo-1200.png'), ('logo-on-dark.svg', 1200, 'logo-on-dark-1200.png')]
 w(os.path.join(os.path.dirname(__file__), 'png-jobs.json'), json.dumps(PNG))
@@ -65,8 +66,11 @@ for m in T.MOODS + ['loading']: ts.append(f'  {json.dumps(m)}: {json.dumps(T.eye
 ts.append('};')
 ts.append(f'export const LOADER = {json.dumps(T.loader())};')
 ts.append(f'export const SPINNER = {json.dumps(T.spinner())};')
-ts.append(f'export const MARK_PATHS = {json.dumps(dict(c=L.C, cap=L.CAP, tassel=L.TAS))};')
-ts.append(f'export const WORDMARK_PATHS = {json.dumps(dict(word=L.WORD, dot=L.IDOT))};')
+a_bot, a_top = M.MOUTH/2, 360 - M.MOUTH/2
+ts.append(f'export const MARK_PATHS = {json.dumps(dict(body=M.seg(a_bot + M.TIP + M.GAP, a_top, False, True), tip=M.seg(a_bot, a_bot + M.TIP, True, False)))};')
+ts.append(f'export const WORDMARK_PATH = {json.dumps(L.WORD)};')
+ts.append(f'/** The cap over the i. "%INK%" and "%ACCENT%" are colour placeholders. */')
+ts.append(f'export const CAP_DOT = {json.dumps(M.cap_dot("%INK%", "%ACCENT%"))};')
 w(os.path.join(ROOT, 'src', 'components', 'brand', 'caliber-art.ts'), '\n'.join(ts) + '\n')
 # ---------- palette tokens ----------
 pt = ['// Caliber palette, locked Dec 12 2026. Generated by scripts/caliber-brand/build.py.',

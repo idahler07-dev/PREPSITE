@@ -1,7 +1,7 @@
 # Preview page for the brand kit (published as a claude.ai artifact). Usage: python3 page.py OUT.html
 import sys, json, os
 sys.path.insert(0, os.path.dirname(__file__))
-import logo as L, tart as T, palette as P
+import logo as L, tart as T, palette as P, mark2 as M
 INK, CYAN, CORAL, BRIGHT = L.INK, L.CYAN, L.CORAL, '#22B8DA'
 n = iter(range(10**6))
 def tutor(m, size, vb='0 0 160 160', live=True):
@@ -18,19 +18,24 @@ core = ''.join(sw(*c) for c in P.CORE)
 def ramp(lbl, sc): return f'<div class="ramp"><span>{lbl}</span>' + ''.join(f'<i style="background:{h}" title="{k} {h}"><em style="color:{"#fff" if P.contrast("#ffffff",h)>P.contrast(INK,h) else INK}">{k}</em></i>' for k, h in sc) + '</div>'
 ramps = ramp('Cyan', P.CYAN) + ramp('Coral', P.CORAL) + ramp('Neutral', P.NEUTRAL) + ramp('Status', [(a, b) for a, b, _ in P.STATUS])
 pairs = ''.join(f'<li><span class="pp" style="background:{b};color:{a}">Aa</span><span>{t}</span><b>{P.contrast(a,b):.1f}:1</b></li>' for a, b, t in P.PAIRS)
-icon = lambda s, *a, **k: L.icon(s, *a, **k)
-small_fav = lambda s: f'<svg width="{s}" height="{s}" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="{CYAN}"/><g transform="translate({62-56.08*1.3:.2f} {56-81.2*1.3:.2f}) scale(1.3)"><path d="{L.C}" fill="#fff"/></g></svg>'
-alts = ''.join(f'<figure>{L.lockup(40, CYAN, INK, c, INK, c)}<figcaption>{n}</figcaption></figure>' for c, n in [(CORAL, 'Coral (locked)'), ('#FFB627', 'Marigold'), ('#FF8A2B', 'Tangerine')])
+_unused = lambda s: f'<svg width="{s}" height="{s}" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="{CYAN}"/><g transform="translate({62-56.08*1.3:.2f} {56-81.2*1.3:.2f}) scale(1.3)"><path d="{L.C}" fill="#fff"/></g></svg>'
+alts = ''.join(f'<figure>{M.lockup(40, body=CYAN, tip=c)}<figcaption>{n}</figcaption></figure>' for c, n in [(CORAL, 'Coral (locked)'), ('#FFB627', 'Marigold'), ('#FF8A2B', 'Tangerine')])
 MOODS = [('calm','Calm'),('happy','Happy'),('thinking','Thinking'),('wow','Wow'),('focused','Focused'),('oops','Oops'),('love','Love it'),('up','Looks up'),('down','Looks down')]
 EYES = {m: T.eyes(m) for m, _ in MOODS}
 GB, GF = T.glass_back(), T.glass_front()
 moods = ''.join(f'<figure>{tutor(m, 84, live=False)}<figcaption>{l}</figcaption></figure>' for m, l in MOODS)
 buttons = ''.join(f'<button type="button" data-m="{m}"{" aria-pressed=true" if m=="calm" else ""}>{l}</button>' for m, l in MOODS[:7])
 avs = ''.join(f'<figure>{tutor("calm", s, "24 24 112 112", live=False)}<figcaption>{s}px</figcaption></figure>' for s in (96, 64, 40, 28, 20))
+def icon(size, bg, body, tip, pad=.16, r=.225):
+    k = 120*(1-2*pad)/92
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="{120*r:.1f}" fill="{bg}"/>'
+            f'<g transform="translate({60-60*k:.2f} {60-60*k:.2f}) scale({k:.4f})">{M.mark_inner(body, tip)}</g></svg>')
 icons = ''.join(f'<figure>{x}<figcaption>{c}</figcaption></figure>' for x, c in [
-    (icon(112, CYAN, '#fff', INK, CORAL), 'App icon (main)'), (icon(112, INK, BRIGHT, '#fff', CORAL), 'App icon, dark'),
-    (icon(112, '#fff', CYAN, INK, CORAL), 'On white'), (icon(48, CYAN, '#fff', INK, CORAL, pad=.08, r=.24), '48px'),
-    (small_fav(32), '32px'), (small_fav(16), '16px')])
+    (icon(112, INK, BRIGHT, CORAL), 'App icon (main)'), (icon(112, CYAN, '#fff', INK), 'App icon, cyan'),
+    (icon(112, '#fff', CYAN, CORAL), 'On white'), (icon(48, INK, BRIGHT, CORAL, .1, .26), '48px'),
+    (icon(32, INK, BRIGHT, CORAL, .1, .26), '32px'), (icon(16, INK, BRIGHT, CORAL, .1, .26), '16px')])
+capzoom = f'<svg viewBox="160 14 50 32" width="200" height="128" aria-hidden="true">{M.word_inner()}</svg>'
+bigmark = M.mark(150)
 html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Caliber brand kit</title>
 <meta name="claude:search" content="A brand kit page for Caliber, a college admissions and SAT prep brand. It shows the locked cyan and coral palette, the recoloured graduation-cap logo, app icons and favicons, and the glass tutor mascot with moods, a loader and avatar sizes. Tap a mood to see the tutor change.">
@@ -57,6 +62,7 @@ ul.pairs{{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-c
 .pp{{width:44px;height:32px;border-radius:8px;display:grid;place-items:center;font-weight:800;border:1px solid #DCE8EE}}
 .row{{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end}}
 figure{{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}}figcaption{{font-size:13px;color:#4E6478;text-align:center}}
+.anat{{display:flex;flex-wrap:wrap;gap:40px;align-items:center;margin-bottom:18px}}
 .logos{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}
 .tile{{border-radius:20px;padding:28px 20px;display:grid;place-items:center;border:1px solid #DCE8EE}}
 .stage{{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:#EFFBFE;border-radius:24px;padding:20px}}
@@ -77,14 +83,15 @@ code{{font-size:14px;background:#F4F8FA;padding:2px 6px;border-radius:6px;overfl
 @media(max-width:640px){{.hero,.stage{{grid-template-columns:1fr;justify-items:center;text-align:center}}.ramp{{grid-template-columns:56px repeat(8,minmax(0,1fr))}}}}
 @media(prefers-reduced-motion:reduce){{.fl,.pop,.blk{{animation:none}}}}
 </style></head><body><main>
-<header class="hero"><div><div class="lock">{L.lockup(52)}</div><h1>Caliber brand kit</h1><p>Palette locked around the tutor's cyan, with coral as the one warm accent. The cap logo is recoloured to match, and the tutor is now real site pieces: moods, a loader, avatars and icons.</p></div>{loader(200)}</header>
+<header class="hero"><div><div class="lock">{M.lockup(52)}</div><h1>Caliber brand kit</h1><p>Palette locked around the tutor's cyan, with coral as the one warm accent. The mark is now the tutor's C with a coral tip, and the graduation cap moved up to dot the i. The tutor is real site pieces: moods, a loader, avatars and icons.</p></div>{loader(200)}</header>
 <section><h2>Palette</h2><p class="sub">Four core colours. Cyan is the brand, ink carries text, coral is saved for warm moments: the tassel, the i-dot, upgrade buttons and wins.</p>
 <div class="core">{core}</div>{ramps}
 <ul class="pairs">{pairs}</ul></section>
-<section><h2>Logo, recoloured</h2><p class="sub">Same cap-on-C shape. The C takes the tutor's cyan, the cap stays ink, the tassel and i-dot are coral.</p>
-<div class="logos"><div class="tile">{L.lockup(56)}</div><div class="tile" style="background:{INK}">{L.lockup(56, BRIGHT, '#fff', CORAL, '#fff', CORAL)}</div><div class="tile" style="background:{CYAN}">{L.lockup(56, '#fff', INK, CORAL, '#fff', INK)}</div><div class="tile">{L.lockup(56, INK, INK, INK, INK, INK)}</div></div>
+<section><h2>Logo</h2><p class="sub">One idea runs through everything: the tutor's eyes melt into a C. The mark is that C, with a coral tip for the next point you're about to earn. The graduation cap is the dot over the i, so the name itself says where you're headed.</p>
+<div class="anat"><figure>{bigmark}<figcaption>The C. Same opening as the tutor's loader. Coral tip = progress.</figcaption></figure><figure>{capzoom}<figcaption>The cap dots the i, tassel in coral.</figcaption></figure></div>
+<div class="logos"><div class="tile">{M.lockup(56)}</div><div class="tile" style="background:{INK}">{M.lockup(56, body=BRIGHT, tip=CORAL, ink='#fff')}</div><div class="tile" style="background:{CYAN}">{M.lockup(56, body='#fff', tip=INK, ink='#fff')}</div><div class="tile">{M.lockup(56, body=INK, tip=INK, ink=INK)}</div></div>
 <p class="sub" style="margin-top:18px">Warm accent options if coral doesn't feel right. One word swaps it everywhere.</p><div class="row">{alts}</div></section>
-<section><h2>App icon and favicon</h2><p class="sub">Cyan tile with a white C and ink cap. At 32px and below the cap turns to mush, so the favicon is the C alone.</p><div class="row">{icons}</div></section>
+<section><h2>App icon and favicon</h2><p class="sub">Ink tile, bright cyan C, coral tip. It stays clear down to 16px.</p><div class="row">{icons}</div></section>
 <section><h2>Tutor moods</h2><p class="sub">Tap a mood. In the site this is <code>&lt;Tutor mood="happy" /&gt;</code>: it floats, blinks, and the eyes pop into each new mood.</p>
 <div class="stage"><svg id="live" viewBox="0 0 160 160" width="180" height="180" style="overflow:visible;color:{INK}" aria-hidden="true"></svg><div><div class="btns" id="mb">{buttons}</div></div></div>
 <div class="grid9" style="margin-top:16px">{moods}</div></section>

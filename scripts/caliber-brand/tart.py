@@ -42,7 +42,7 @@ def loader(dur=5.2, start=.30):
 def spinner():
     # Ink C only (no glass), for buttons and inline text. viewBox 0 0 24 24.
     import math
-    r, w, gap = 8.2, 3.4, 52.5
+    r, w, gap = 8.2, 3.6, 84
     a0, a1 = math.radians(gap/2), math.radians(360-gap/2)
     p0 = (12+r*math.cos(a0), 12+r*math.sin(a0)); p1 = (12+r*math.cos(a1), 12+r*math.sin(a1))
     return (f'<path d="M{p0[0]:.2f} {p0[1]:.2f} A{r} {r} 0 1 1 {p1[0]:.2f} {p1[1]:.2f}" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round">'
