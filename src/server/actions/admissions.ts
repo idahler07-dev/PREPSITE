@@ -279,7 +279,7 @@ export async function takeReview(reviewId: string) {
   return run(async () => {
     const user = await requireApiReviewer();
     await claimReview(user.id, id.parse(reviewId));
-    refresh("/manage/essay-reviews");
+    refresh("/reviews");
     return null;
   });
 }
@@ -288,7 +288,7 @@ export async function sendReviewBack(reviewId: string, comments: string) {
   return run(async () => {
     const user = await requireApiReviewer();
     await returnReview(user.id, id.parse(reviewId), z.string().trim().min(10).max(20_000).parse(comments));
-    refresh("/manage/essay-reviews");
+    refresh("/reviews");
     return null;
   });
 }

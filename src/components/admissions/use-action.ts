@@ -20,7 +20,7 @@ export function useAction() {
         opts.onOk?.(r.data);
         if (opts.refresh !== false) router.refresh();
       } else {
-        const known = ["LIST_LIMIT", "FEEDBACK_LIMIT", "TOO_SHORT", "ALREADY_REQUESTED", "RATE_LIMITED", "UNAUTHORIZED", "VALIDATION", "TOO_LONG", "ALREADY_CLAIMED", "NOT_YOURS", "AI_LIMIT", "AI_OFF", "SCORECARD_RATE_LIMIT", "SCORECARD_ERROR", "TITLE", "NOT_FOUND"];
+        const known = ["LIST_LIMIT", "FEEDBACK_LIMIT", "TOO_SHORT", "ALREADY_REQUESTED", "RATE_LIMITED", "UNAUTHORIZED", "VALIDATION", "TOO_LONG", "ALREADY_CLAIMED", "NOT_YOURS", "AI_LIMIT", "AI_OFF", "SCORECARD_RATE_LIMIT", "SCORECARD_ERROR", "TITLE", "NOT_FOUND", "CANNOT_CANCEL"];
         toast.error(known.includes(r.error) ? t(r.error as "VALIDATION", { n: r.message ?? "" }) : t("INTERNAL"));
       }
     });

@@ -2987,6 +2987,237 @@
         "submit": "Add deadline",
         "added": "Deadline added."
       }
+    },
+    "essays": {
+      "title": "Essays",
+      "description": "Your personal statement and supplements, with feedback that never writes for you.",
+      "brainstorm": "Find your stories",
+      "empty": "No essays yet. Start one below or from a college's prompt.",
+      "kind": {
+        "PERSONAL": "Personal statement",
+        "SUPPLEMENT": "Supplement",
+        "ACTIVITY": "Activity description",
+        "OTHER": "Other"
+      },
+      "words": "{n, plural, one {# word} other {# words}}",
+      "wordsOf": "{n} of {limit} words",
+      "edited": "edited {date}",
+      "review": {
+        "REQUESTED": "Waiting for review",
+        "IN_REVIEW": "In review",
+        "RETURNED": "Review back"
+      },
+      "done": "Done",
+      "draft": "Draft",
+      "missing": "Prompts from your list not started",
+      "limit": "{n} words",
+      "start": "Start",
+      "newTitle": "New essay",
+      "new": {
+        "title": "Title",
+        "kind": "Type",
+        "kinds": {
+          "PERSONAL": "Personal statement",
+          "SUPPLEMENT": "Supplement",
+          "ACTIVITY": "Activity description",
+          "OTHER": "Other"
+        },
+        "prompt": "Prompt (optional)",
+        "limit": "Word limit (optional)",
+        "college": "College (optional)",
+        "noCollege": "No college",
+        "submit": "Create essay"
+      }
+    },
+    "essay": {
+      "metaTitle": "Essay",
+      "back": "All essays",
+      "titleLabel": "Title",
+      "limitLabel": "Word limit",
+      "promptLabel": "Prompt",
+      "bodyLabel": "Your essay",
+      "words": "{n, plural, one {# word} other {# words}}",
+      "wordsOf": "{n} of {limit} words",
+      "saving": "Saving…",
+      "unsaved": "Not saved yet",
+      "saveError": "Couldn't save. Copy your text somewhere safe and try again.",
+      "saved": "Saved",
+      "savedAt": "Saved at {time}",
+      "markDone": "This essay is finished",
+      "delete": "Delete essay",
+      "deleteConfirm": "Delete this essay and its versions? This can't be undone.",
+      "feedback": {
+        "title": "Feedback",
+        "about": "Comments on what works, what's unclear and what to dig into. It never writes or rewrites your essay.",
+        "ask": "Get feedback",
+        "working": "Reading your essay…",
+        "left": "{n} of {limit} left this week",
+        "basic": "Basic checks only: the AI reader isn't switched on yet.",
+        "answersPrompt": "Does it answer the prompt?",
+        "strengths": "What works",
+        "unclear": "What's unclear or generic",
+        "questionsToAsk": "Questions to dig deeper",
+        "structure": "Structure",
+        "length": "Length",
+        "nextStep": "The one change that would help most"
+      },
+      "review": {
+        "title": "Human review",
+        "about": "A human reviewer reads your essay and sends back comments. They comment; they don't rewrite.",
+        "waiting": "Waiting for a reviewer.",
+        "inReview": "A reviewer is reading it now.",
+        "cancel": "Cancel request",
+        "note": "Anything you want the reviewer to look at (optional)",
+        "ask": "Ask for a human review",
+        "sent": "Sent for review.",
+        "returned": "Comments from {date}"
+      },
+      "versions": {
+        "title": "Versions",
+        "name": "Version name",
+        "namePlaceholder": "First full draft",
+        "save": "Save a version",
+        "savedToast": "Version saved.",
+        "none": "No saved versions yet.",
+        "words": "{n, plural, one {# word} other {# words}}",
+        "restore": "Restore",
+        "restored": "Restored. Your text before restoring was saved as a version."
+      }
+    },
+    "brainstorm": {
+      "title": "Find your stories",
+      "back": "All essays",
+      "description": "Answer a few questions in your head or on paper, then keep the story ideas worth writing about.",
+      "questions": "Questions to start with",
+      "list": {
+        "q1": "What do you do when nobody asks you to?",
+        "q2": "When did you change your mind about something important?",
+        "q3": "What problem in your family, school or town have you tried to fix?",
+        "q4": "What do people come to you for?",
+        "q5": "When did you fail at something, and what did you do next?",
+        "q6": "What part of where you grew up would surprise a reader in the US?",
+        "q7": "Which small, ordinary moment shows who you are?",
+        "q8": "What would you study for free?"
+      },
+      "themes": "My story ideas",
+      "themeTitle": "Idea",
+      "themeNotes": "Notes",
+      "add": "Save idea",
+      "delete": "Delete {title}"
+    },
+    "aid": {
+      "title": "Financial aid",
+      "description": "What your family can pay, how each college on your list treats aid for international students, and the forms you'll need.",
+      "profileTitle": "What your family can pay",
+      "collegesTitle": "Your colleges",
+      "noColleges": "No colleges on your list yet.",
+      "find": "Find colleges",
+      "gap": "{gap} a year short",
+      "afford": {
+        "covered": "Within your budget",
+        "unknown": "Add your budget to compare"
+      },
+      "netCost": "net cost {cost} a year",
+      "sticker": "sticker cost {cost} a year",
+      "offered": "aid offered {aid}",
+      "netHint": "Use each college's net price calculator and enter the result on your list as net cost.",
+      "formsTitle": "Aid forms",
+      "forms": {
+        "state": "Progress on {form}",
+        "due": "Due date for {form}"
+      },
+      "profile": {
+        "incomeBand": "Family income per year (USD)",
+        "savingsBand": "Family savings (USD)",
+        "payer": "Who pays",
+        "canPay": "Most your family can pay per year (USD)",
+        "needsAid": "I need financial aid",
+        "preferNot": "Prefer not to say",
+        "private": "Only you see this. It's never shared with parents or reviewers.",
+        "save": "Save",
+        "saved": "Saved.",
+        "incomeBandOptions": {
+          "UNDER_10K": "Under $10,000",
+          "10K_30K": "$10,000 to $30,000",
+          "30K_60K": "$30,000 to $60,000",
+          "60K_100K": "$60,000 to $100,000",
+          "100K_200K": "$100,000 to $200,000",
+          "OVER_200K": "Over $200,000"
+        },
+        "savingsBandOptions": {
+          "UNDER_5K": "Under $5,000",
+          "5K_25K": "$5,000 to $25,000",
+          "25K_100K": "$25,000 to $100,000",
+          "OVER_100K": "Over $100,000"
+        },
+        "payerOptions": {
+          "FAMILY": "My family",
+          "SPONSOR": "A sponsor or scholarship",
+          "SELF": "Me",
+          "MIXED": "A mix"
+        }
+      }
+    },
+    "tracker": {
+      "title": "Applications",
+      "description": "Every step for every college, from the form to submitting.",
+      "empty": "Add colleges to your list to track their applications.",
+      "find": "Find colleges",
+      "noRound": "Round not chosen",
+      "progress": "{p} done",
+      "back": "All applications",
+      "summary": "{p} done · {status}",
+      "collegePage": "College page",
+      "steps": "Steps",
+      "stateOf": "Progress on {step}",
+      "noteOf": "Note on {step}",
+      "notePlaceholder": "Note",
+      "requirements": "What this college asks for",
+      "optional": "optional",
+      "rounds": "Rounds",
+      "noRounds": "No deadlines entered yet for this college.",
+      "rolling": "rolling",
+      "yourRound": "your round",
+      "roundHint": "Pick your round on your college list.",
+      "essays": "Essays",
+      "essayDone": "done",
+      "startEssay": "Start this essay",
+      "recs": {
+        "title": "Recommenders",
+        "about": "Teachers and counselors who write for you. Ask them early, at least a month before your first deadline.",
+        "name": "Name",
+        "role": "Role",
+        "subject": "Subject",
+        "add": "Add recommender",
+        "roles": {
+          "TEACHER": "Teacher",
+          "COUNSELOR": "Counselor",
+          "OTHER": "Other"
+        },
+        "states": {
+          "NOT_ASKED": "Not asked",
+          "ASKED": "Asked",
+          "AGREED": "Agreed",
+          "SUBMITTED": "Submitted"
+        },
+        "stateOf": "Progress with {name}",
+        "remove": "Remove {name}",
+        "askedOn": "asked {date}"
+      }
+    },
+    "reviews": {
+      "title": "Essay reviews",
+      "description": "Essays students sent for a human review, oldest first.",
+      "empty": "No essays waiting.",
+      "take": "Take this one",
+      "asked": "Asked {date}",
+      "words": "{n} words",
+      "takenBy": "taken by {who}",
+      "note": "Student's note: {note}",
+      "comments": "Your comments",
+      "rule": "Comment and ask questions. Don't rewrite sentences: the essay must stay the student's own.",
+      "send": "Send back to student",
+      "returned": "Sent back."
     }
   }
 }
