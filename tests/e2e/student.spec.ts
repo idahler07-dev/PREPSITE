@@ -35,7 +35,7 @@ test("sign up → onboarding → drill → results → dashboard", async ({ page
 test("answers survive a reload in the middle of a drill", async ({ page }) => {
   await signIn(page, uniqueEmail("reload"), "link");
   await page.getByRole("button", { name: "Skip for now" }).click();
-  await page.goto("/sat/practice");
+  await page.goto("/sat/practice/custom");
   await page.getByRole("button", { name: "10 reading & writing questions" }).click();
   await expect(page).toHaveURL(/\/test\//);
   await page.getByRole("radio", { name: "Choice C" }).check({ force: true });
@@ -83,4 +83,17 @@ test("public pages: disclaimer, and old locale links redirect to English pages",
   await page.goto("/uz");
   await expect(page).toHaveURL(/:\d+\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("practice page: one section at a time, a drill from a skill row", async ({ page }) => {
+  await signIn(page, uniqueEmail("practice-rows"));
+  await page.getByRole("button", { name: "Skip for now" }).click();
+  await page.goto("/sat/practice");
+  await expect(page.getByRole("heading", { name: "Information and Ideas" })).toBeVisible();
+  await expect(page.getByText("0 of 11 skills mastered")).toBeVisible();
+  await page.getByRole("navigation", { name: "Section" }).getByRole("link", { name: "Math" }).click();
+  await expect(page).toHaveURL(/section=MATH/);
+  await expect(page.getByRole("heading", { name: "Algebra" })).toBeVisible();
+  await page.getByRole("button", { name: "Practice Linear functions" }).click();
+  await expect(page).toHaveURL(/\/test\//);
 });

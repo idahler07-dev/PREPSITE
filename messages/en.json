@@ -563,7 +563,22 @@
     "saveName": "Name these drill settings",
     "savedDrill": "Saved. It's at the top of this page.",
     "savedLimit": "You can keep up to 20 saved drills. Delete one first.",
-    "deleteSaved": "Delete saved drill {name}"
+    "deleteSaved": "Delete saved drill {name}",
+    "intro": "Pick a section, then practice a whole domain or one skill.",
+    "mastery": "Mastery",
+    "masteryCount": "{done} of {total} skills mastered",
+    "masteryRule": "A skill is mastered at {pct}% correct over {min} or more questions.",
+    "domainMeta": "{done} of {total} skills mastered",
+    "practiceDomain": "Practice domain",
+    "practiceSkill": "Practice",
+    "practiceNamed": "Practice {name}",
+    "notStarted": "Not started",
+    "mastered": "Mastered",
+    "skillProgress": "{pct}% correct · {count, plural, one {# question} other {# questions}}",
+    "custom": "Custom drill",
+    "customTitle": "Custom drill",
+    "customIntro": "Choose skills, difficulty, timing and how many questions.",
+    "practiceDomainNamed": "Practice domain: {name}"
   },
   "test": {
     "drillTitle": "Practice drill",
@@ -1698,7 +1713,7 @@
     "bothSections": "Full test",
     "generate": "Generate and start",
     "generatedTitle": "My practice test",
-    "published": "Practice tests from our teachers",
+    "published": "Practice tests",
     "none": "No practice tests have been published yet.",
     "startFull": "Start full test",
     "startSection": "Start {section}",
@@ -1716,7 +1731,10 @@
       "NOT_ENOUGH_QUESTIONS": "There aren't enough published questions to build a full test yet. Try one section, or check back soon.",
       "RATE_LIMITED": "You've started many tests recently. Please try again later.",
       "other": "The test could not be started. Please try again."
-    }
+    },
+    "publishedCount": "{count, plural, =0 {None yet} one {# test} other {# tests}}",
+    "generateShort": "A new test from questions you haven't seen, with the real test's mix.",
+    "seeAll": "See all"
   },
   "tutor": {
     "title": "Ask the owl",

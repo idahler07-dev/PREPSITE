@@ -4,9 +4,8 @@ import { requireUser } from "@/server/auth/session";
 import { Link } from "@/i18n/navigation";
 import { testStructure } from "@/config/test-structure";
 import type { ScoreEstimate } from "@/lib/mock/scoring";
-import { Container, PageHeader } from "@/components/layout/page-header";
+import { Container, PageHeader, Panel, PanelHeader, Section } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { GenerateMockForm, StartMockMenu } from "@/components/mocks/mock-actions";
 
 export async function generateMetadata() {
@@ -45,88 +44,95 @@ export default async function MocksPage() {
   };
 
   return (
-    <Container size="default">
+    <Container size="narrow">
       <PageHeader title={t("title")} description={t("subtitle", { rw: minutes("RW"), math: minutes("MATH"), breakMin: testStructure.breakSec / 60 })} />
 
       {open.length > 0 && (
-        <section className="rounded-xl border bg-primary-soft/50 p-4">
-          <h2 className="mb-2 font-semibold">{t("inProgress")}</h2>
-          <ul className="space-y-2">
-            {open.map((a) => (
-              <li key={a.id} className="flex items-center justify-between gap-2 text-sm">
-                <span>
-                  {String((a.config as { mockTitle?: string }).mockTitle ?? th(`kinds.${a.kind}`))} · {th(`kinds.${a.kind}`)} ·{" "}
-                  {format.dateTime(a.startedAt, { dateStyle: "medium", timeStyle: "short" })}
-                </span>
-                <Button asChild size="sm">
-                  <a href={`/test/${a.id}`}>{t("resume")}</a>
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Panel as="ul" list aria-label={t("inProgress")}>
+          {open.map((a) => (
+            <li key={a.id} className="flex items-center justify-between gap-4 px-5 py-4">
+              <div className="min-w-0">
+                <p className="font-medium">{String((a.config as { mockTitle?: string }).mockTitle ?? th(`kinds.${a.kind}`))}</p>
+                <p className="text-sm text-muted-foreground">
+                  {t("inProgress")} · {format.dateTime(a.startedAt, { dateStyle: "medium", timeStyle: "short" })}
+                </p>
+              </div>
+              <Button asChild size="sm">
+                <a href={`/test/${a.id}`}>{t("resume")}</a>
+              </Button>
+            </li>
+          ))}
+        </Panel>
       )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">{t("generateTitle")}</CardTitle>
-          <CardDescription>{t("generateHelp")}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <GenerateMockForm />
-        </CardContent>
-      </Card>
+      <section aria-labelledby="published-tests">
+        <Panel className="overflow-hidden">
+          <PanelHeader id="published-tests" title={t("published")} meta={t("publishedCount", { count: mocks.length })} />
+          {mocks.length === 0 ? (
+            <p className="px-5 py-4 text-muted-foreground">{t("none")}</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {mocks.map((m) => {
+                const last = lastFor(m.id);
+                return (
+                  <li key={m.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+                    <div className="min-w-0">
+                      <p className="font-medium">{m.title}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {m.sections.map((s) => tx(`sections.${s}`)).join(" + ")}
+                        {last && (
+                          <>
+                            {" · "}
+                            <Link href={`/attempts/${last.id}`} className="underline-offset-4 hover:underline">
+                              {t("lastTaken", { date: format.dateTime(last.completedAt!, { dateStyle: "medium" }) })}, {scoreText(last)}
+                            </Link>
+                          </>
+                        )}
+                      </p>
+                    </div>
+                    <StartMockMenu mockTestId={m.id} sections={m.sections} />
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Panel>
+      </section>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{t("published")}</h2>
-        {mocks.length === 0 ? (
-          <p className="text-muted-foreground">{t("none")}</p>
-        ) : (
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {mocks.map((m) => {
-              const last = lastFor(m.id);
-              return (
-                <li key={m.id}>
-                  <Card className="h-full">
-                    <CardHeader>
-                      <CardTitle className="text-base">{m.title}</CardTitle>
-                      <CardDescription>{m.sections.map((s) => tx(`sections.${s}`)).join(" + ")}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      {last && (
-                        <p className="text-sm">
-                          <Link href={`/attempts/${last.id}`} className="underline">
-                            {t("lastTaken", { date: format.dateTime(last.completedAt!, { dateStyle: "medium" }) })}
-                          </Link>{" "}
-                          · {scoreText(last)}
-                        </p>
-                      )}
-                      <StartMockMenu mockTestId={m.id} sections={m.sections} />
-                    </CardContent>
-                  </Card>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+      <section aria-labelledby="generate-test">
+        <Panel className="overflow-hidden">
+          <PanelHeader id="generate-test" title={t("generateTitle")} meta={t("generateShort")} />
+          <div className="px-5 py-5">
+            <GenerateMockForm />
+          </div>
+        </Panel>
       </section>
 
       {done.length > 0 && (
-        <section className="space-y-2">
-          <h2 className="text-lg font-semibold">{t("history")}</h2>
-          <ul className="divide-y rounded-lg border">
-            {done.map((a) => (
-              <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
-                <Link href={`/attempts/${a.id}`} className="font-medium underline">
+        <Section
+          id="past-tests"
+          title={t("history")}
+          action={
+            done.length > 5 ? (
+              <Link href="/sat/progress/history" className="text-sm font-semibold text-primary hover:underline">
+                {t("seeAll")}
+              </Link>
+            ) : undefined
+          }
+        >
+          <Panel as="ul" list>
+            {done.slice(0, 5).map((a) => (
+              <li key={a.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4 text-sm">
+                <Link href={`/attempts/${a.id}`} className="font-medium underline-offset-4 hover:underline">
                   {String((a.config as { mockTitle?: string }).mockTitle ?? th(`kinds.${a.kind}`))}
                 </Link>
                 <span className="text-muted-foreground">
-                  {th(`kinds.${a.kind}`)} · {format.dateTime(a.completedAt!, { dateStyle: "medium" })} · {scoreText(a)}
+                  {format.dateTime(a.completedAt!, { dateStyle: "medium" })} · {scoreText(a)}
                 </span>
               </li>
             ))}
-          </ul>
-        </section>
+          </Panel>
+        </Section>
       )}
       <p className="text-xs text-muted-foreground">{t("estimateNote")}</p>
     </Container>
