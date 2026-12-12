@@ -9,7 +9,7 @@ export async function SiteFooter() {
   // Grouped by what a visitor wants: the product, free help, who we are, the rules.
   const cols = [
     { title: t("product"), links: [{ href: "/pricing", label: t("pricing") }, { href: "/sat/score-calculator", label: t("scoreCalculator") }] },
-    { title: t("resourcesTitle"), links: [{ href: "/resources", label: t("resources") }, { href: "/faq", label: t("faq") }] },
+    { title: t("resourcesTitle"), links: [{ href: "/faq", label: t("faq") }] },
     { title: t("company"), links: [{ href: "/about", label: t("about") }, { href: "/contact", label: t("contact") }] },
     { title: t("legal"), links: [{ href: "/terms", label: t("terms") }, { href: "/privacy", label: t("privacy") }, { href: "/refunds", label: t("refunds") }] },
   ];

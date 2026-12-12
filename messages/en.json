@@ -62,7 +62,6 @@
     "dashboard": "Dashboard",
     "practice": "Practice",
     "history": "History",
-    "resources": "Official resources",
     "about": "About us",
     "faq": "FAQ",
     "contact": "Contact",
@@ -121,7 +120,6 @@
     "refunds": "Refund policy",
     "contact": "Contact",
     "about": "About us",
-    "resources": "Official resources",
     "product": "Product",
     "company": "Company",
     "legal": "Legal",
@@ -176,42 +174,6 @@
         "q": "How do I pay?",
         "a": "With Payme or Click in so'm. Each plan is a one-time payment, so nothing renews on its own."
       }
-    }
-  },
-  "resources": {
-    "title": "Official free resources",
-    "subtitle": "Free practice from the organizations behind the SAT. These open on their websites.",
-    "note": "We are not affiliated with these organizations. Links open in a new tab.",
-    "items": {
-      "questionBank": {
-        "title": "SAT Suite Question Bank",
-        "body": "Search official practice questions by domain, skill and difficulty."
-      },
-      "bluebook": {
-        "title": "Bluebook app",
-        "body": "Download the official testing app and take full-length adaptive practice tests."
-      },
-      "practiceTests": {
-        "title": "Official practice tests",
-        "body": "Information about the full-length digital practice tests and how to score them."
-      },
-      "khanAcademy": {
-        "title": "Khan Academy — Digital SAT",
-        "body": "Free official lessons and practice for every SAT skill."
-      }
-    },
-    "visit": "Open website",
-    "log": {
-      "title": "Your official practice test scores",
-      "body": "Took an official practice test? Log your scores and the skills you missed; your dashboard and study plan use them.",
-      "testName": "Test",
-      "testNamePlaceholder": "e.g. Practice Test 4",
-      "date": "Date taken",
-      "missed": "Skills you missed (optional)",
-      "save": "Save score",
-      "saved": "Score saved.",
-      "invalid": "Check the date and scores (200–800, in tens).",
-      "delete": "Delete score"
     }
   },
   "contact": {
@@ -585,7 +547,6 @@
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
       "shortcuts": "Keyboard shortcuts",
-      "sound": "Sound effects",
       "exit": "Exit"
     },
     "calculator": {
@@ -667,12 +628,11 @@
     "lesson": {
       "close": "Close lesson",
       "progress": "{done} of {total} done",
-      "combo": "{count} in a row",
       "pick": "Pick an answer first.",
       "check": "Check",
       "continue": "Continue",
       "finish": "Finish",
-      "correct": "Nice one! +10 XP",
+      "correct": "Correct",
       "wrong": "Not quite. Answer: {answer}",
       "why": "Why?",
       "hideWhy": "Hide",
@@ -785,7 +745,6 @@
     "telegram": "Telegram",
     "notConnected": "Not connected",
     "preferences": "Preferences",
-    "sound": "Sound effects",
     "theme": "Theme",
     "goal": "Goal",
     "saved": "Settings saved",
@@ -1868,7 +1827,6 @@
     "today": "Today's plan",
     "seeWeek": "See the week",
     "quick": "Quick practice",
-    "dailyQuestion": "Question of the day",
     "reviewDue": "{count, plural, =0 {Mistake notebook} one {# question to review} other {# questions to review}}",
     "vocabDue": "{count, plural, =0 {Vocabulary cards} one {# word card} other {# word cards}}",
     "missed": "missed",
@@ -1959,14 +1917,12 @@
     "trend": "Score trend",
     "trendHint": "Estimated total from your full practice tests.",
     "trendEmpty": "Finish two practice tests to see a trend.",
-    "byDomain": "Accuracy by domain",
     "pacing": "Pacing",
     "pacingHint": "Average time per answered question.",
     "perQuestion": "{seconds}s per question",
     "target": "Real SAT: about {seconds}s",
     "empty": "Answer a few questions and your analytics will appear here.",
     "emptyCta": "Start your first drill",
-    "answered": "{count, plural, one {# answer} other {# answers}}",
     "daily": {
       "title": "Answers per day",
       "hint": "Correct and incorrect answers over the last 30 days.",
@@ -1975,16 +1931,6 @@
       "date": "Date",
       "correctCount": "{count} correct",
       "incorrectCount": "{count} incorrect"
-    },
-    "activity": {
-      "title": "Study streak",
-      "hint": "Questions answered each day.",
-      "count": "{count, plural, =0 {No questions} one {# question} other {# questions}}",
-      "summary": "{days, plural, =0 {No active days} one {# active day} other {# active days}} in {weeks} weeks",
-      "srSummary": "You practised on {days} days in the last {weeks} weeks.",
-      "less": "Less",
-      "more": "More",
-      "streak": "{count, plural, =0 {No streak yet} one {# day streak} other {# day streak}}"
     },
     "pace": {
       "title": "Time by difficulty",
@@ -1996,11 +1942,8 @@
     },
     "skillsByAccuracy": "Accuracy by skill",
     "stats": {
-      "best": "Best streak",
-      "current": "Current streak",
       "answered": "Answered",
-      "accuracy": "Accuracy",
-      "days": "{count, plural, one {# day} other {# days}}"
+      "accuracy": "Accuracy"
     }
   },
   "bank": {
@@ -2010,7 +1953,6 @@
       "RW": "Reading and Writing",
       "MATH": "Math"
     },
-    "search": "Search questions or IDs",
     "allDomains": "All domains",
     "allSkills": "All skills",
     "domain": "Domain",
@@ -2025,12 +1967,6 @@
       "incorrect": "Incorrect",
       "flagged": "Flagged"
     },
-    "sort": "Sort",
-    "sorts": {
-      "difficulty": "Easy to hard",
-      "newest": "Newest",
-      "missed": "Most missed"
-    },
     "filters": "Filters",
     "clear": "Clear filters",
     "showResults": "{count, plural, =0 {No questions} one {Show # question} other {Show # questions}}",
@@ -2039,20 +1975,12 @@
       "id": "ID",
       "skill": "Skill",
       "difficulty": "Difficulty",
-      "question": "Question",
-      "status": "Status",
-      "time": "Last time"
+      "status": "Status"
     },
-    "practiceThese": "Practice these",
-    "practiceMistakes": "Practice my mistakes",
-    "practiceHint": "Practice these starts a drill with the questions on this page (up to 20).",
-    "progress": "{attempted} of {total} done · {correct} correct",
-    "progressLabel": "{domain}: {attempted} of {total} answered, {correct} correct",
     "empty": {
       "title": "Nothing matches",
       "body": "Try another skill or difficulty, or clear the filters."
     },
-    "noMistakes": "No mistakes here yet. Nice work.",
     "open": "Practise {id}",
     "pageOf": "Page {page} of {pages}",
     "previous": "Previous",
@@ -2124,8 +2052,6 @@
     "mistakes": "Mistakes to review",
     "mistakesMeta": "{count, plural, =0 {Nothing due right now} one {# question is ready for another try} other {# questions are ready for another try}}",
     "review": "Review",
-    "dailyMeta": "One question, a new one each day.",
-    "open": "Open",
     "weakTitle": "Weak spots",
     "weakMeta": "Your lowest scores so far.",
     "weakRow": "{pct}% correct · {count, plural, one {# question} other {# questions}}",

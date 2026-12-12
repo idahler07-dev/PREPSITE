@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { ChevronDown, Flame, Loader2, X } from "lucide-react";
+import { ChevronDown, Loader2, X } from "lucide-react";
 import { RichText } from "@/components/content/rich-text";
 import { cn } from "@/lib/utils";
 import { DrawCheck, DrawX } from "./answer-effects";
 import { ReportDialog } from "./report-dialog";
 
-/** Lesson top bar (brief §7): close, a chunky progress bar and the combo counter. No hearts. */
-export function LessonHeader({ done, total, combo, onClose, tools }: { done: number; total: number; combo: number; onClose: () => void; tools?: React.ReactNode }) {
+/** Lesson top bar: close, a progress bar and the tools. */
+export function LessonHeader({ done, total, onClose, tools }: { done: number; total: number; onClose: () => void; tools?: React.ReactNode }) {
   const t = useTranslations("test.lesson");
   const reduce = useReducedMotion();
   const pct = total ? (done / total) * 100 : 0;
@@ -21,26 +21,10 @@ export function LessonHeader({ done, total, combo, onClose, tools }: { done: num
           <X className="size-6" strokeWidth={2.5} aria-hidden />
         </button>
         <div className="relative h-4 flex-1 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={t("progress", { done, total })}>
-          <m.div className="h-full rounded-full bg-correct" initial={false} animate={{ width: `${pct}%` }} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 26 }}>
+          <m.div className="h-full rounded-full bg-correct" initial={false} animate={{ width: `${pct}%` }} transition={reduce ? { duration: 0 } : { duration: 0.15, ease: "easeOut" }}>
             <span className="mx-2 mt-[3px] block h-1 rounded-full bg-white/35" />
           </m.div>
         </div>
-        <AnimatePresence mode="popLayout" initial={false}>
-          {combo >= 2 && (
-            <m.span
-              key={combo}
-              className="flex shrink-0 items-center gap-1 font-display text-base font-extrabold text-accent-ink tabular-nums"
-              initial={reduce ? { opacity: 0 } : { scale: 0.4, opacity: 0, rotate: -12 }}
-              animate={{ scale: 1, opacity: 1, rotate: 0 }}
-              exit={{ opacity: 0, scale: 0.6 }}
-              transition={{ type: "spring", stiffness: 500, damping: 15 }}
-              aria-label={t("combo", { count: combo })}
-            >
-              <Flame className="size-5 fill-current text-accent" aria-hidden />
-              {combo}
-            </m.span>
-          )}
-        </AnimatePresence>
         {tools && <div className="hidden items-center sm:flex">{tools}</div>}
       </div>
     </header>
@@ -48,7 +32,7 @@ export function LessonHeader({ done, total, combo, onClose, tools }: { done: num
 }
 
 /**
- * The bottom check bar: "Pick an answer first." → Check → green "Nice one!
+ * The bottom check bar: "Pick an answer first." → Check → green "Correct
  * +10 XP" or red "Not quite. Answer: A" with "Why?" opening the steps.
  */
 export function LessonCheckBar({
@@ -97,7 +81,7 @@ export function LessonCheckBar({
             initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 36 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
             className="overflow-hidden"
           >
             <div className="mx-auto max-h-[45dvh] max-w-[880px] overflow-y-auto px-4 pt-4 sm:px-6">
@@ -120,10 +104,10 @@ export function LessonCheckBar({
               <m.div
                 key={state}
                 className="flex items-center gap-3"
-                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ type: "spring", stiffness: 500, damping: 26 }}
+                transition={{ duration: 0.15, ease: "easeOut" }}
               >
                 <span className={cn("grid size-11 shrink-0 place-items-center rounded-full bg-surface", state === "right" ? "text-correct-ink" : "text-danger-ink")}>
                   {state === "right" ? <DrawCheck className="size-6" /> : <DrawX className="size-6" />}

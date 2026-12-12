@@ -132,54 +132,6 @@ export function DailyChart({ data }: { data: { day: string; correct: number; inc
   );
 }
 
-const LEVELS = [0, 1, 5, 10, 20];
-const levelOf = (n: number) => LEVELS.filter((l) => n >= l).length - 1;
-const LEVEL_BG = ["var(--surface-2)", "color-mix(in oklab, var(--primary) 25%, var(--surface))", "color-mix(in oklab, var(--primary) 45%, var(--surface))", "color-mix(in oklab, var(--primary) 70%, var(--surface))", "var(--primary)"];
-
-/** Questions answered per day as a week-by-week grid (Monday on top), one cobalt ramp. */
-export function ActivityHeatmap({ days }: { days: { day: string; count: number | null }[] }) {
-  const t = useTranslations("analytics.activity");
-  const format = useFormatter();
-  const [hover, setHover] = useState<number | null>(null);
-  const weeks = Math.ceil(days.length / 7);
-  const label = (day: string) => format.dateTime(new Date(`${day}T12:00:00Z`), { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
-  const active = days.filter((d) => (d.count ?? 0) > 0).length;
-  return (
-    <figure className="space-y-3">
-      <div className="relative overflow-x-auto pb-1" onMouseLeave={() => setHover(null)}>
-        <div className="relative inline-grid grid-flow-col gap-[3px]" style={{ gridTemplateRows: "repeat(7, 0.75rem)", gridTemplateColumns: `repeat(${weeks}, 0.75rem)` }}>
-          {days.map((d, i) => (
-            <span
-              key={d.day}
-              onMouseEnter={() => setHover(i)}
-              className={cn("rounded-[3px]", d.count == null && "invisible", hover === i && "ring-2 ring-foreground/60 ring-offset-1 ring-offset-surface")}
-              style={{ background: LEVEL_BG[levelOf(d.count ?? 0)] }}
-              aria-hidden
-            />
-          ))}
-          {hover != null && days[hover]!.count != null && (
-            <Tooltip x={((Math.floor(hover / 7) + 0.5) / weeks) * 100}>
-              <p className="font-semibold">{label(days[hover]!.day)}</p>
-              <p>{t("count", { count: days[hover]!.count! })}</p>
-            </Tooltip>
-          )}
-        </div>
-      </div>
-      <figcaption className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-        <span>{t("summary", { days: active, weeks })}</span>
-        <span className="flex items-center gap-1" aria-hidden>
-          {t("less")}
-          {LEVEL_BG.map((bg) => (
-            <span key={bg} className="size-3 rounded-[3px]" style={{ background: bg }} />
-          ))}
-          {t("more")}
-        </span>
-      </figcaption>
-      <p className="sr-only">{t("srSummary", { days: active, weeks })}</p>
-    </figure>
-  );
-}
-
 /** Average seconds per question by difficulty against the real SAT pace, one bar per difficulty. */
 export function PaceChart({ section, rows, target }: { section: string; rows: { difficulty: "EASY" | "MEDIUM" | "HARD"; seconds: number; n: number }[]; target: number }) {
   const t = useTranslations("analytics.pace");

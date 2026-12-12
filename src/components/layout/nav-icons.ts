@@ -14,7 +14,6 @@ import {
   History,
   House,
   Inbox,
-  Library,
   Lightbulb,
   ListChecks,
   ListOrdered,
@@ -56,5 +55,4 @@ export const NAV_ICONS: Record<NavIcon, LucideIcon> = {
   billing: CreditCard,
   reviews: Inbox,
   admin: Shield,
-  resources: Library,
 };

@@ -21,7 +21,7 @@ test("sign up → onboarding → drill → results → dashboard", async ({ page
     if (await page.getByRole("radio").count()) await page.getByRole("radio").first().check({ force: true });
     else await page.getByLabel("Your answer").fill("1");
     await page.getByRole("button", { name: "Check", exact: true }).click();
-    await expect(page.getByRole("status").filter({ hasText: /Nice one|Not quite/ })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: /Correct|Not quite/ })).toBeVisible();
     await page.getByRole("button", { name: i === 9 ? "Finish" : "Continue", exact: true }).click();
   }
 
@@ -43,10 +43,10 @@ test("answers survive a reload in the middle of a drill", async ({ page }) => {
   await expect(page).toHaveURL(/\/test\//);
   await page.getByRole("radio", { name: "Choice C" }).check({ force: true });
   await page.getByRole("button", { name: "Check", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: /Nice one|Not quite/ })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: /Correct|Not quite/ })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("radio", { name: "Choice C" })).toBeChecked();
-  await expect(page.getByRole("status").filter({ hasText: /Nice one|Not quite/ })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: /Correct|Not quite/ })).toBeVisible();
 });
 
 test("a wrong sign-in code is rejected", async ({ page }) => {
