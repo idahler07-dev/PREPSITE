@@ -125,7 +125,6 @@
     "product": "Product",
     "company": "Company",
     "legal": "Legal",
-    "features": "Features",
     "pricing": "Pricing",
     "faq": "FAQ",
     "social": "Follow us",
@@ -1917,7 +1916,7 @@
   },
   "brand": {
     "tagline": "Your SAT score, <i>planned</i> and <hl>proven</hl>.",
-    "taglinePlain": "Your SAT score, planned and proven."
+    "taglinePlain": "US college applications and SAT prep in one place."
   },
   "command": {
     "title": "Command palette",
