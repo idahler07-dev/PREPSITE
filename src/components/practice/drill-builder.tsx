@@ -209,7 +209,7 @@ export function DrillBuilder({
               <span className="flex min-w-0 flex-col">
                 <span>{q.label}</span>
                 {q.hint && (
-                  <span className="truncate text-xs font-normal opacity-85">
+                  <span className="truncate text-xs font-normal">
                     {q.hint}
                   </span>
                 )}

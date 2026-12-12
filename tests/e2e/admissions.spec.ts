@@ -16,7 +16,8 @@ test("find a college, add it, see its deadlines, start its essay", async ({ page
   await expect(page.getByText("Sample Lakeshore College").first()).toBeVisible();
 
   await page.goto("/deadlines");
-  await expect(page.getByText("Sample Lakeshore College").first()).toBeVisible();
+  // The add-a-deadline picker lists the college too, so look for its deadline row's link.
+  await expect(page.getByRole("link", { name: "Sample Lakeshore College" }).first()).toBeVisible();
 
   await page.goto("/colleges/sample-lakeshore-college");
   await page.getByRole("button", { name: "Start this essay" }).click();
