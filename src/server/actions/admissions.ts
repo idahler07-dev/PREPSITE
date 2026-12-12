@@ -27,6 +27,9 @@ import { addRecommender, deleteRecommender, setStep, updateRecommender } from "@
 import { INCOME_BANDS, PAYERS, SAVINGS_BANDS } from "@/lib/admissions/aid";
 import { ROUND_KINDS } from "@/lib/admissions/requirements";
 import { APPLICATION_STATUSES, STEP_STATES } from "@/lib/admissions/tracker";
+import { counselorMessageSchema } from "@/lib/admissions/counselor";
+import { askCounselor } from "@/server/admissions/counselor";
+import { deadlineLabels } from "@/server/admissions/labels";
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string; message?: string };
 
@@ -357,5 +360,16 @@ export async function removeRecommender(recommenderId: string) {
     await deleteRecommender(user.id, id.parse(recommenderId));
     refresh("/applications");
     return null;
+  });
+}
+
+// ─── AI counselor ────────────────────────────────────────────────────────────
+
+export async function counselorTurn(messages: unknown) {
+  return run(async () => {
+    const user = await requireApiUser();
+    if (!(await rateLimit(`counselor:${user.id}`, 10, 60)).ok) throw new HttpError(429, "RATE_LIMITED");
+    const parsed = z.array(counselorMessageSchema).min(1).max(40).parse(messages);
+    return askCounselor(user.id, parsed, await deadlineLabels());
   });
 }

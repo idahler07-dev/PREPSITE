@@ -13,6 +13,7 @@ export type ProductEvent =
   | "college added"
   | "deadline added"
   | "essay feedback asked"
+  | "counselor asked"
   | "upgraded";
 
 /**

@@ -3218,6 +3218,25 @@
       "rule": "Comment and ask questions. Don't rewrite sentences: the essay must stay the student's own.",
       "send": "Send back to student",
       "returned": "Sent back."
+    },
+    "counselor": {
+      "title": "AI counselor",
+      "description": "Ask about your college list, deadlines, aid or what to do next. It knows your list, score and deadlines.",
+      "intro": "Ask anything about applying to US colleges. For example: \"Is my list balanced?\" or \"What should I do this month?\"",
+      "you": "You",
+      "counselor": "Counselor",
+      "thinking": "Thinking…",
+      "ask": "Your question",
+      "send": "Send",
+      "left": "{n, plural, one {# answer left today} other {# answers left today}}",
+      "myList": "Open my list",
+      "addCollege": "Add {name} to my list",
+      "addDeadline": "Add deadline: {title} ({date})",
+      "addedCollege": "{name} added to your list.",
+      "addedDeadline": "Deadline added.",
+      "done": "Done",
+      "off": "The AI counselor isn't switched on yet.",
+      "disclaimer": "The counselor can be wrong. Check deadlines and aid rules on each college's own site. It won't write your essays."
     }
   }
 }
