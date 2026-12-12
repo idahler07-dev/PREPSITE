@@ -42,7 +42,7 @@ test("plan, mistake notebook, vocabulary and notification settings", async ({ pa
 test("a student who already took a practice test enters the score with the rulers", async ({ page }) => {
   await signIn(page, uniqueEmail("score"));
   await page.getByRole("button", { name: "Skip for now" }).click();
-  await page.goto("/home");
+  await page.goto("/sat");
   await page.getByRole("button", { name: "I have a score" }).click();
 
   const math = page.getByRole("slider", { name: "Math" });

@@ -27,8 +27,8 @@ test("sign up → onboarding → drill → results → dashboard", async ({ page
   await expect(page.getByRole("heading", { name: "Drill results" })).toBeVisible();
   await expect(page.getByText(/^(sample|mk)-/i)).toHaveCount(0); // question codes only appear in the question bank
 
-  // The path now has a first lesson to start, and the top bar shows XP.
-  await page.goto("/home");
+  // The SAT path now has a first lesson to start, and the top bar shows XP.
+  await page.goto("/sat");
   await expect(page.getByRole("heading", { name: "Information and Ideas" }).filter({ visible: true })).toBeVisible();
 });
 

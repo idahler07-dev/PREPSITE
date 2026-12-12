@@ -3,10 +3,10 @@
  * and menu, the tabs inside a page and the command palette are all built from
  * this list, so a page is added or moved here once.
  *
- * Structure (two levels, never three):
- *   Home
- *   SAT prep:   Study plan, Practice, Practice tests, Review, Question bank, Vocabulary, Progress
+ * Structure (two levels, never three). Admissions is the main goal, so it comes first:
+ *   Home (the admissions dashboard)
  *   Admissions: Colleges, My list, Deadlines, Essays, Applications, Financial aid
+ *   SAT prep:   Overview, Study plan, Practice, Practice tests, Review, Question bank, Vocabulary, Progress
  *   AI counselor
  *   Account (sidebar foot): Settings, Plan and billing, then role-only pages
  * A page's own sub-pages show as tabs under the top bar (e.g. Progress: Overview, History).
@@ -19,6 +19,7 @@ export type NavLabel = keyof (typeof messages)["nav"];
 
 export type NavIcon =
   | "home"
+  | "sat"
   | "plan"
   | "practice"
   | "tests"
@@ -75,43 +76,6 @@ export const APP_NAV: NavSectionDef[] = [
     items: [{ key: "home", href: "/home", label: "home", match: ["/onboarding"] }],
   },
   {
-    key: "sat",
-    label: "satPrep",
-    items: [
-      { key: "plan", href: "/sat/plan", label: "studyPlan" },
-      { key: "practice", href: "/sat/practice", label: "practice", match: ["/attempts"] },
-      {
-        key: "tests",
-        href: "/sat/tests",
-        label: "practiceTests",
-        tabs: [
-          { key: "tests", href: "/sat/tests", label: "fullTests" },
-          { key: "diagnostic", href: "/sat/diagnostic", label: "diagnostic" },
-        ],
-      },
-      { key: "review", href: "/sat/review", label: "review" },
-      {
-        key: "bank",
-        href: "/sat/question-bank",
-        label: "questionBank",
-        tabs: [
-          { key: "bank", href: "/sat/question-bank", label: "allQuestions" },
-          { key: "official", href: "/sat/question-bank/official", label: "officialIds" },
-        ],
-      },
-      { key: "vocab", href: "/sat/vocab", label: "vocab" },
-      {
-        key: "progress",
-        href: "/sat/progress",
-        label: "progress",
-        tabs: [
-          { key: "progress", href: "/sat/progress", label: "overview" },
-          { key: "history", href: "/sat/progress/history", label: "history" },
-        ],
-      },
-    ],
-  },
-  {
     key: "admissions",
     label: "admissions",
     items: [
@@ -149,6 +113,44 @@ export const APP_NAV: NavSectionDef[] = [
     ],
   },
   {
+    key: "sat",
+    label: "satPrep",
+    items: [
+      { key: "sat", href: "/sat", label: "overview" },
+      { key: "plan", href: "/sat/plan", label: "studyPlan" },
+      { key: "practice", href: "/sat/practice", label: "practice", match: ["/attempts"] },
+      {
+        key: "tests",
+        href: "/sat/tests",
+        label: "practiceTests",
+        tabs: [
+          { key: "tests", href: "/sat/tests", label: "fullTests" },
+          { key: "diagnostic", href: "/sat/diagnostic", label: "diagnostic" },
+        ],
+      },
+      { key: "review", href: "/sat/review", label: "review" },
+      {
+        key: "bank",
+        href: "/sat/question-bank",
+        label: "questionBank",
+        tabs: [
+          { key: "bank", href: "/sat/question-bank", label: "allQuestions" },
+          { key: "official", href: "/sat/question-bank/official", label: "officialIds" },
+        ],
+      },
+      { key: "vocab", href: "/sat/vocab", label: "vocab" },
+      {
+        key: "progress",
+        href: "/sat/progress",
+        label: "progress",
+        tabs: [
+          { key: "progress", href: "/sat/progress", label: "overview" },
+          { key: "history", href: "/sat/progress/history", label: "history" },
+        ],
+      },
+    ],
+  },
+  {
     key: "assistant",
     items: [{ key: "counselor", href: "/counselor", label: "counselor" }],
   },
@@ -167,9 +169,9 @@ export const APP_NAV: NavSectionDef[] = [
 /** Phones: five tabs at the bottom. Each one is active for the pages of its section. */
 export const PHONE_TABS: (NavLinkDef & { section?: NavSectionDef["key"] })[] = [
   { key: "home", href: "/home", label: "home", match: ["/onboarding"] },
-  { key: "practice", href: "/sat/practice", label: "sat", section: "sat" },
   { key: "colleges", href: "/colleges", label: "colleges", match: ["/deadlines", "/applications", "/aid"] },
   { key: "essays", href: "/essays", label: "essays" },
+  { key: "sat", href: "/sat", label: "sat", section: "sat" },
   { key: "counselor", href: "/counselor", label: "ai" },
 ];
 
@@ -189,7 +191,6 @@ export function sectionPaths(section: NavSectionDef): string[] {
 /** Old addresses (before SAT pages moved under /sat) and where they live now. Used by next.config redirects. */
 export const MOVED_PATHS: { from: string; to: string; exact?: boolean }[] = [
   { from: "/dashboard", to: "/home" },
-  { from: "/sat", to: "/home", exact: true },
   { from: "/plan", to: "/sat/plan" },
   { from: "/practice", to: "/sat/practice" },
   { from: "/mocks", to: "/sat/tests" },

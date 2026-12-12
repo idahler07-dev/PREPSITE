@@ -48,7 +48,7 @@ describe("app navigation", () => {
   });
   it("puts every SAT page under /sat", () => {
     const sat = APP_NAV.find((s) => s.key === "sat")!;
-    for (const p of sectionPaths(sat).filter((p) => p !== "/attempts")) expect(p.startsWith("/sat/"), p).toBe(true);
+    for (const p of sectionPaths(sat).filter((p) => p !== "/attempts")) expect(p === "/sat" || p.startsWith("/sat/"), p).toBe(true);
   });
   it("hides role-only pages from other students", () => {
     const hrefs = navForRoles({ owner: false, reviewer: false }).flatMap((s) => s.items.map((i) => i.href));
@@ -74,5 +74,12 @@ describe("app navigation", () => {
     expect(activeItemHref("/colleges/sample-lakeshore-college", items)).toBe("/colleges");
     expect(activeItemHref("/settings/billing", items)).toBe("/settings/billing");
     expect(activeItemHref("/attempts/abc", items)).toBe("/sat/practice");
+    expect(activeItemHref("/sat", items)).toBe("/sat");
+    expect(activeItemHref("/sat/vocab", items)).toBe("/sat/vocab");
+  });
+  it("puts admissions first, then SAT prep as its own section", () => {
+    const keys = APP_NAV.map((s) => s.key);
+    expect(keys.slice(0, 3)).toEqual(["main", "admissions", "sat"]);
+    expect(PHONE_TABS.map((t) => t.href)).toEqual(["/home", "/colleges", "/essays", "/sat", "/counselor"]);
   });
 });
