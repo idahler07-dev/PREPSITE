@@ -56,6 +56,6 @@ test("a student who already took a practice test enters the score with the ruler
   await expect(rw).toHaveAttribute("aria-valuenow", "590");
 
   await page.getByRole("button", { name: "Save score" }).click();
-  await expect(page.getByText("Practice test,").filter({ visible: true })).toBeVisible();
+  await expect(page.getByText(/^Practice test, /).filter({ visible: true })).toBeVisible();
   await expect(page.getByText("Reading and Writing 590 · Math 630").filter({ visible: true })).toBeVisible();
 });
