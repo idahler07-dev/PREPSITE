@@ -18,7 +18,7 @@ export default async function BrainstormPage() {
   const t = await getTranslations("adm.brainstorm");
   const themes = await listThemes(user.id);
   return (
-    <Container className="max-w-[900px]">
+    <Container size="narrow">
       <PageHeader
         eyebrow={
           <Link href="/essays" className="hover:underline">
@@ -28,8 +28,8 @@ export default async function BrainstormPage() {
         title={t("title")}
         description={t("description")}
       />
-      <section aria-labelledby="qs" className="mb-10 space-y-3">
-        <h2 id="qs" className="text-xl font-bold">
+      <section aria-labelledby="qs" className="space-y-4">
+        <h2 id="qs" className="text-lg font-semibold tracking-tight">
           {t("questions")}
         </h2>
         <ol className="list-decimal space-y-2 ps-6">
@@ -39,13 +39,13 @@ export default async function BrainstormPage() {
         </ol>
       </section>
       <section aria-labelledby="th" className="space-y-3">
-        <h2 id="th" className="text-xl font-bold">
+        <h2 id="th" className="text-lg font-semibold tracking-tight">
           {t("themes")}
         </h2>
         {themes.length > 0 && (
-          <ul className="divide-y rounded-xl border">
+          <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
             {themes.map((th) => (
-              <li key={th.id} className="flex items-start justify-between gap-2 p-3">
+              <li key={th.id} className="flex items-start justify-between gap-2 px-4 py-3">
                 <div>
                   <p className="font-semibold">{th.title}</p>
                   {th.notes && <p className="whitespace-pre-wrap text-sm text-muted-foreground">{th.notes}</p>}

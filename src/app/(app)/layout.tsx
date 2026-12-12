@@ -67,7 +67,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       >
         {c("skipToContent")}
       </a>
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-2 px-4 sm:px-6 lg:px-10">
         <div className="flex items-center gap-1 lg:hidden">
           <ShellMenuButton />
           <Logo href="/home" compact className="sm:hidden" />

@@ -45,7 +45,7 @@ export function RankPairs({ entries }: { entries: { id: string; name: string }[]
       <p className="text-sm text-muted-foreground" role="status">
         {t("progress", { n: i + 1, total: pairs.length })}
       </p>
-      <h2 className="text-xl font-bold">{t("question")}</h2>
+      <h2 className="text-lg font-semibold tracking-tight">{t("question")}</h2>
       <div className="grid gap-3 sm:grid-cols-2">
         <Button size="lg" variant="outline" className="h-auto py-6 text-lg" onClick={() => choose(x, y)}>
           {name(x)}

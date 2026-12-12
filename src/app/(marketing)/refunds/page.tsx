@@ -13,7 +13,7 @@ export default async function LegalPage() {
   const t = await getTranslations("legal");
   const { html } = await loadLegalPage("refunds", await getLocale());
   return (
-    <Container className="max-w-3xl">
+    <Container size="narrow">
       <PageHeader title={t("refunds.title")} />
       {siteConfig.legalPagesAreDrafts && <p className="mb-6 rounded-md border border-dashed bg-warning-muted p-3 text-sm">{t("draftNotice")}</p>}
       <RichText html={html} className="prose prose-neutral max-w-none dark:prose-invert" />

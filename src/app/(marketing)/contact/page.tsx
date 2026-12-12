@@ -18,9 +18,9 @@ export default async function ContactPage() {
     { label: t("hours"), value: c.hours },
   ].filter((r) => r.value);
   return (
-    <Container className="max-w-2xl">
+    <Container size="narrow">
       <PageHeader title={t("title")} description={t("subtitle")} />
-      <dl className="divide-y rounded-xl border">
+      <dl className="divide-y overflow-hidden rounded-2xl border bg-surface">
         {rows.map((r) => (
           <div key={r.label} className="grid gap-1 p-4 sm:grid-cols-3">
             <dt className="font-medium">{r.label}</dt>

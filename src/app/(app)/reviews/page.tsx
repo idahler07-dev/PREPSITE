@@ -15,14 +15,14 @@ export default async function ReviewsPage() {
   const format = await getFormatter();
   const queue = await reviewQueue();
   return (
-    <Container className="max-w-[900px]">
+    <Container size="default">
       <PageHeader title={t("title")} description={t("description")} />
       {queue.length === 0 ? (
         <EmptyState body={t("empty")} />
       ) : (
         <ul className="space-y-6">
           {queue.map((r) => (
-            <li key={r.id} className="space-y-3 rounded-xl border p-4">
+            <li key={r.id} className="space-y-3 rounded-2xl border bg-surface p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="font-semibold">{r.essay.title}</p>

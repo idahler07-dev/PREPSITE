@@ -27,11 +27,11 @@ export default async function ApplicationsPage() {
       {entries.length === 0 ? (
         <EmptyState body={t("empty")} action={<Link href="/colleges" className="font-semibold text-primary underline">{t("find")}</Link>} />
       ) : (
-        <ul className="mb-10 divide-y rounded-xl border">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
           {entries.map((e) => {
             const p = trackerProgress(e.steps);
             return (
-              <li key={e.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
+              <li key={e.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">
                   <Link href={`/applications/${e.college.slug}`} className="font-semibold hover:underline">
                     {e.college.name}
@@ -53,7 +53,7 @@ export default async function ApplicationsPage() {
         </ul>
       )}
       <section aria-labelledby="recs" className="space-y-3">
-        <h2 id="recs" className="text-xl font-bold">
+        <h2 id="recs" className="text-lg font-semibold tracking-tight">
           {t("recs.title")}
         </h2>
         <p className="text-sm text-muted-foreground">{t("recs.about")}</p>

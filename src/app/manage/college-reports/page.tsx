@@ -20,7 +20,7 @@ export default async function CollegeReportsPage() {
       {reports.length === 0 ? (
         <p className="text-muted-foreground">{t("empty")}</p>
       ) : (
-        <ul className="divide-y rounded-xl border">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
           {reports.map((r) => (
             <li key={r.id} className="space-y-2 p-4">
               <div className="flex flex-wrap items-center gap-3 text-sm">

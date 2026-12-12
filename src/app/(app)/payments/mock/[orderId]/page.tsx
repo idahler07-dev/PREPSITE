@@ -17,7 +17,7 @@ export default async function MockCheckoutPage({ params }: { params: Promise<{ o
   const t = await getTranslations("billing");
   const locale = await getLocale();
   return (
-    <Container className="max-w-md">
+    <Container size="narrow" className="max-w-md">
       <PageHeader title={t("mock.title")} description={t("mock.notice")} />
       <div className="space-y-4 rounded-lg border p-6">
         <p className="text-sm text-muted-foreground">{t("mock.order", { number: order.number })}</p>

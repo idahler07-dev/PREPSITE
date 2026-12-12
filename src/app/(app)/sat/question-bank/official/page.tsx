@@ -51,7 +51,7 @@ export default async function OfficialIndexPage({ searchParams }: { searchParams
   };
   const skillLabel = (s: string) => (s === COMBINED_EVIDENCE ? t("commandOfEvidence") : tx(`skills.${s as "INFERENCES"}`));
   return (
-    <Container className="space-y-6">
+    <Container size="wide">
       <PageHeader title={t("title")} description={t("description")} />
       <p className="text-sm">
         {t("howTo")}{" "}

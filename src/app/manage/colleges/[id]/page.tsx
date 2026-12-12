@@ -69,7 +69,7 @@ export default async function ManageCollegePage({ params }: { params: Promise<{ 
         {college.rounds.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("rounds.none")}</p>
         ) : (
-          <ul className="divide-y rounded-xl border">
+          <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
             {college.rounds.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center gap-3 p-3 text-sm">
                 <span className="font-medium">
@@ -96,7 +96,7 @@ export default async function ManageCollegePage({ params }: { params: Promise<{ 
         {college.prompts.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("prompts.none")}</p>
         ) : (
-          <ul className="divide-y rounded-xl border">
+          <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
             {college.prompts.map((p) => (
               <li key={p.id} className="flex items-start gap-3 p-3 text-sm">
                 <div className="flex-1 space-y-1">
@@ -123,7 +123,7 @@ export default async function ManageCollegePage({ params }: { params: Promise<{ 
         {college.sources.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("sources.none")}</p>
         ) : (
-          <ul className="divide-y rounded-xl border">
+          <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
             {college.sources.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center gap-3 p-3 text-sm">
                 <span className="font-medium">{s.field}</span>

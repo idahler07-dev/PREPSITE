@@ -23,16 +23,16 @@ export default async function AidPage() {
   return (
     <Container>
       <PageHeader title={t("title")} description={t("description")} />
-      <section aria-labelledby="profile" className="mb-10 space-y-3">
-        <h2 id="profile" className="text-xl font-bold">
+      <section aria-labelledby="profile" className="space-y-4">
+        <h2 id="profile" className="text-lg font-semibold tracking-tight">
           {t("profileTitle")}
         </h2>
         <AidProfileForm
           value={profile ? { incomeBand: profile.incomeBand, savingsBand: profile.savingsBand, currency: profile.currency, payer: profile.payer, canPayUsd: profile.canPayUsd, needsAid: profile.needsAid } : null}
         />
       </section>
-      <section aria-labelledby="colleges" className="mb-10 space-y-3">
-        <h2 id="colleges" className="text-xl font-bold">
+      <section aria-labelledby="colleges" className="space-y-4">
+        <h2 id="colleges" className="text-lg font-semibold tracking-tight">
           {t("collegesTitle")}
         </h2>
         {entries.length === 0 ? (
@@ -43,12 +43,12 @@ export default async function AidPage() {
             </Link>
           </p>
         ) : (
-          <ul className="divide-y rounded-xl border">
+          <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
             {entries.map((e) => {
               const cost = e.netCost ?? e.college.costOfAttendance;
               const fit = affordability(cost, profile?.canPayUsd);
               return (
-                <li key={e.id} className="space-y-1 p-3 text-sm">
+                <li key={e.id} className="space-y-1 px-4 py-3 text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Link href={`/colleges/${e.college.slug}`} className="font-semibold hover:underline">
                       {e.college.name}
@@ -71,10 +71,10 @@ export default async function AidPage() {
         <p className="text-sm text-muted-foreground">{t("netHint")}</p>
       </section>
       <section aria-labelledby="forms" className="space-y-3">
-        <h2 id="forms" className="text-xl font-bold">
+        <h2 id="forms" className="text-lg font-semibold tracking-tight">
           {t("formsTitle")}
         </h2>
-        <ul className="divide-y rounded-xl border">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
           {forms.map((f) => (
             <AidFormRow key={f.kind} kind={f.kind} state={f.state} dueOn={f.dueOn ? f.dueOn.toISOString().slice(0, 10) : null} label={a(`aidForms.${f.kind as "ISFAA"}`)} />
           ))}

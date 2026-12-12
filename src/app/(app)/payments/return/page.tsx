@@ -13,7 +13,7 @@ export default async function PaymentReturnPage({ searchParams }: { searchParams
   await requireUser(`/payments/return?order=${order ?? ""}`);
   const t = await getTranslations("billing.return");
   return (
-    <Container className="max-w-xl">
+    <Container size="narrow">
       <PageHeader title={t("title")} />
       {order ? <PaymentStatus orderId={order} /> : null}
     </Container>

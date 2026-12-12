@@ -40,12 +40,12 @@ export default async function EssaysPage() {
       {essays.length === 0 ? (
         <EmptyState body={t("empty")} />
       ) : (
-        <ul className="mb-10 divide-y rounded-xl border">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
           {essays.map((e) => {
             const words = wordCount(e.content);
             const review = e.reviews[0]?.state;
             return (
-              <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
+              <li key={e.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">
                   <Link href={`/essays/${e.id}`} className="font-semibold hover:underline">
                     {e.title}
@@ -66,16 +66,16 @@ export default async function EssaysPage() {
         </ul>
       )}
       {missing.length > 0 && (
-        <section aria-labelledby="missing" className="mb-10 space-y-3">
-          <h2 id="missing" className="text-xl font-bold">
+        <section aria-labelledby="missing" className="space-y-4">
+          <h2 id="missing" className="text-lg font-semibold tracking-tight">
             {t("missing")}
           </h2>
-          <ul className="space-y-2">
+          <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
             {missing.map((p) => (
-              <li key={p.id} className="flex flex-wrap items-start justify-between gap-2 rounded-lg border p-3 text-sm">
+              <li key={p.id} className="flex flex-wrap items-start justify-between gap-3 px-4 py-4 text-sm">
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">{p.collegeName}</p>
-                  <p>{p.prompt}</p>
+                  <p className="mt-1 line-clamp-3 max-w-[65ch]">{p.prompt}</p>
                   {p.wordLimit && <p className="text-muted-foreground">{t("limit", { n: p.wordLimit })}</p>}
                 </div>
                 <StartEssayButton promptId={p.id} label={t("start")} />
@@ -85,7 +85,7 @@ export default async function EssaysPage() {
         </section>
       )}
       <section aria-labelledby="new" className="space-y-3">
-        <h2 id="new" className="text-xl font-bold">
+        <h2 id="new" className="text-lg font-semibold tracking-tight">
           {t("newTitle")}
         </h2>
         <NewEssayForm colleges={list.map((l) => l.college)} />

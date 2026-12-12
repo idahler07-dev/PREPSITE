@@ -53,7 +53,7 @@ export default async function AnalyticsPage() {
 
   if (s.graded === 0)
     return (
-      <Container>
+      <Container size="wide">
         {header}
         <EmptyState
           pose="think"
@@ -96,7 +96,7 @@ export default async function AnalyticsPage() {
   ];
 
   return (
-    <Container>
+    <Container size="wide">
       {header}
       <dl className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map((st) => (

@@ -51,7 +51,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
   if (user) lines.unshift([t("fit"), (c) => { const f = fitBand({ score, ...c }); return f ? a(`fit.${f}`) : a("fit.unknown"); }]);
 
   return (
-    <Container>
+    <Container size="wide">
       <PageHeader title={t("title")} description={t("description", { max: ADMISSIONS_LIMITS.compareMax })} />
       {rows.length === 0 ? (
         <EmptyState title={t("emptyTitle")} body={t("emptyBody")} action={<Link href="/colleges" className="font-semibold text-primary underline">{t("search")}</Link>} />

@@ -22,7 +22,7 @@ export default async function RankPage() {
     select: { id: true, college: { select: { name: true } } },
   });
   return (
-    <Container className="max-w-[720px]">
+    <Container size="narrow">
       <PageHeader title={t("title")} description={t("description", { max: MAX })} />
       {entries.length < 2 ? <EmptyState body={t("needTwo")} /> : <RankPairs entries={entries.map((e) => ({ id: e.id, name: e.college.name }))} />}
     </Container>

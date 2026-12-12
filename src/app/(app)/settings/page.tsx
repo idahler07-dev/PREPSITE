@@ -2,7 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { Download } from "lucide-react";
 import { requireUser } from "@/server/auth/session";
 import { Container, PageHeader } from "@/components/layout/page-header";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardDescription } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { GoalForm } from "@/components/account/goal-form";
 import { NameForm } from "@/components/account/name-form";
@@ -20,18 +21,24 @@ export async function generateMetadata() {
   return { title: t("title") };
 }
 
+/** Settings pattern: the group's name on the left, its fields in one panel on the right; stacked on phones. */
+function SettingsGroup({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
+  return (
+    <section className="grid gap-3 border-t pt-8 first-of-type:border-t-0 first-of-type:pt-0 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
+      <h2 className="text-base font-semibold tracking-tight">{title}</h2>
+      <div className={cn("rounded-2xl border bg-surface p-5 sm:p-6", className)}>{children}</div>
+    </section>
+  );
+}
+
 export default async function SettingsPage() {
   const user = await requireUser("/settings");
   const t = await getTranslations("settings");
   const prefs = await db.user.findUnique({ where: { id: user.id }, select: { notificationPrefs: true, telegramId: true } });
   return (
-    <Container className="max-w-3xl space-y-6">
+    <Container>
       <PageHeader title={t("title")} />
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("profile")}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
+      <SettingsGroup title={t("profile")} className="space-y-4">
           <NameForm name={user.name ?? ""} />
           <dl className="grid gap-2 text-sm sm:grid-cols-3">
             <dt className="font-medium">{t("email")}</dt>
@@ -39,13 +46,11 @@ export default async function SettingsPage() {
             <dt className="font-medium">{t("telegram")}</dt>
             <dd className="text-muted-foreground sm:col-span-2">{user.telegramUsername ? `@${user.telegramUsername}` : t("notConnected")}</dd>
           </dl>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("preferences")}</CardTitle>
-        </CardHeader>
-        <CardContent className="divide-y divide-border">
+      </SettingsGroup>
+      <SettingsGroup title={t("admissions")}>
+          <AdmissionsProfileForm mode="settings" value={profileValue(user)} />
+      </SettingsGroup>
+      <SettingsGroup title={t("preferences")} className="divide-y divide-border">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
             <span className="text-sm font-semibold">{t("theme")}</span>
             <ThemeSegmented signedIn />
@@ -54,21 +59,11 @@ export default async function SettingsPage() {
             <span className="text-sm font-semibold">{t("sound")}</span>
             <SoundSwitch />
           </div>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("notifications.title")}</CardTitle>
-        </CardHeader>
-        <CardContent>
+      </SettingsGroup>
+      <SettingsGroup title={t("notifications.title")}>
           <NotificationSettings initial={resolvePrefs(prefs?.notificationPrefs)} hasEmail={!!user.email} hasTelegram={!!user.telegramUsername || !!prefs?.telegramId} />
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("goal")}</CardTitle>
-        </CardHeader>
-        <CardContent>
+      </SettingsGroup>
+      <SettingsGroup title={t("goal")}>
           <GoalForm
             mode="settings"
             defaults={{
@@ -77,21 +72,8 @@ export default async function SettingsPage() {
               currentScore: user.currentScore?.toString() ?? "",
             }}
           />
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("admissions")}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <AdmissionsProfileForm mode="settings" value={profileValue(user)} />
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("data")}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
+      </SettingsGroup>
+      <SettingsGroup title={t("data")} className="space-y-6">
           <div className="space-y-2">
             <h3 className="font-medium">{t("exportTitle")}</h3>
             <CardDescription>{t("exportBody")}</CardDescription>
@@ -106,8 +88,7 @@ export default async function SettingsPage() {
             <CardDescription>{t("deleteBody")}</CardDescription>
             <DeleteAccount />
           </div>
-        </CardContent>
-      </Card>
+      </SettingsGroup>
     </Container>
   );
 }

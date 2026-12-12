@@ -82,7 +82,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
   const inProgress = <span className="inline-flex items-center rounded-full bg-flagged/20 px-2.5 py-0.5 text-xs font-medium text-warning-ink">{t("statuses.IN_PROGRESS")}</span>;
 
   return (
-    <Container className="max-w-5xl">
+    <Container size="default">
       <PageHeader title={t("title")} description={t("description")} />
       {rows.length === 0 ? (
         <EmptyState

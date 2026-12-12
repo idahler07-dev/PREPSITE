@@ -35,7 +35,7 @@ export default async function BillingPage() {
   const date = (d: Date) => format.dateTime(d, { dateStyle: "long" });
 
   return (
-    <Container className="max-w-4xl space-y-6">
+    <Container size="default">
       <PageHeader title={t("page.title")} />
       <Card>
         <CardHeader>

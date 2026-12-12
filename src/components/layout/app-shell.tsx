@@ -331,7 +331,7 @@ function GroupRow({ section, activeHref }: { section: ShellSection; activeHref: 
   const t = useTranslations("shell");
   return (
     <nav aria-label={t("sectionPages", { section: section.label ?? "" })} className="border-b border-border bg-background/80 lg:hidden">
-      <ul className="swipe-row mx-auto flex max-w-[1200px] gap-1 overflow-x-auto px-4 py-2 sm:px-6">
+      <ul className="swipe-row mx-auto flex max-w-[1280px] gap-1 overflow-x-auto px-4 py-2 sm:px-6 lg:px-10">
         {section.items.map((i) => {
           const active = i.href === activeHref;
           return (
@@ -363,7 +363,7 @@ function PageTabs({ item, pathname }: { item: ShellItem; pathname: string }) {
         as="nav"
         activeKey={activeHref}
         aria-label={t("pageTabs", { page: item.label })}
-        className="swipe-row mx-auto flex max-w-[1200px] gap-1 overflow-x-auto px-4 py-2 sm:px-6"
+        className="swipe-row mx-auto flex max-w-[1280px] gap-1 overflow-x-auto px-4 py-2 sm:px-6 lg:px-10"
         indicatorClassName="rounded-full bg-primary shadow-[0_3px_0_var(--primary-edge)]"
       >
         {tabs.map((i) => {

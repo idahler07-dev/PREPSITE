@@ -17,7 +17,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
   const locale = await getLocale();
   const providers = Object.fromEntries((["UZS", "USD"] as const).map((c) => [c, enabledProviders(c).map((p) => p.id)])) as Record<Currency, string[]>;
   return (
-    <Container className="max-w-2xl">
+    <Container size="narrow">
       <PageHeader title={t("title")} />
       <CheckoutForm
         locale={locale}

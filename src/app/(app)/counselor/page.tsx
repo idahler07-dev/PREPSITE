@@ -15,7 +15,7 @@ export default async function CounselorPage() {
   const t = await getTranslations("adm.counselor");
   const { used, limit } = await counselorLeft(user.id);
   return (
-    <Container className="max-w-[820px]">
+    <Container size="narrow">
       <PageHeader title={t("title")} description={t("description")} />
       <CounselorChat left={limit - used} enabled={aiAvailable()} />
     </Container>

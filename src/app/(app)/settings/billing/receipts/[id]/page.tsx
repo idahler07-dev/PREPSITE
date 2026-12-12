@@ -29,7 +29,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
     [t("receipt.status"), t(`status.${order.status}`)],
   ];
   return (
-    <Container className="max-w-xl">
+    <Container size="narrow">
       <article className="space-y-6 rounded-lg border p-8 print:border-0 print:p-0">
         <header className="flex items-start justify-between gap-4">
           <div>

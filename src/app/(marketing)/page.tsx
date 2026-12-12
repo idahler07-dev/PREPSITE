@@ -28,7 +28,6 @@ export default async function HomePage() {
 
   const steps = t.raw("steps.items") as { title: string; body: string }[];
   const callouts = t.raw("runner.callouts") as string[];
-  const features = t.raw("features.items") as { title: string; body: string }[];
   const choices = t.raw("explain.choices") as string[];
   const traps = t.raw("explain.traps") as string[];
   const freeItems = (t.raw("pricing.freeItems") as string[]).map((s) => s.replace("{count}", String(freeLimits.questionsPerDay ?? 0)));
@@ -37,7 +36,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-24 lg:pb-28">
+      <section className="mx-auto grid w-full max-w-[1280px] items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:px-10 lg:grid-cols-[1.1fr_1fr] lg:pt-24 lg:pb-28">
         <div>
           <p className="text-sm font-semibold tracking-wide text-primary uppercase">{t("hero.eyebrow")}</p>
           <h1 className="mt-4 font-display text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-6xl">{t("hero.title")}</h1>
@@ -56,8 +55,8 @@ export default async function HomePage() {
       </section>
 
       {/* How it works */}
-      <section id="how" aria-labelledby="how-title" className="scroll-mt-16 border-y border-border bg-section-tint py-20">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <section id="how" aria-labelledby="how-title" className="scroll-mt-16 border-y border-border bg-section-tint py-16 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
           <h2 id="how-title" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{t("steps.title")}</h2>
           <ol className="mt-10 grid gap-4 md:grid-cols-3">
             {steps.map((s, i) => (
@@ -72,7 +71,7 @@ export default async function HomePage() {
       </section>
 
       {/* Test screen */}
-      <section aria-labelledby="runner-title" className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6">
+      <section aria-labelledby="runner-title" className="mx-auto w-full max-w-[1280px] px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
         <div className="max-w-[40rem]">
           <h2 id="runner-title" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{t("runner.title")}</h2>
           <p className="mt-4 text-lg text-muted-foreground">{t("runner.body")}</p>
@@ -94,8 +93,8 @@ export default async function HomePage() {
       </section>
 
       {/* Explanations */}
-      <section aria-labelledby="explain-title" className="border-y border-border bg-section-tint py-20">
-        <div className="mx-auto grid max-w-[1200px] gap-10 px-4 sm:px-6 lg:grid-cols-2">
+      <section aria-labelledby="explain-title" className="border-y border-border bg-section-tint py-16 lg:py-24">
+        <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-6 lg:px-10 lg:grid-cols-2">
           <div>
             <h2 id="explain-title" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{t("explain.title")}</h2>
             <p className="mt-4 text-lg text-muted-foreground">{t("explain.body")}</p>
@@ -133,22 +132,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Features */}
-      <section aria-labelledby="features-title" className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6">
-        <h2 id="features-title" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{t("features.title")}</h2>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((x) => (
-            <li key={x.title} className="rounded-2xl border border-border bg-surface p-6">
-              <h3 className="font-display text-lg font-semibold">{x.title}</h3>
-              <p className="mt-2 text-muted-foreground">{x.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {/* Pricing */}
-      <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-16 border-y border-border bg-section-tint py-20">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-16 py-16 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
           <h2 id="pricing-title" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{t("pricing.title")}</h2>
           <p className="mt-3 text-lg text-muted-foreground">{t("pricing.sub")}</p>
           <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -175,14 +161,16 @@ export default async function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section aria-labelledby="faq-title" className="mx-auto w-full max-w-[760px] px-4 py-20 sm:px-6">
+      <section aria-labelledby="faq-title" className="border-t border-border bg-section-tint">
+        <div className="mx-auto w-full max-w-[720px] px-4 py-16 sm:px-6 lg:py-24">
         <h2 id="faq-title" className="mb-8 font-display text-3xl font-bold tracking-tight sm:text-4xl">{t("faq.title")}</h2>
         <FaqList items={FAQ_KEYS.map((k) => ({ q: f(`items.${k}.q`), a: f(`items.${k}.a`) }))} />
+        </div>
       </section>
 
       {/* Final CTA */}
       <section className="border-t border-border bg-primary-soft py-16">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:px-10 md:flex-row md:items-center">
           <div>
             <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{t("final.title")}</h2>
             <p className="mt-2 text-muted-foreground">{t("final.body")}</p>

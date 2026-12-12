@@ -17,7 +17,7 @@ export function AddDeadline({ colleges }: { colleges: { id: string; name: string
   const [collegeId, setCollegeId] = useState("");
   return (
     <form
-      className="grid gap-3 rounded-xl border p-4 sm:grid-cols-4"
+      className="grid gap-3 rounded-2xl border bg-surface p-5 sm:grid-cols-4"
       onSubmit={(e) => {
         e.preventDefault();
         run(() => createDeadline({ title, dueOn, collegeId: collegeId || null }), { success: t("added"), onOk: () => (setTitle(""), setDueOn("")) });

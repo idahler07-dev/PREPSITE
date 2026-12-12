@@ -30,7 +30,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ sl
   const started = new Set(essays.map((e) => e.prompt));
   const p = trackerProgress(entry.steps);
   return (
-    <Container className="max-w-[900px]">
+    <Container size="default">
       <PageHeader
         eyebrow={
           <Link href="/applications" className="hover:underline">
@@ -45,11 +45,11 @@ export default async function ApplicationPage({ params }: { params: Promise<{ sl
           </Link>
         }
       />
-      <section aria-labelledby="steps" className="mb-10 space-y-3">
-        <h2 id="steps" className="text-xl font-bold">
+      <section aria-labelledby="steps" className="space-y-4">
+        <h2 id="steps" className="text-lg font-semibold tracking-tight">
           {t("steps")}
         </h2>
-        <ul className="divide-y rounded-xl border">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
           {entry.steps.map((s) => (
             <StepRow key={s.id} entryId={entry.id} kind={s.kind} state={s.state} note={s.note} />
           ))}
@@ -57,7 +57,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ sl
       </section>
       {entry.college.requirements.length > 0 && (
         <section aria-labelledby="reqs" className="mb-10 space-y-2">
-          <h2 id="reqs" className="text-xl font-bold">
+          <h2 id="reqs" className="text-lg font-semibold tracking-tight">
             {t("requirements")}
           </h2>
           <ul className="list-disc ps-6 text-sm">
@@ -72,7 +72,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ sl
         </section>
       )}
       <section aria-labelledby="rounds" className="mb-10 space-y-2">
-        <h2 id="rounds" className="text-xl font-bold">
+        <h2 id="rounds" className="text-lg font-semibold tracking-tight">
           {t("rounds")}
         </h2>
         {entry.college.rounds.length === 0 ? (
@@ -90,7 +90,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ sl
         <p className="text-sm text-muted-foreground">{t("roundHint")}</p>
       </section>
       <section aria-labelledby="essays" className="space-y-2">
-        <h2 id="essays" className="text-xl font-bold">
+        <h2 id="essays" className="text-lg font-semibold tracking-tight">
           {t("essays")}
         </h2>
         <ul className="space-y-2 text-sm">
@@ -105,7 +105,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ sl
           {entry.college.prompts
             .filter((pr) => !started.has(pr.prompt))
             .map((pr) => (
-              <li key={pr.id} className="flex flex-wrap items-start justify-between gap-2 rounded-lg border p-3">
+              <li key={pr.id} className="flex flex-wrap items-start justify-between gap-2 rounded-lg border px-4 py-3">
                 <span className="min-w-0 flex-1">{pr.prompt}</span>
                 <StartEssayButton promptId={pr.id} label={t("startEssay")} />
               </li>

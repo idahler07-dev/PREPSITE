@@ -11,9 +11,9 @@ export async function generateMetadata() {
 export default async function FaqPage() {
   const t = await getTranslations("faq");
   return (
-    <Container className="max-w-3xl">
+    <Container size="narrow">
       <PageHeader title={t("title")} />
-      <div className="divide-y rounded-xl border">
+      <div className="divide-y overflow-hidden rounded-2xl border bg-surface">
         {ITEMS.map((k) => (
           <details key={k} className="group p-5">
             <summary className="cursor-pointer list-none font-semibold marker:hidden">

@@ -55,7 +55,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
   const dur = (ms: number) => formatDuration(ms, (min, sec) => (min ? c("durationMinSec", { min, sec }) : c("secondsShort", { count: sec })));
 
   return (
-    <Container className="max-w-5xl space-y-6">
+    <Container size="default">
       <PageHeader
         title={title}
         description={r.completedAt ? t("completedAt", { date: format.dateTime(r.completedAt, { dateStyle: "medium", timeStyle: "short" }) }) : undefined}
