@@ -8,8 +8,8 @@
  * (Source.withdrawnAt) hides every question from it. Safe to re-run: questions
  * are matched by their code ("CB-<section>-<College Board id>") and skipped if present.
  *
- * Math questions whose figures are images are created with a MISSING_FIGURE
- * flag and no image yet; image upload is a separate step.
+ * Only questions with complete text are in the data file (text choices, answer
+ * key, explanation). Image-only questions are not included yet.
  */
 import { readFileSync } from "node:fs";
 import { scriptClient } from "../db";
@@ -33,9 +33,10 @@ interface Row {
   stem: string;
   choices: { key: string; text: string }[];
   correct: string | null;
-  rationale: string;
-  needs_image: boolean;
-  images: string[];
+  explanation: string;
+  wrong: Partial<Record<"A" | "B" | "C" | "D", string>>;
+  needs_image?: boolean;
+  images?: string[];
 }
 
 async function main() {
@@ -70,9 +71,7 @@ async function main() {
     }
     const flags: string[] = [];
     if (r.correct === null) flags.push("MISSING_ANSWER");
-    if (r.needs_image) flags.push("MISSING_FIGURE");
-    if (r.type === "MCQ" && r.choices.some((c) => !c.text)) flags.push("MISSING_FIGURE");
-    const choices = r.type === "MCQ" ? r.choices.map((c) => ({ key: c.key, text: c.text || "(see question image)" })) : undefined;
+    const choices = r.type === "MCQ" ? r.choices : undefined;
     await db.$transaction(async (tx) => {
       const q = await tx.question.create({
         data: {
@@ -82,10 +81,11 @@ async function main() {
           skill: r.skill,
           difficulty: r.difficulty,
           type: r.type,
-          stem: r.stem || "(see question image)",
+          stem: r.stem,
           choices: (choices ?? undefined) as Prisma.InputJsonValue | undefined,
           correctAnswers: r.correct ? [r.correct] : [],
-          explanation: r.rationale || null,
+          explanation: r.explanation || null,
+          wrongChoiceRationales: Object.keys(r.wrong).length ? (r.wrong as Prisma.InputJsonValue) : undefined,
           tags: ["college-board"],
           status: "DRAFT",
           origin: "IMPORTED",
