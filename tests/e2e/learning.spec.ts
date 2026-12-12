@@ -29,7 +29,7 @@ test("plan, mistake notebook, vocabulary and notification settings", async ({ pa
   await page.goto("/vocab");
   await page.getByRole("button", { name: "Show meaning" }).click();
   await page.getByRole("button", { name: "Good" }).click();
-  await expect(page.getByText(/Card 2 of/)).toBeVisible();
+  await expect(page.getByRole("list", { name: /Card 2 of/ })).toBeVisible();
 
   await page.goto("/settings");
   const box = page.getByRole("switch", { name: "Study reminders — Email" });

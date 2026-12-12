@@ -30,7 +30,7 @@ export default async function VocabPage() {
             <li key={s.label} className={`flex items-center gap-2 rounded-2xl px-3 py-2 ${s.tone}`}>
               <s.icon className="size-4" aria-hidden />
               <span className="font-display text-lg font-extrabold tabular-nums">{s.value}</span>
-              <span className="text-xs font-semibold opacity-80">{s.label}</span>
+              <span className="text-xs font-semibold">{s.label}</span>
             </li>
           ))}
         </ul>
