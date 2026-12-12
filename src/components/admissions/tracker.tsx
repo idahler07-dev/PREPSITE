@@ -15,7 +15,7 @@ export function StepRow({ entryId, kind, state, note }: { entryId: string; kind:
   const { pending, run } = useAction();
   const label = t(`steps.${kind}` as "steps.FORM");
   return (
-    <li className="grid gap-2 p-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+    <li className="grid gap-2 px-4 py-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
       <span className="font-semibold">{label}</span>
       <select aria-label={t("tracker.stateOf", { step: label })} className={selectClass} defaultValue={state} disabled={pending} onChange={(e) => run(() => updateStep(entryId, kind, e.target.value))}>
         {STEP_STATES.map((s) => (
@@ -47,9 +47,9 @@ export function Recommenders({ rows }: { rows: { id: string; name: string; role:
   return (
     <div className="space-y-3">
       {rows.length > 0 && (
-        <ul className="divide-y rounded-xl border">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
           {rows.map((r) => (
-            <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm">
+            <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
               <span>
                 <span className="font-semibold">{r.name}</span> · {t(`roles.${r.role as (typeof ROLES)[number]}`)}
                 {r.subject ? ` · ${r.subject}` : ""}
@@ -72,7 +72,7 @@ export function Recommenders({ rows }: { rows: { id: string; name: string; role:
         </ul>
       )}
       <form
-        className="grid gap-3 rounded-xl border p-4 sm:grid-cols-4"
+        className="grid gap-3 rounded-2xl border bg-surface p-5 sm:grid-cols-4"
         onSubmit={(e) => {
           e.preventDefault();
           run(() => createRecommender({ name, role, subject: subject || null }), { onOk: () => (setName(""), setSubject("")) });

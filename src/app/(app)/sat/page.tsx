@@ -133,7 +133,7 @@ export default async function SatOverviewPage({ searchParams }: { searchParams: 
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1100px] px-4 py-6 sm:px-6 lg:py-8">
+    <div className="mx-auto w-full max-w-[1280px] px-4 pt-6 pb-16 sm:px-6 lg:px-10 lg:pt-10">
       <h1 className="sr-only">{t("title")}</h1>
       {pastCard}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">

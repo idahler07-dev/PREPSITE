@@ -45,7 +45,7 @@ export default async function MocksPage() {
   };
 
   return (
-    <Container className="max-w-4xl space-y-6">
+    <Container size="default">
       <PageHeader title={t("title")} description={t("subtitle", { rw: minutes("RW"), math: minutes("MATH"), breakMin: testStructure.breakSec / 60 })} />
 
       {open.length > 0 && (
@@ -116,7 +116,7 @@ export default async function MocksPage() {
           <h2 className="text-lg font-semibold">{t("history")}</h2>
           <ul className="divide-y rounded-lg border">
             {done.map((a) => (
-              <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm">
+              <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
                 <Link href={`/attempts/${a.id}`} className="font-medium underline">
                   {String((a.config as { mockTitle?: string }).mockTitle ?? th(`kinds.${a.kind}`))}
                 </Link>

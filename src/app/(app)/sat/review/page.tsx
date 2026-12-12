@@ -58,7 +58,7 @@ export default async function ReviewPage() {
   const anyTagged = history.some((h) => h.cause);
 
   return (
-    <Container className="max-w-4xl space-y-6">
+    <Container size="default">
       <PageHeader title={t("title")} description={t("subtitle")} />
       {/* Hero: how many are due today, or all caught up. */}
       <div className={`flex flex-col items-center gap-5 overflow-hidden rounded-[32px] p-6 text-center sm:flex-row sm:p-8 sm:text-start ${counts.due > 0 ? "bg-review text-primary-foreground shadow-[0_6px_0_color-mix(in_oklab,var(--review),black_25%)]" : "border border-border bg-surface"}`}>
@@ -165,7 +165,7 @@ export default async function ReviewPage() {
             {items.map((i) => (
               <li
                 key={i.id}
-                className="flex flex-wrap items-center gap-3 p-3 text-sm"
+                className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm"
               >
                 <span className="font-medium">
                   {tx(`skills.${i.question.skill as "INFERENCES"}`)}
@@ -194,7 +194,7 @@ export default async function ReviewPage() {
           <h2 className="mb-3 text-lg font-semibold">{t("notes")}</h2>
           <ul className="space-y-2">
             {bookmarks.map((b) => (
-              <li key={b.id} className="rounded-lg border p-3 text-sm">
+              <li key={b.id} className="rounded-lg border px-4 py-3 text-sm">
                 <span className="font-medium">{tx(`skills.${b.question.skill as "INFERENCES"}`)}</span>
                 {b.bookmarked && <Badge className="ms-2">{t("bookmarked")}</Badge>}
                 {b.note && <p className="mt-1 whitespace-pre-wrap">{b.note}</p>}

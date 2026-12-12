@@ -23,7 +23,7 @@ export default async function PlanPage() {
   const plan = row.plan as unknown as WeeklyPlan;
   const today = dayInZone(new Date(), siteConfig.defaultTimeZone);
   return (
-    <Container className="max-w-6xl space-y-6">
+    <Container size="wide">
       <PageHeader
         title={t("title")}
         description={plan.daysToTest !== null ? t("subtitleDays", { days: plan.daysToTest, minutes: plan.minutesPerDay }) : t("subtitle", { minutes: plan.minutesPerDay })}

@@ -3,6 +3,8 @@ import { CheckCircle2, Circle, CircleDot } from "lucide-react";
 import { db } from "@/lib/db";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
+import { Panel, Section } from "@/components/layout/page-header";
+import { cn } from "@/lib/utils";
 import { roadmap, ROADMAP_STEPS } from "@/lib/admissions/roadmap";
 import { daysBetween } from "@/lib/admissions/deadlines";
 import { dayInZone } from "@/lib/stats/streak";
@@ -18,7 +20,7 @@ const LINKS: Record<(typeof ROADMAP_STEPS)[number], string> = {
   APPLY: "/applications",
 };
 
-/** Home: the five-step road to college and the next three deadlines. */
+/** Home: the five-step road to college beside the next three deadlines. */
 export async function RoadmapCard({ user }: { user: { id: string; timeZone: string; onboardedAt: Date | null; targetScore: number | null } }) {
   const t = await getTranslations("adm.roadmap");
   const format = await getFormatter();
@@ -39,41 +41,56 @@ export async function RoadmapCard({ user }: { user: { id: string; timeZone: stri
   });
   const next = items.filter((i) => !i.done && daysBetween(today, i.date) >= 0).slice(0, 3);
   return (
-    <section aria-labelledby="roadmap-title" className="mb-8 rounded-2xl border bg-surface p-5">
-      <h2 id="roadmap-title" className="text-lg font-semibold">
-        {t("title")}
-      </h2>
-      <ol className="mt-3 grid gap-2 sm:grid-cols-5">
-        {steps.map((s) => {
-          const Icon = s.state === "done" ? CheckCircle2 : s.state === "current" ? CircleDot : Circle;
-          return (
-            <li key={s.step}>
-              <Link href={LINKS[s.step]} className="flex items-center gap-2 rounded-lg p-2 text-sm hover:bg-muted" aria-current={s.state === "current" ? "step" : undefined}>
-                <Icon aria-hidden className={s.state === "later" ? "size-4 text-muted-foreground" : "size-4 text-primary"} />
-                <span className={s.state === "current" ? "font-semibold" : undefined}>{t(`steps.${s.step}`)}</span>
-                <span className="sr-only">{t(`state.${s.state}`)}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ol>
-      <h3 className="mt-4 text-sm font-semibold">{t("next")}</h3>
-      {next.length === 0 ? (
-        <p className="mt-1 text-sm text-muted-foreground">{t("noDeadlines")}</p>
-      ) : (
-        <ul className="mt-2 space-y-1">
-          {next.map((d) => (
-            <li key={d.key} className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="font-medium">{d.collegeName ? `${d.collegeName}: ${d.title}` : d.title}</span>
-              <span className="text-muted-foreground">{format.dateTime(new Date(`${d.date}T12:00:00Z`), { dateStyle: "medium", timeZone: "UTC" })}</span>
-              <Badge variant={daysBetween(today, d.date) <= 7 ? "warning" : "soft"}>{t("inDays", { n: daysBetween(today, d.date) })}</Badge>
-            </li>
-          ))}
-        </ul>
-      )}
-      <Link href="/deadlines" className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">
-        {t("allDeadlines")}
-      </Link>
-    </section>
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <Section id="roadmap" title={t("title")}>
+        <Panel as="ol" list>
+          {steps.map((s, i) => {
+            const Icon = s.state === "done" ? CheckCircle2 : s.state === "current" ? CircleDot : Circle;
+            return (
+              <li key={s.step}>
+                <Link
+                  href={LINKS[s.step]}
+                  aria-current={s.state === "current" ? "step" : undefined}
+                  className={cn(
+                    "flex min-h-12 items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none",
+                    s.state === "current" && "bg-primary-soft/40",
+                  )}
+                >
+                  <Icon aria-hidden className={cn("size-5 shrink-0", s.state === "later" ? "text-muted-foreground" : "text-primary")} />
+                  <span className="text-muted-foreground tabular-nums">{i + 1}</span>
+                  <span className={cn("flex-1", s.state === "current" ? "font-semibold" : undefined)}>{t(`steps.${s.step}`)}</span>
+                  <span className={cn("text-xs font-medium", s.state === "current" ? "text-primary" : "text-muted-foreground")}>{t(`state.${s.state}`)}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </Panel>
+      </Section>
+      <Section
+        id="next-deadlines"
+        title={t("next")}
+        action={
+          <Link href="/deadlines" className="text-sm font-semibold text-primary hover:underline">
+            {t("allDeadlines")}
+          </Link>
+        }
+      >
+        {next.length === 0 ? (
+          <Panel className="px-4 py-6 text-sm text-muted-foreground">{t("noDeadlines")}</Panel>
+        ) : (
+          <Panel as="ul" list>
+            {next.map((d) => (
+              <li key={d.key} className="flex items-center gap-3 px-4 py-3 text-sm">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-medium">{d.collegeName ? `${d.collegeName}: ${d.title}` : d.title}</p>
+                  <p className="text-muted-foreground">{format.dateTime(new Date(`${d.date}T12:00:00Z`), { dateStyle: "medium", timeZone: "UTC" })}</p>
+                </div>
+                <Badge variant={daysBetween(today, d.date) <= 7 ? "warning" : "soft"}>{t("inDays", { n: daysBetween(today, d.date) })}</Badge>
+              </li>
+            ))}
+          </Panel>
+        )}
+      </Section>
+    </div>
   );
 }

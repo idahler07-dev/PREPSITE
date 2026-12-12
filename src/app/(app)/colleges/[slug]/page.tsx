@@ -9,28 +9,18 @@ import { closingInstant } from "@/lib/admissions/deadlines";
 import { formsFor } from "@/lib/admissions/aid";
 import { STALE_AFTER_DAYS } from "@/config/admissions";
 import { Link } from "@/i18n/navigation";
-import { Container, PageHeader } from "@/components/layout/page-header";
+import { Container, Facts, PageHeader, Panel, Section, Split } from "@/components/layout/page-header";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ListButton, ReportMistake, StartEssayButton } from "@/components/admissions/college-buttons";
-import { CollegeFacts, FitBadge } from "@/components/admissions/college-facts";
+import { FitBadge } from "@/components/admissions/college-facts";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const c = await db.college.findFirst({ where: { slug: (await params).slug, published: true }, select: { name: true } });
   return { title: c?.name ?? "" };
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  return (
-    <section aria-labelledby={id} className="space-y-3 border-t pt-6">
-      <h2 id={id} className="text-xl font-bold">
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
-
-/** One college: overview, admissions, cost and aid, deadlines (in college time), requirements, prompts and dated sources. */
+/** One college (detail template): deadlines, requirements, prompts and sources on the left; key numbers, cost and aid in a sticky panel on the right. */
 export default async function CollegePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = await getCollege(slug);
@@ -49,171 +39,183 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
   const day = (d: Date) => format.dateTime(d, { dateStyle: "medium", timeZone: "UTC" });
   const forms = formsFor([c]);
 
-  return (
-    <Container>
-      <PageHeader
-        eyebrow={[c.city, c.state].filter(Boolean).join(", ")}
-        title={c.name}
-        description={`${a(`control.${c.control ?? "UNKNOWN"}`)} · ${a(`policy.${c.testPolicy}`)} · ${a(`intlAid.${c.intlAid}`)}`}
-        actions={
-          <>
-            {user && <FitBadge fit={fit} />}
-            <ListButton collegeId={c.id} onList={!!entry} signedIn={!!user} next={`/colleges/${c.slug}`} />
-            {entry && (
-              <Link href={`/applications/${c.slug}`} className="text-sm font-semibold text-primary hover:underline">
-                {t("tracker")}
-              </Link>
-            )}
-          </>
-        }
-      />
-      {c.sample && <p className="mb-4 rounded-lg border border-dashed p-3 text-sm">{t("sample")}</p>}
-      {stale && <p className="mb-4 rounded-lg border p-3 text-sm">{t("stale")}</p>}
+  const pct = (n: number | null) => (n != null ? format.number(n, { style: "percent", maximumFractionDigits: 0 }) : a("common.notListed"));
+  const facts = [
+    { label: a("common.acceptance"), value: pct(c.acceptanceRate) },
+    { label: a("common.sat"), value: c.sat25 && c.sat75 ? `${c.sat25}–${c.sat75}` : a("common.notListed") },
+    { label: t("coa"), value: usd(c.costOfAttendance) },
+    { label: a("common.size"), value: c.undergradSize != null ? format.number(c.undergradSize) : a("common.notListed") },
+    { label: t("tuition"), value: usd(c.tuitionOutOfState) },
+    { label: t("intlAid"), value: a(`intlAid.${c.intlAid}`) },
+  ];
 
-      <div className="space-y-8">
-        <Section id="overview" title={t("overview")}>
-          <CollegeFacts c={c} />
+  const aside = (
+    <>
+      <Panel className="space-y-5 p-5">
+        <Facts items={facts} className="tabular-nums" />
+        <div className="space-y-1 border-t pt-4 text-sm">
+          <p>
+            <span className="text-muted-foreground">{t("aidForms")}: </span>
+            {forms.map((k) => a(`aidForms.${k}`)).join(", ") || a("common.none")}
+          </p>
           {c.website && (
-            <p className="text-sm">
-              {t("website")}:{" "}
+            <p className="truncate">
               <a href={c.website} target="_blank" rel="noopener noreferrer" className="text-primary underline">
                 {c.website.replace(/^https?:\/\//, "")}
               </a>
             </p>
           )}
-          {c.majors.length > 0 && (
-            <p className="text-sm">
-              <span className="text-muted-foreground">{t("majors")}: </span>
-              {c.majors.join(", ")}
-            </p>
-          )}
-          {user && score == null && <p className="text-sm text-muted-foreground">{t("addScore")}</p>}
-        </Section>
+        </div>
+      </Panel>
+      {user && score == null && <p className="px-1 text-sm text-muted-foreground">{t("addScore")}</p>}
+    </>
+  );
 
-        <Section id="cost" title={t("costAid")}>
-          <dl className="grid gap-2 text-sm sm:grid-cols-2">
-            <div>
-              <dt className="text-muted-foreground">{t("coa")}</dt>
-              <dd className="font-semibold">{usd(c.costOfAttendance)}</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground">{t("tuition")}</dt>
-              <dd className="font-semibold">{usd(c.tuitionOutOfState)}</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground">{t("intlAid")}</dt>
-              <dd className="font-semibold">{a(`intlAid.${c.intlAid}`)}</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground">{t("aidForms")}</dt>
-              <dd className="font-semibold">{forms.map((k) => a(`aidForms.${k}`)).join(", ") || a("common.none")}</dd>
-            </div>
-          </dl>
-          {c.aidNote && <p className="text-sm">{c.aidNote}</p>}
-          <p className="text-sm text-muted-foreground">{t("aidDisclaimer")}</p>
-        </Section>
+  return (
+    <Container>
+      <PageHeader
+        back={{ href: "/colleges", label: t("back") }}
+        eyebrow={[c.city, c.state].filter(Boolean).join(", ")}
+        title={c.name}
+        description={`${a(`control.${c.control ?? "UNKNOWN"}`)} · ${a(`policy.${c.testPolicy}`)}`}
+        actions={
+          <>
+            {user && <FitBadge fit={fit} />}
+            {entry && (
+              <Button asChild variant="outline">
+                <Link href={`/applications/${c.slug}`}>{t("tracker")}</Link>
+              </Button>
+            )}
+            <ListButton collegeId={c.id} onList={!!entry} signedIn={!!user} next={`/colleges/${c.slug}`} />
+          </>
+        }
+      />
+      {(c.sample || stale) && (
+        <div className="space-y-2">
+          {c.sample && <p className="rounded-xl border border-dashed px-4 py-3 text-sm text-muted-foreground">{t("sample")}</p>}
+          {stale && <p className="rounded-xl border px-4 py-3 text-sm text-muted-foreground">{t("stale")}</p>}
+        </div>
+      )}
 
-        <Section id="deadlines" title={t("deadlines")}>
-          {c.rounds.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t("noRounds")}</p>
-          ) : (
-            <ul className="space-y-2 text-sm">
-              {c.rounds.map((r) => {
-                const close = r.deadline ? closingInstant(r.deadline.toISOString().slice(0, 10), c.timeZone) : null;
-                return (
-                  <li key={r.id} className="rounded-lg border p-3">
-                    <p className="font-semibold">
-                      {a(`rounds.${r.kind}`)} · {t("cycle", { year: r.cycleYear })}
-                    </p>
-                    {r.deadline && close ? (
-                      <p>
-                        {t("due", { date: day(r.deadline) })}{" "}
-                        <span className="text-muted-foreground">
+      <Split aside={aside}>
+        <div className="space-y-10">
+          <Section id="deadlines" title={t("deadlines")}>
+            {c.rounds.length === 0 ? (
+              <Panel className="px-4 py-6 text-sm text-muted-foreground">{t("noRounds")}</Panel>
+            ) : (
+              <Panel as="ul" list className="text-sm">
+                {c.rounds.map((r) => {
+                  const close = r.deadline ? closingInstant(r.deadline.toISOString().slice(0, 10), c.timeZone) : null;
+                  return (
+                    <li key={r.id} className="space-y-1 px-4 py-4">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <p className="font-semibold">
+                          {a(`rounds.${r.kind}`)} · {t("cycle", { year: r.cycleYear })}
+                        </p>
+                        <p className="font-medium">{r.deadline ? t("due", { date: day(r.deadline) }) : t("noFixedDate")}</p>
+                      </div>
+                      {r.deadline && close && (
+                        <p className="text-muted-foreground">
                           {a("common.yourCollegeTime", {
                             time: format.dateTime(close, { timeStyle: "short", timeZone: c.timeZone }),
                             local: format.dateTime(close, { dateStyle: "medium", timeStyle: "short", timeZone: userZone }),
                           })}
-                        </span>
-                      </p>
-                    ) : (
-                      <p>{t("noFixedDate")}</p>
-                    )}
-                    {r.aidDeadline && <p>{t("aidDue", { date: day(r.aidDeadline) })}</p>}
-                    {r.decisionBy && <p>{t("decisionBy", { date: day(r.decisionBy) })}</p>}
-                    <p className="text-muted-foreground">
-                      {r.verifiedAt ? t("verified", { date: day(r.verifiedAt) }) : t("notVerified")}
-                      {r.sourceUrl && (
-                        <>
-                          {" · "}
-                          <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">
-                            {t("source")}
-                          </a>
-                        </>
+                        </p>
                       )}
-                    </p>
+                      {(r.aidDeadline || r.decisionBy) && (
+                        <p className="text-muted-foreground">
+                          {[r.aidDeadline && t("aidDue", { date: day(r.aidDeadline) }), r.decisionBy && t("decisionBy", { date: day(r.decisionBy) })].filter(Boolean).join(" · ")}
+                        </p>
+                      )}
+                      <p className="text-xs text-muted-foreground">
+                        {r.verifiedAt ? t("verified", { date: day(r.verifiedAt) }) : t("notVerified")}
+                        {r.sourceUrl && (
+                          <>
+                            {" · "}
+                            <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                              {t("source")}
+                            </a>
+                          </>
+                        )}
+                      </p>
+                    </li>
+                  );
+                })}
+              </Panel>
+            )}
+          </Section>
+
+          <Section id="requirements" title={t("requirements")}>
+            {c.requirements.length === 0 ? (
+              <Panel className="px-4 py-6 text-sm text-muted-foreground">{t("noRequirements")}</Panel>
+            ) : (
+              <Panel as="ul" list className="text-sm">
+                {c.requirements.map((r) => (
+                  <li key={r.id} className="flex flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3">
+                    <span className="font-medium">{a(`requirements.${r.kind}` as "requirements.COMMON_APP")}</span>
+                    {r.required ? null : <Badge variant="outline">{t("optional")}</Badge>}
+                    {r.detail && <span className="w-full text-muted-foreground">{r.detail}</span>}
                   </li>
-                );
-              })}
-            </ul>
-          )}
-        </Section>
+                ))}
+              </Panel>
+            )}
+          </Section>
 
-        <Section id="requirements" title={t("requirements")}>
-          {c.requirements.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t("noRequirements")}</p>
-          ) : (
-            <ul className="space-y-1 text-sm">
-              {c.requirements.map((r) => (
-                <li key={r.id}>
-                  <span className="font-semibold">{a(`requirements.${r.kind}` as "requirements.COMMON_APP")}</span>
-                  {r.required ? null : <Badge variant="outline" className="ms-2">{t("optional")}</Badge>}
-                  {r.detail && <span className="text-muted-foreground"> · {r.detail}</span>}
-                </li>
-              ))}
-            </ul>
-          )}
-        </Section>
-
-        <Section id="prompts" title={t("prompts")}>
-          {c.prompts.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t("noPrompts")}</p>
-          ) : (
-            <ul className="space-y-3 text-sm">
-              {c.prompts.map((p) => (
-                <li key={p.id} className="rounded-lg border p-3">
-                  <p>{p.prompt}</p>
-                  <p className="mt-1 text-muted-foreground">
-                    {t("cycle", { year: p.cycleYear })}
-                    {p.wordLimit ? ` · ${t("words", { n: p.wordLimit })}` : ""}
-                    {p.required ? "" : ` · ${t("optional")}`}
-                  </p>
-                  {user && (
-                    <div className="mt-2">
-                      <StartEssayButton promptId={p.id} label={t("startEssay")} />
+          <Section id="prompts" title={t("prompts")}>
+            {c.prompts.length === 0 ? (
+              <Panel className="px-4 py-6 text-sm text-muted-foreground">{t("noPrompts")}</Panel>
+            ) : (
+              <Panel as="ul" list className="text-sm">
+                {c.prompts.map((p) => (
+                  <li key={p.id} className="space-y-2 px-4 py-4">
+                    <p className="max-w-[65ch]">{p.prompt}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="text-muted-foreground">
+                        {t("cycle", { year: p.cycleYear })}
+                        {p.wordLimit ? ` · ${t("words", { n: p.wordLimit })}` : ""}
+                        {p.required ? "" : ` · ${t("optional")}`}
+                      </p>
+                      {user && <StartEssayButton promptId={p.id} label={t("startEssay")} />}
                     </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </Section>
+                  </li>
+                ))}
+              </Panel>
+            )}
+          </Section>
 
-        <Section id="sources" title={t("sources")}>
-          <p className="text-sm text-muted-foreground">{c.checkedAt ? t("checked", { date: day(c.checkedAt) }) : t("neverChecked")}</p>
-          <ul className="space-y-1 text-sm">
-            {c.sources.map((s) => (
-              <li key={s.id}>
-                {s.field}:{" "}
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline">
-                  {s.url.replace(/^https?:\/\//, "").slice(0, 60)}
-                </a>{" "}
-                <span className="text-muted-foreground">({day(s.retrievedAt)})</span>
-              </li>
-            ))}
-          </ul>
-          <ReportMistake collegeId={c.id} />
-        </Section>
-      </div>
+          {(c.majors.length > 0 || c.aidNote) && (
+            <Section id="about" title={t("about")}>
+              <div className="max-w-[65ch] space-y-2 text-sm">
+                {c.majors.length > 0 && (
+                  <p>
+                    <span className="text-muted-foreground">{t("majors")}: </span>
+                    {c.majors.join(", ")}
+                  </p>
+                )}
+                {c.aidNote && <p>{c.aidNote}</p>}
+                <p className="text-muted-foreground">{t("aidDisclaimer")}</p>
+              </div>
+            </Section>
+          )}
+
+          <Section id="sources" title={t("sources")} description={c.checkedAt ? t("checked", { date: day(c.checkedAt) }) : t("neverChecked")}>
+            {c.sources.length > 0 && (
+              <ul className="space-y-1 text-sm">
+                {c.sources.map((s) => (
+                  <li key={s.id} className="truncate">
+                    {s.field}:{" "}
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline">
+                      {s.url.replace(/^https?:\/\//, "").slice(0, 60)}
+                    </a>{" "}
+                    <span className="text-muted-foreground">({day(s.retrievedAt)})</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <ReportMistake collegeId={c.id} />
+          </Section>
+        </div>
+      </Split>
     </Container>
   );
 }

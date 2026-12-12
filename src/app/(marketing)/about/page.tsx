@@ -10,7 +10,7 @@ export async function generateMetadata() {
 export default async function AboutPage() {
   const t = await getTranslations("about");
   return (
-    <Container className="max-w-3xl">
+    <Container size="narrow">
       <PageHeader title={t("title")} />
       <div className="space-y-8 text-lg leading-relaxed">
         <p>{t("body", { name: siteConfig.name })}</p>

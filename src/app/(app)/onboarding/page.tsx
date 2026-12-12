@@ -9,9 +9,9 @@ export default async function OnboardingPage() {
   const t = await getTranslations("onboarding");
   const p = await getTranslations("adm.profile");
   return (
-    <div className="mx-auto max-w-xl px-6 py-12 lg:py-16">
-      <h1 className="text-h2 font-extrabold">{t("title")}</h1>
-      <p className="mt-3 text-lead text-muted-foreground">{t("subtitle")}</p>
+    <div className="mx-auto w-full max-w-[720px] px-4 pt-6 pb-16 sm:px-6 lg:pt-10">
+      <h1 className="font-display text-[1.75rem] leading-tight font-bold tracking-tight lg:text-[2rem]">{t("title")}</h1>
+      <p className="mt-1.5 max-w-[65ch] text-base text-muted-foreground">{t("subtitle")}</p>
       <div className="my-8 flex items-end gap-4">
         <p className="mb-6 rounded-2xl rounded-bl-md border bg-surface px-4 py-3 text-small shadow-sm">{t("tip")}</p>
       </div>
@@ -23,7 +23,7 @@ export default async function OnboardingPage() {
           currentScore: user.currentScore?.toString() ?? "",
         }}
         extra={
-          <fieldset className="grid gap-4 rounded-xl border p-4 sm:grid-cols-2">
+          <fieldset className="grid gap-4 rounded-2xl border bg-surface p-5 sm:grid-cols-2">
             <legend className="px-1 text-sm font-semibold">{p("title")}</legend>
             <p className="text-sm text-muted-foreground sm:col-span-2">{p("description")}</p>
             <AdmissionsFields value={profileValue(user)} />

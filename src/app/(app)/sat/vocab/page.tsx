@@ -22,14 +22,14 @@ export default async function VocabPage() {
     { label: t("stats.new"), value: counts.unseen, icon: Sparkles, tone: "bg-accent-soft text-accent-ink" },
   ];
   return (
-    <div className="relative mx-auto w-full max-w-[760px] px-4 py-8 sm:px-6">
+    <div className="relative mx-auto w-full max-w-[720px] px-4 pt-6 pb-16 sm:px-6 lg:pt-10">
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-display text-4xl font-extrabold tracking-tight">{t("title")}</h1>
+        <h1 className="font-display text-[1.75rem] leading-tight font-bold tracking-tight lg:text-[2rem]">{t("title")}</h1>
         <ul className="flex gap-2">
           {stats.map((s) => (
             <li key={s.label} className={`flex items-center gap-2 rounded-2xl px-3 py-2 ${s.tone}`}>
               <s.icon className="size-4" aria-hidden />
-              <span className="font-display text-lg font-extrabold tabular-nums">{s.value}</span>
+              <span className="text-base font-semibold tabular-nums">{s.value}</span>
               <span className="text-xs font-semibold">{s.label}</span>
             </li>
           ))}

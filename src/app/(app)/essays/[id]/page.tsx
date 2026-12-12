@@ -29,7 +29,7 @@ export default async function EssayPage({ params }: { params: Promise<{ id: stri
   const restores = essay.versions.filter((v) => v.name.startsWith("Before restoring")).length;
 
   return (
-    <Container className="max-w-[900px]">
+    <Container size="narrow">
       <PageHeader
         eyebrow={
           <Link href="/essays" className="hover:underline">
@@ -44,7 +44,7 @@ export default async function EssayPage({ params }: { params: Promise<{ id: stri
         essay={{ id: essay.id, title: essay.title, prompt: essay.prompt, wordLimit: essay.wordLimit, content: essay.content, done: !!essay.doneAt, collegeName: essay.college?.name ?? null }}
       />
       <section aria-labelledby="fb" className="mt-10 space-y-3 border-t pt-6">
-        <h2 id="fb" className="text-xl font-bold">
+        <h2 id="fb" className="text-lg font-semibold tracking-tight">
           {t("feedback.title")}
         </h2>
         <p className="text-sm text-muted-foreground">{t("feedback.about")}</p>
@@ -52,7 +52,7 @@ export default async function EssayPage({ params }: { params: Promise<{ id: stri
         {parsed?.success && <FeedbackView f={parsed.data} ai={ai} />}
       </section>
       <section aria-labelledby="rv" className="mt-10 space-y-3 border-t pt-6">
-        <h2 id="rv" className="text-xl font-bold">
+        <h2 id="rv" className="text-lg font-semibold tracking-tight">
           {t("review.title")}
         </h2>
         <HumanReview
@@ -61,7 +61,7 @@ export default async function EssayPage({ params }: { params: Promise<{ id: stri
         />
       </section>
       <section aria-labelledby="vs" className="mt-10 space-y-3 border-t pt-6">
-        <h2 id="vs" className="text-xl font-bold">
+        <h2 id="vs" className="text-lg font-semibold tracking-tight">
           {t("versions.title")}
         </h2>
         <VersionControls essayId={essay.id} versions={essay.versions.map((v) => ({ id: v.id, name: v.name, createdAt: v.createdAt.toISOString(), words: wordCount(v.content) }))} />

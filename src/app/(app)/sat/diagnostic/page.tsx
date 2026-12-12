@@ -22,7 +22,7 @@ export default async function DiagnosticPage() {
   const weak = last ? weakestSkills(last.answers) : [];
   const correct = last ? last.answers.filter((a) => a.correct).length : 0;
   return (
-    <Container className="max-w-3xl space-y-6">
+    <Container size="narrow">
       <PageHeader title={t("title")} description={t("description", { n: DIAGNOSTIC_SIZE })} />
       {open ? (
         <Button asChild size="lg">

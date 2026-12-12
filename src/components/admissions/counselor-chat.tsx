@@ -50,7 +50,7 @@ export function CounselorChat({ left, enabled }: { left: number; enabled: boolea
       } else toast.error(e(r.error === "LIST_LIMIT" ? "LIST_LIMIT" : "INTERNAL", { n: r.message ?? "" }));
     });
 
-  if (!enabled) return <p className="rounded-xl border p-4">{t("off")}</p>;
+  if (!enabled) return <p className="rounded-2xl border bg-surface p-5">{t("off")}</p>;
 
   return (
     <div className="space-y-4">

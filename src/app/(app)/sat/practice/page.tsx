@@ -28,7 +28,7 @@ export default async function PracticePage({ searchParams }: { searchParams: Pro
     select: { id: true, kind: true, startedAt: true, _count: { select: { modules: true } } },
   });
   return (
-    <Container className="max-w-4xl">
+    <Container size="default">
       <PageHeader title={t("title")} />
       {open.length > 0 && (
         <section className="glass-card mb-6 rounded-2xl p-4">

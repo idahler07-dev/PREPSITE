@@ -24,7 +24,7 @@ export function NewEssayForm({ colleges }: { colleges: { id: string; name: strin
   const [collegeId, setCollegeId] = useState("");
   return (
     <form
-      className="grid gap-3 rounded-xl border p-4 sm:grid-cols-2"
+      className="grid gap-3 rounded-2xl border bg-surface p-5 sm:grid-cols-2"
       onSubmit={(e) => {
         e.preventDefault();
         run(() => newEssay({ title, kind, prompt: prompt || null, wordLimit: limit ? Number(limit) : null, collegeId: collegeId || null }), {
@@ -82,7 +82,7 @@ export function ThemeForm() {
   const [notes, setNotes] = useState("");
   return (
     <form
-      className="grid gap-3 rounded-xl border p-4"
+      className="grid gap-3 rounded-2xl border bg-surface p-5"
       onSubmit={(e) => {
         e.preventDefault();
         run(() => createTheme(title, notes), { onOk: () => (setTitle(""), setNotes("")) });

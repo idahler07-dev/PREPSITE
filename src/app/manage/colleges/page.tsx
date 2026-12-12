@@ -62,7 +62,7 @@ export default async function ManageCollegesPage({ searchParams }: { searchParam
         {colleges.length === 0 ? (
           <p className="text-muted-foreground">{t("empty")}</p>
         ) : (
-          <ul className="divide-y rounded-xl border">
+          <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
             {colleges.map((c) => (
               <li key={c.id} className="flex flex-wrap items-center gap-3 p-3">
                 <Link href={`/manage/colleges/${c.id}`} className="font-medium underline-offset-2 hover:underline">

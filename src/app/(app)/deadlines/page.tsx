@@ -53,25 +53,23 @@ export default async function DeadlinesPage({ searchParams }: { searchParams: Pr
           </>
         }
       />
-      <div className="mb-8">
-        <AddDeadline colleges={list.map((e) => e.college)} />
-      </div>
+      <AddDeadline colleges={list.map((e) => e.college)} />
       {items.length === 0 ? (
         <EmptyState body={t("empty")} />
       ) : (
         <div className="space-y-8">
           {[...months.entries()].map(([month, rows]) => (
             <section key={month} aria-labelledby={`m-${month}`}>
-              <h2 id={`m-${month}`} className="mb-3 text-lg font-bold">
+              <h2 id={`m-${month}`} className="mb-3 text-base font-semibold tracking-tight">
                 {format.dateTime(new Date(month + "-15T12:00:00Z"), { month: "long", year: "numeric", timeZone: "UTC" })}
               </h2>
-              <ul className="divide-y rounded-xl border">
+              <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
                 {rows.map((it) => {
                   const u = urgency(today, it.date);
                   const days = daysBetween(today, it.date);
                   const close = it.timeZone && (it.kind === "ROUND" || it.kind === "AID") ? closingInstant(it.date, it.timeZone) : null;
                   return (
-                    <li key={it.key} className="flex flex-wrap items-center justify-between gap-2 p-3">
+                    <li key={it.key} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                       <div className="min-w-0">
                         <p className={it.done ? "font-semibold line-through" : "font-semibold"}>
                           {it.collegeSlug ? (

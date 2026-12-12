@@ -38,7 +38,7 @@ export function AidProfileForm({ value }: { value: AidProfileValue | null }) {
   );
   return (
     <form
-      className="grid gap-4 rounded-xl border p-4 sm:grid-cols-2"
+      className="grid gap-4 rounded-2xl border bg-surface p-5 sm:grid-cols-2"
       onSubmit={(e) => {
         e.preventDefault();
         run(() => saveAid(v), { success: t("saved") });
@@ -69,7 +69,7 @@ export function AidFormRow({ kind, state, dueOn, label }: { kind: string; state:
   const t = useTranslations("adm");
   const { pending, run } = useAction();
   return (
-    <li className="flex flex-wrap items-center justify-between gap-2 p-3">
+    <li className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
       <span className="font-semibold">{label}</span>
       <span className="flex flex-wrap items-center gap-2">
         <label className="sr-only" htmlFor={`form-state-${kind}`}>

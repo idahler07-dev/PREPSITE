@@ -37,7 +37,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   ];
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
+    <div className="mx-auto w-full max-w-[1280px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
       <header className="mx-auto mb-10 max-w-2xl text-center">
         <h1 className="text-h1 font-extrabold">{t.rich("pricing.title", emphasis)}</h1>
         <p className="mt-4 text-lead text-muted-foreground">{t("pricing.subtitle")}</p>

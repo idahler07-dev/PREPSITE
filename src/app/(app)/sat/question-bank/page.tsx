@@ -18,7 +18,7 @@ export default async function QuestionBankPage({ searchParams }: { searchParams:
   const filters = bankFiltersSchema.parse(Object.fromEntries(Object.entries(sp).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v])));
   const [page, counts, progress] = await Promise.all([getBankPage(user.id, filters), getDifficultyCounts(user.id, filters), getDomainProgress(user.id, filters.section)]);
   return (
-    <Container className="space-y-6">
+    <Container size="wide">
       <PageHeader
         title={t("title")}
         actions={

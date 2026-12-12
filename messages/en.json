@@ -1271,7 +1271,7 @@
     },
     "import": {
       "title": "Import questions",
-      "subtitle": "Upload a spreadsheet of questions. Every imported question goes to the review queue as a draft.",
+      "subtitle": "Upload a spreadsheet. Imported questions go to review as drafts.",
       "spreadsheetTab": "CSV / Excel",
       "pdfTab": "PDF",
       "template": "Download the template",
@@ -1353,7 +1353,7 @@
         "details": "Problems and notes"
       },
       "pdf": {
-        "intro": "Upload question booklets as PDF — typed or scanned — and an optional answer key. Every page is read into draft questions for you to review.",
+        "intro": "Upload PDF booklets and an optional answer key. Each page becomes draft questions.",
         "aiOn": "AI reading is on: typed and scanned pages are read, math becomes LaTeX and figures are cropped automatically.",
         "aiOff": "AI reading is off (ANTHROPIC_API_KEY is not set). Only typed PDFs can be read, math stays as plain text and figures must be added by hand. Scanned pages will be listed as needing AI.",
         "section": "Section",
@@ -1482,7 +1482,7 @@
     },
     "mocks": {
       "title": "Practice tests",
-      "subtitle": "Build full adaptive tests from published questions. Each test stores module 1 and both versions of module 2 for every section.",
+      "subtitle": "Build full adaptive tests from published questions.",
       "new": "New practice test",
       "newHelp": "Questions are chosen automatically to match the real test's topics and difficulty. Published questions: Reading and Writing {rw}, Math {math}. A full test needs 81 Reading and Writing and 66 Math questions.",
       "titleLabel": "Title",
@@ -1519,7 +1519,7 @@
     },
     "aiDrafts": {
       "title": "AI-drafted questions",
-      "subtitle": "Ask the AI to write new, original practice questions for one skill. Every draft is checked by a second AI pass that solves it without the key (and, for Math, by a calculator), then waits in the review queue until a person has read and saved it.",
+      "subtitle": "Have AI write original questions for one skill. A person reviews each draft first.",
       "new": "New drafts",
       "rules": "Drafts are written from the skill description and, if you choose, in the style of our own published questions. The AI is told never to copy or imitate College Board, Khan Academy or other companies' questions. Drafts have no figures.",
       "disabled": "AI drafting is off because ANTHROPIC_API_KEY is not set.",
@@ -1550,7 +1550,7 @@
     },
     "aiUsage": {
       "title": "AI usage and cost",
-      "subtitle": "Estimated cost of every AI call in the last {days} days, from the prices in src/config/ai-pricing.ts.",
+      "subtitle": "Estimated cost of every AI call in the last {days} days.",
       "disabled": "ANTHROPIC_API_KEY is not set, so no AI features are running.",
       "today": "Today",
       "period": "Last {days} days",
@@ -1604,7 +1604,7 @@
     },
     "promos": {
       "title": "Promo codes",
-      "subtitle": "Discount codes students enter at checkout. The referral discount for invited friends is set in src/config/plans.ts.",
+      "subtitle": "Discount codes students enter at checkout.",
       "new": "New promo code",
       "empty": "No promo codes yet.",
       "code": "Code",
@@ -1631,7 +1631,7 @@
     },
     "vocab": {
       "title": "Vocabulary",
-      "subtitle": "Words for the flashcards. Write your own example sentences — never copy them from books or tests.",
+      "subtitle": "Flashcard words. Write your own example sentences.",
       "new": "New word",
       "edit": "Edit “{word}”",
       "hidden": "hidden",
@@ -1689,7 +1689,7 @@
   },
   "mocks": {
     "title": "Practice tests",
-    "subtitle": "Full adaptive tests like the real exam: Reading and Writing ({rw} min), a {breakMin}-minute break, then Math ({math} min). Module 2 of each section is easier or harder depending on how you do in module 1.",
+    "subtitle": "Full adaptive tests timed like the real exam.",
     "inProgress": "Tests in progress",
     "resume": "Resume",
     "generateTitle": "Generate a new test",
@@ -1816,7 +1816,7 @@
     },
     "pricing": {
       "title": "Simple <i>pricing</i>",
-      "subtitle": "Start free. Upgrade when you want unlimited practice, full practice tests and more help from the AI tutor. No automatic charges: you pay for a period and renew when you choose.",
+      "subtitle": "Start free. Pay for a period when you want more. No automatic charges.",
       "currency": "Currency",
       "uzsHint": "Uzcard and Humo through Payme or Click",
       "usdHint": "International Visa and Mastercard",
@@ -1921,7 +1921,7 @@
   },
   "review": {
     "title": "Mistake notebook",
-    "subtitle": "Questions you got wrong or marked come back on a spaced schedule until you get them right several times in a row.",
+    "subtitle": "Questions you missed or marked come back until you get them right.",
     "dueTitle": "{count, plural, =0 {Nothing to review today} one {# question to review} other {# questions to review}}",
     "dueHelp": "{total, plural, =0 {Your notebook is empty.} one {# question in your notebook.} other {# questions in your notebook.}}",
     "start": "Start review",
@@ -2165,7 +2165,7 @@
   },
   "bank": {
     "title": "Question bank",
-    "description": "Every published question, with your own results. Filter, then practise exactly what you need.",
+    "description": "Every published question, with your results. Filter, then practise.",
     "sections": {
       "RW": "Reading and Writing",
       "MATH": "Math"
@@ -2797,7 +2797,7 @@
     },
     "search": {
       "title": "Find colleges",
-      "description": "Search US colleges by place, size, admission rate, SAT range, cost and aid for international students.",
+      "description": "Search US colleges by place, cost, SAT range and aid.",
       "discover": "Discover one at a time",
       "myList": "My list ({n})",
       "filtersLabel": "Search filters",
@@ -2864,7 +2864,8 @@
       "emptyTitle": "No colleges match",
       "emptyBody": "Try fewer filters.",
       "compare": "Compare",
-      "compareSelected": "Compare selected (up to {max})"
+      "compareSelected": "Compare selected (up to {max})",
+      "moreFilters": "More filters"
     },
     "college": {
       "tracker": "Application tracker",
@@ -2917,7 +2918,9 @@
           "other": "Something else"
         }
       },
-      "noFixedDate": "No fixed deadline (rolling)."
+      "noFixedDate": "No fixed deadline (rolling).",
+      "back": "All colleges",
+      "about": "About"
     },
     "list": {
       "title": "My college list",
@@ -3004,7 +3007,7 @@
     },
     "deadlines": {
       "title": "Deadlines",
-      "description": "Your own deadlines, the rounds of colleges on your list, aid forms and SAT dates. We remind you {days} days before.",
+      "description": "Every date for your colleges, aid forms and the SAT, in one list.",
       "satTest": "SAT test day",
       "satRegister": "SAT registration closes",
       "aid": "Aid forms due",
@@ -3132,7 +3135,7 @@
     "brainstorm": {
       "title": "Find your stories",
       "back": "All essays",
-      "description": "Answer a few questions in your head or on paper, then keep the story ideas worth writing about.",
+      "description": "Answer a few questions, then keep the stories worth writing about.",
       "questions": "Questions to start with",
       "list": {
         "q1": "What do you do when nobody asks you to?",
@@ -3152,7 +3155,7 @@
     },
     "aid": {
       "title": "Financial aid",
-      "description": "What your family can pay, how each college on your list treats aid for international students, and the forms you'll need.",
+      "description": "What your family can pay, and what each college on your list offers.",
       "profileTitle": "What your family can pay",
       "collegesTitle": "Your colleges",
       "noColleges": "No colleges on your list yet.",
@@ -3267,8 +3270,8 @@
     },
     "counselor": {
       "title": "AI counselor",
-      "description": "Ask about your college list, deadlines, aid or what to do next. It knows your list, score and deadlines.",
-      "intro": "Ask anything about applying to US colleges. For example: \"Is my list balanced?\" or \"What should I do this month?\"",
+      "description": "Ask about your list, deadlines, aid or what to do next.",
+      "intro": "Try \"Is my list balanced?\" or \"What should I do this month?\"",
       "you": "You",
       "counselor": "Counselor",
       "thinking": "Thinking…",
@@ -3286,7 +3289,7 @@
     },
     "manage": {
       "title": "Colleges",
-      "description": "Import colleges from College Scorecard, add the dates and prompts each school posts, and keep every fact sourced.",
+      "description": "Import colleges, add their dates and prompts, and source every fact.",
       "search": "Search colleges",
       "searchButton": "Search",
       "count": "{n, plural, one {# college} other {# colleges}}",
@@ -3481,12 +3484,14 @@
         "value": "Current score {score}",
         "none": "No score yet",
         "open": "Go to SAT prep"
-      }
+      },
+      "find": "Find colleges",
+      "summary": "Your applications at a glance"
     }
   },
   "diagnostic": {
     "title": "Diagnostic",
-    "description": "{n} questions across every SAT skill, with answers at the end. It takes about 25 minutes and gives you a starting score range and the skills to work on first.",
+    "description": "{n} questions across every skill, about 25 minutes. You get a starting score range.",
     "start": "Start the diagnostic",
     "again": "Take it again",
     "continue": "Continue your diagnostic",
@@ -3505,7 +3510,7 @@
   },
   "official": {
     "title": "Official question IDs",
-    "description": "Every question in College Board's free SAT Suite Question Bank, listed by ID with its domain, skill and difficulty.",
+    "description": "College Board's free SAT question bank, listed by ID, skill and difficulty.",
     "howTo": "We list the IDs and labels only. To read a question, search its ID in College Board's own bank.",
     "openBank": "Open the SAT Suite Question Bank",
     "section": "Section",

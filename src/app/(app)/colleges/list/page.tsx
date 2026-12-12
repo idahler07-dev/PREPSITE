@@ -67,7 +67,7 @@ export default async function CollegeListPage() {
           </>
         }
       />
-      <div className="mb-6 rounded-xl border p-4">
+      <div className="space-y-1 rounded-2xl border bg-surface p-5">
         <p className="font-semibold">{t(`hint.${hint}`)}</p>
         <p className="text-sm text-muted-foreground">{t("counts", counts)}</p>
         {score == null && <p className="text-sm text-muted-foreground">{t("noScore")}</p>}
@@ -85,9 +85,7 @@ export default async function CollegeListPage() {
       ) : (
         <ListEditor rows={rows} />
       )}
-      <div className="mt-8">
-        <PasteList />
-      </div>
+      <PasteList />
     </Container>
   );
 }

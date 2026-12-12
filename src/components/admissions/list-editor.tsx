@@ -49,7 +49,7 @@ export function ListEditor({ rows }: { rows: ListRow[] }) {
   return (
     <ol className="space-y-4">
       {rows.map((r, i) => (
-        <li key={r.id} className="rounded-xl border p-4">
+        <li key={r.id} className="rounded-2xl border bg-surface p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold">
               <span className="me-2 text-muted-foreground tabular-nums">{i + 1}.</span>
@@ -161,7 +161,7 @@ export function PasteList() {
   const [result, setResult] = useState<{ added: string[]; notFound: string[]; limitHit: boolean } | null>(null);
   return (
     <form
-      className="space-y-3 rounded-xl border p-4"
+      className="space-y-3 rounded-2xl border bg-surface p-5"
       onSubmit={(e) => {
         e.preventDefault();
         run(() => pasteCollegeList(text), { onOk: (r) => (setResult(r), setText("")) });

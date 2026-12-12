@@ -21,7 +21,7 @@ export default async function DiscoverPage() {
   const score = await scoreForFit(user.id);
   const c = await discoverNext(user.id, score);
   return (
-    <Container className="max-w-[720px]">
+    <Container size="narrow">
       <PageHeader title={t("title")} description={score == null ? t("noScore") : t("description", { score })} />
       {!c ? (
         <EmptyState title={t("doneTitle")} body={t("doneBody")} action={<Link href="/colleges/list" className="font-semibold text-primary underline">{t("toList")}</Link>} />
