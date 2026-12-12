@@ -5,10 +5,10 @@ import { getLocale } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { redirect } from "@/i18n/navigation";
-import { isOwner } from "@/server/auth/owner";
+import { isOwner, isReviewer } from "@/server/auth/owner";
 import { HttpError } from "@/server/http";
 
-export { isOwner };
+export { isOwner, isReviewer };
 
 const userSelect = {
   id: true,
@@ -25,6 +25,15 @@ const userSelect = {
   currentScore: true,
   onboardedAt: true,
   createdAt: true,
+  grade: true,
+  country: true,
+  startYear: true,
+  studyMinutes: true,
+  studyTime: true,
+  applyingUS: true,
+  parentEmail: true,
+  parentSeesEssays: true,
+  deletionScheduledAt: true,
 } as const;
 
 export type CurrentUser = NonNullable<Awaited<ReturnType<typeof loadUser>>>;
@@ -70,5 +79,19 @@ export async function requireApiUser(): Promise<CurrentUser> {
 export async function requireApiOwner(): Promise<CurrentUser> {
   const user = await getCurrentUser();
   if (!isOwner(user)) throw new HttpError(404, "NOT_FOUND");
+  return user!;
+}
+
+/** For reviewer pages: 404 unless a reviewer or owner. */
+export async function requireReviewer(): Promise<CurrentUser> {
+  const user = await getCurrentUser();
+  if (!isReviewer(user)) notFound();
+  return user!;
+}
+
+/** For reviewer actions. */
+export async function requireApiReviewer(): Promise<CurrentUser> {
+  const user = await getCurrentUser();
+  if (!isReviewer(user)) throw new HttpError(404, "NOT_FOUND");
   return user!;
 }

@@ -11,3 +11,11 @@ export function isOwner(user: { email: string | null; emailVerified: Date | null
   const email = user.email.toLowerCase();
   return env().OWNER_EMAILS.some((x) => x.toLowerCase() === email);
 }
+
+/** Human essay reviewers: listed in REVIEWER_EMAILS (verified address), or an owner. */
+export function isReviewer(user: { email: string | null; emailVerified: Date | null } | null | undefined): boolean {
+  if (isOwner(user)) return true;
+  if (!user?.email || !user.emailVerified) return false;
+  const email = user.email.toLowerCase();
+  return env().REVIEWER_EMAILS.some((x) => x.toLowerCase() === email);
+}

@@ -33,6 +33,13 @@ const schema = z.object({
   /** Comma-separated emails of the owners, who can manage content. The email must be verified at sign-in. */
   OWNER_EMAILS: csv,
   /** Sign-in emails one IP address may request per hour (raise it if a whole classroom shares one IP). */
+  /** Comma-separated emails of human essay reviewers (verified at sign-in). Owners can review too. */
+  REVIEWER_EMAILS: csv,
+  /** api.data.gov key for the College Scorecard importer (DEMO_KEY works for a few requests per hour). */
+  SCORECARD_API_KEY: z.string().default("DEMO_KEY"),
+  /** PostHog project key; when unset, product events are only stored in the database. */
+  POSTHOG_KEY: z.string().optional(),
+  POSTHOG_HOST: z.string().url().default("https://us.i.posthog.com"),
   MAGIC_LINKS_PER_IP_HOUR: z.coerce.number().int().min(1).default(10),
   /** Sign-in emails one address may request per hour. */
   MAGIC_LINKS_PER_EMAIL_HOUR: z.coerce.number().int().min(1).default(5),
