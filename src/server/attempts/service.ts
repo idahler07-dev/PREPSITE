@@ -12,6 +12,7 @@ import { HttpError } from "@/server/http";
 import { afterMockModule, scoreAttempt } from "@/server/mock/service";
 import { assertQuestionAllowance } from "@/server/billing/entitlement";
 import { recordOutcomes } from "@/server/review/service";
+import { track } from "@/server/analytics/events";
 import { DIAGNOSTIC_SIZE, pickDiagnostic } from "@/lib/practice/diagnostic";
 
 /** Answers saved this long after the deadline are still accepted (network delays). */
@@ -407,6 +408,12 @@ export async function submitModule(attemptId: string, userId: string, moduleId: 
       data: { status: "COMPLETED", completedAt: now, correctCount: correct, totalCount: total, currentModule: m.index, breakEndsAt: null },
     });
     await scoreAttempt(attemptId);
+    const isDiagnostic = (attempt.config as { diagnostic?: boolean } | null)?.diagnostic === true;
+    await track(
+      userId,
+      isDiagnostic ? "finished diagnostic" : attempt.kind === "MOCK" || attempt.kind === "SECTION" || attempt.kind === "MODULE" ? "test done" : "practice set done",
+      { kind: attempt.kind, correct, total },
+    );
     return { completed: true };
   }
   const next = attempt.modules.find((x) => !x.submittedAt && x.id !== m.id);

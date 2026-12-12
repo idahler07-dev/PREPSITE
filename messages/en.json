@@ -1656,7 +1656,15 @@
         "tooEasy": "Easier than labelled (suggest {suggested})",
         "tooHard": "Harder than labelled (suggest {suggested})"
       },
-      "suspect": "Choice {choice} is picked more than the key — check the question"
+      "suspect": "Choice {choice} is picked more than the key — check the question",
+      "events": {
+        "title": "Product events, last 30 days",
+        "empty": "No events yet.",
+        "name": "Event",
+        "people": "People",
+        "count": "Times",
+        "note": "Funnel: signed up, finished onboarding, finished diagnostic, started plan, practice set done, test done, upgraded. With POSTHOG_KEY set, events also go to PostHog."
+      }
     }
   },
   "mocks": {

@@ -7,6 +7,7 @@ import { signOut } from "@/lib/auth";
 import { goalSchema, daysUntil } from "@/lib/goals";
 import { requireApiUser } from "@/server/auth/session";
 import { audit } from "@/server/audit";
+import { track } from "@/server/analytics/events";
 import { admissionsProfileSchema, readAdmissionsForm } from "@/lib/admissions/profile";
 
 export type FormState = { ok?: boolean; errors?: Record<string, string> };
@@ -40,13 +41,17 @@ export async function saveGoal(_prev: FormState, form: FormData): Promise<FormSt
     where: { id: user.id },
     data: { ...data, ...(profile?.success ? profile.data : {}), onboardedAt: user.onboardedAt ?? new Date() },
   });
+  if (!user.onboardedAt) await track(user.id, "finished onboarding", { applyingUS: profile?.success ? (profile.data.applyingUS ?? null) : null });
   revalidatePath("/", "layout");
   return { ok: true };
 }
 
 export async function skipOnboarding() {
   const user = await requireApiUser();
-  if (!user.onboardedAt) await db.user.update({ where: { id: user.id }, data: { onboardedAt: new Date() } });
+  if (!user.onboardedAt) {
+    await db.user.update({ where: { id: user.id }, data: { onboardedAt: new Date() } });
+    await track(user.id, "finished onboarding", { skipped: true });
+  }
 }
 
 const nameSchema = z.string().trim().max(80);

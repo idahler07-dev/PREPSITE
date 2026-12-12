@@ -1,4 +1,5 @@
 import "server-only";
+import { track } from "@/server/analytics/events";
 import { z } from "zod";
 import siteConfig from "@site";
 import en from "../../../messages/en.json";
@@ -175,11 +176,14 @@ export async function generatePlan(
     generatedAt: now,
     ...(message ? { message } : {}),
   };
-  return db.studyPlan.upsert({
+  const first = (await db.studyPlan.count({ where: { userId } })) === 0;
+  const saved = await db.studyPlan.upsert({
     where: { userId_weekStart: { userId, weekStart: plan.weekStart } },
     create: { userId, weekStart: plan.weekStart, ...data },
     update: data,
   });
+  if (first) await track(userId, "started plan", { reason });
+  return saved;
 }
 
 /** This week's plan, creating it the first time it is looked at. */
