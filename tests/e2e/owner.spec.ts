@@ -76,25 +76,25 @@ test("signed-out visitors get 404 from every manage page and API", async ({
   await expectNoManageAccess(page, page.request);
 });
 
-test("a normal user gets 404 from every manage page and API, and sees no Manage link", async ({
+test("a normal user gets 404 from every manage page and API, and sees no Admin link", async ({
   page,
 }) => {
   await signIn(page, uniqueEmail("member"));
   await page.getByRole("button", { name: "Skip for now" }).click();
   await page.getByRole("button", { name: "Account" }).click();
   await expect(page.getByRole("menuitem", { name: "Settings" })).toBeVisible();
-  await expect(page.getByRole("menuitem", { name: "Manage" })).toHaveCount(0);
+  await expect(page.getByRole("menuitem", { name: "Admin" })).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expectNoManageAccess(page, page.request);
 });
 
-test("the owner sees Manage and can open it", async ({ page }) => {
+test("the owner sees Admin and can open it", async ({ page }) => {
   await signIn(page, "owner2@e2e.test");
   if (page.url().includes("onboarding"))
     await page.getByRole("button", { name: "Skip for now" }).click();
-  await page.goto("/sat");
+  await page.goto("/home");
   await page.getByRole("button", { name: "Account" }).click();
-  await page.getByRole("menuitem", { name: "Manage" }).click();
+  await page.getByRole("menuitem", { name: "Admin" }).click();
   await expect(page).toHaveURL(/\/manage$/);
   const res = await page.request.get(
     "/api/manage/imports/template?section=MATH",

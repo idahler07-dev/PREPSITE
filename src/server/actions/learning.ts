@@ -67,7 +67,7 @@ export async function removeNotebookItem(questionId: string) {
   return run(async () => {
     const user = await requireApiUser();
     await removeFromNotebook(user.id, z.string().max(40).parse(questionId));
-    revalidatePath("/review", "page");
+    revalidatePath("/sat/review", "page");
     return null;
   });
 }
@@ -82,7 +82,7 @@ export async function tagMistake(raw: unknown) {
       })
       .parse(raw);
     await setMistakeCause(user.id, questionId, cause);
-    revalidatePath("/review", "page");
+    revalidatePath("/sat/review", "page");
     return null;
   });
 }
@@ -128,8 +128,7 @@ export async function logOfficialScore(raw: unknown) {
     });
     await generatePlan(user.id, "official-score").catch(() => null);
     revalidatePath("/resources", "page");
-    revalidatePath("/dashboard", "page");
-    revalidatePath("/sat", "page");
+    revalidatePath("/home", "page");
     return null;
   });
 }
@@ -151,7 +150,7 @@ export async function refreshStudyPlan() {
     if (!(await rateLimit(`plan:${user.id}`, 5, 3600)).ok)
       throw new HttpError(429, "RATE_LIMITED");
     await generatePlan(user.id, "manual", { withMessage: true });
-    revalidatePath("/plan", "page");
+    revalidatePath("/sat/plan", "page");
     return null;
   });
 }

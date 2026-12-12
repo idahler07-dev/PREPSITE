@@ -58,7 +58,7 @@ test("admin uploads a PDF booklet and key, reviews, publishes, and the question 
   const student = await browser.newPage();
   await signIn(student, uniqueEmail("pdfdrill"));
   await student.getByRole("button", { name: "Skip for now" }).click();
-  await student.goto("/practice");
+  await student.goto("/sat/practice");
   await student.getByText("Question code range").filter({ visible: true }).click();
   await student.getByLabel("From code").fill("E2E-P-ALG-0001");
   await student.getByLabel("To code").fill("E2E-P-ALG-0001");

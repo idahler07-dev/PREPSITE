@@ -15,7 +15,7 @@ export async function generateMetadata() {
 }
 
 export default async function MocksPage() {
-  const user = await requireUser("/mocks");
+  const user = await requireUser("/sat/tests");
   const t = await getTranslations("mocks");
   const th = await getTranslations("history");
   const tx = await getTranslations("taxonomy");

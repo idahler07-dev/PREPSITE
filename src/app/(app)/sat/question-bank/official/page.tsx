@@ -26,7 +26,7 @@ export async function generateMetadata() {
 
 /** Index of official SAT Suite Question Bank IDs with their labels. No question text is stored or shown. */
 export default async function OfficialIndexPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
-  await requireUser("/question-bank/official");
+  await requireUser("/sat/question-bank/official");
   const t = await getTranslations("official");
   const tx = await getTranslations("taxonomy");
   const te = await getTranslations("enums");
@@ -47,7 +47,7 @@ export default async function OfficialIndexPage({ searchParams }: { searchParams
     if (f.domain) p.set("domain", f.domain);
     if (f.difficulty) p.set("difficulty", f.difficulty);
     p.set("page", String(page));
-    return `/question-bank/official?${p}`;
+    return `/sat/question-bank/official?${p}`;
   };
   const skillLabel = (s: string) => (s === COMBINED_EVIDENCE ? t("commandOfEvidence") : tx(`skills.${s as "INFERENCES"}`));
   return (
@@ -59,7 +59,7 @@ export default async function OfficialIndexPage({ searchParams }: { searchParams
           {t("openBank")}
         </a>
       </p>
-      <form className="flex flex-wrap items-end gap-3" action="/question-bank/official">
+      <form className="flex flex-wrap items-end gap-3" action="/sat/question-bank/official">
         <label className="grid gap-1 text-sm">
           {t("section")}
           <select name="section" defaultValue={f.section ?? ""} className={selectClass}>

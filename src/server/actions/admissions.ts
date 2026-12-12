@@ -140,7 +140,7 @@ export async function createDeadline(raw: unknown) {
   return run(async () => {
     const user = await requireApiUser();
     await addDeadline(user.id, deadlineInput.parse(raw));
-    refresh("/deadlines", "/dashboard");
+    refresh("/deadlines", "/home");
     return null;
   });
 }
@@ -149,7 +149,7 @@ export async function toggleDeadline(deadlineId: string, done: boolean) {
   return run(async () => {
     const user = await requireApiUser();
     await setDeadlineDone(user.id, id.parse(deadlineId), z.boolean().parse(done));
-    refresh("/deadlines", "/dashboard");
+    refresh("/deadlines", "/home");
     return null;
   });
 }
@@ -158,7 +158,7 @@ export async function removeDeadline(deadlineId: string) {
   return run(async () => {
     const user = await requireApiUser();
     await deleteDeadline(user.id, id.parse(deadlineId));
-    refresh("/deadlines", "/dashboard");
+    refresh("/deadlines", "/home");
     return null;
   });
 }
@@ -388,7 +388,7 @@ export async function saveAdmissionsProfile(raw: unknown) {
     if (data.parentEmail && data.parentEmail === user.email?.toLowerCase()) throw new HttpError(400, "VALIDATION", "parentEmail");
     await db.user.update({ where: { id: user.id }, data });
     if (data.parentEmail !== undefined) await audit(user.id, "user.parent-email", "User", user.id, { set: data.parentEmail != null });
-    refresh("/settings", "/sat", "/onboarding");
+    refresh("/settings", "/home", "/onboarding");
     return null;
   });
 }

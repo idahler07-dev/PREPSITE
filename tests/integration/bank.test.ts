@@ -57,10 +57,10 @@ describe("question bank", () => {
     expect(f({ section: "RW", domain: "ALGEBRA" }).domain).toBeUndefined();
     expect(f({ sort: "nonsense", page: "-3" })).toMatchObject({ sort: "difficulty", page: 1 });
     const student = await makeUser();
-    const drill = await createDrill(student.id, { questionIds: [q.hard.id, q.easy.id], count: 2, returnTo: "/question-bank?section=MATH" });
+    const drill = await createDrill(student.id, { questionIds: [q.hard.id, q.easy.id], count: 2, returnTo: "/sat/question-bank?section=MATH" });
     const state = (await getRunnerState(drill.id, student.id)) as RunnerState;
     expect(state.items.map((i) => i.questionId)).toEqual([q.hard.id, q.easy.id]);
-    expect(state.returnTo).toBe("/question-bank?section=MATH");
+    expect(state.returnTo).toBe("/sat/question-bank?section=MATH");
     await expect(createDrill(student.id, { questionIds: [q.easy.id], returnTo: "https://evil.example" })).rejects.toThrow();
   });
 

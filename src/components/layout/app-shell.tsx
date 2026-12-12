@@ -5,95 +5,54 @@ import { useTranslations } from "next-intl";
 import { AnimatePresence, m, useReducedMotion, type Variants } from "motion/react";
 import { LiquidGroup } from "@/components/motion/liquid-group";
 import { Dialog } from "radix-ui";
-import {
-  BarChart3,
-  BookOpen,
-  CalendarDays,
-  ChartLine,
-  ClipboardList,
-  CreditCard,
-  History,
-  Library,
-  ListChecks,
-  NotebookPen,
-  PenLine,
-  Route,
-  Settings,
-  Shield,
-  User,
-  Zap,
-  GraduationCap,
-  FileText,
-  CalendarClock,
-  Wallet,
-  ListTodo,
-  MessagesSquare,
-  Inbox,
-  Gauge,
-  type LucideIcon,
-} from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import type { NavIcon, NavSectionDef } from "@/config/navigation";
+import { NAV_ICONS as ICONS } from "@/components/layout/nav-icons";
 import { Link, usePathname } from "@/i18n/navigation";
-import { activeItemHref } from "@/lib/nav";
+import { activeItemHref, pathMatches } from "@/lib/nav";
 import { Logo } from "@/components/layout/logo";
 import { MenuBars } from "@/components/ui/menu-bars";
 import { fade, spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-/** Kept for the old collapse cookie (no longer used by the slim sidebar). */
+/** Kept for the old collapse cookie (no longer used by the sidebar). */
 export const SIDEBAR_COOKIE = "sidebar";
 
-const ICONS: Record<string, LucideIcon> = {
-  path: Route,
-  practice: PenLine,
-  tests: ClipboardList,
-  progress: ChartLine,
-  profile: User,
-  drills: Zap,
-  bank: ListChecks,
-  review: NotebookPen,
-  vocab: BookOpen,
-  plan: CalendarDays,
-  history: History,
-  analytics: BarChart3,
-  resources: Library,
-  billing: CreditCard,
-  settings: Settings,
-  admin: Shield,
-  colleges: GraduationCap,
-  list: ListChecks,
-  essays: FileText,
-  deadlines: CalendarClock,
-  aid: Wallet,
-  applications: ListTodo,
-  counselor: MessagesSquare,
-  reviews: Inbox,
-  diagnostic: Gauge,
-};
 
-export interface ShellItem {
-  key: keyof typeof ICONS;
+export interface ShellLink {
+  key: NavIcon;
   href: string;
   label: string;
-  /** Other paths that count as this destination (sub-pages, tabs). */
+  /** Other paths that count as this link (sub-pages without their own tab). */
   match?: string[];
 }
 
-export interface ShellTabs {
-  /** The main destination these tabs live under. */
-  parent: string;
+export interface ShellItem extends ShellLink {
+  /** Pages inside this item, shown as tabs under the top bar. */
+  tabs?: ShellLink[];
+}
+
+export interface ShellSection {
+  key: NavSectionDef["key"];
+  label?: string;
   items: ShellItem[];
 }
 
-function matches(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
+export interface ShellPhoneTab extends ShellLink {
+  /** Active for every page of this section. */
+  section?: NavSectionDef["key"];
 }
-function isActive(pathname: string, i: ShellItem) {
-  return [i.href, ...(i.match ?? [])].some((h) => matches(pathname, h));
+
+/** The extra paths an item stands for: its own matches and its tabs'. */
+function itemPaths(i: ShellItem) {
+  return [...(i.match ?? []), ...(i.tabs ?? []).flatMap((t) => [t.href, ...(t.match ?? [])])];
 }
+
+const COLLAPSED_KEY = "nav-collapsed";
 
 const MenuContext = createContext<{ open: boolean; setOpen: (open: boolean) => void } | null>(null);
 
-/** The ☰ button in the phone and tablet top bar; opens the "more" menu. */
+/** The ☰ button in the phone and tablet top bar; opens the full menu. */
 export function ShellMenuButton() {
   const t = useTranslations("shell");
   const menu = useContext(MenuContext);
@@ -114,27 +73,29 @@ export function ShellMenuButton() {
   );
 }
 
-const listVariants: Variants = { closed: {}, open: { transition: { staggerChildren: 0.025, delayChildren: 0.06 } } };
+const listVariants: Variants = { closed: {}, open: { transition: { staggerChildren: 0.02, delayChildren: 0.06 } } };
 const itemVariants: Variants = { closed: { opacity: 0, x: -12 }, open: { opacity: 1, x: 0, transition: spring.soft } };
 
 /**
- * App pages (brief §5): five destinations (Path, Practice, Tests, Progress,
- * Profile). Desktop: a slim left sidebar. Phones and tablets: a bottom tab
- * bar with a liquid indicator, plus a ☰ menu for everything else. Pages
- * inside a destination (e.g. Practice: Drills, Question bank, Review,
- * Vocabulary) get a row of tabs under the top bar.
+ * Signed-in app pages. One list of sections (src/config/navigation.ts) drives
+ * every menu:
+ * - Desktop: a left sidebar with Home, the SAT prep and Admissions groups
+ *   (each can be folded), the AI counselor, and the account links at the foot.
+ * - Phones and tablets: five tabs at the bottom (Home, SAT, Colleges, Essays,
+ *   AI), a row with the pages of the current group under the top bar, and the
+ *   ☰ menu with the full grouped list.
+ * - Everywhere: a page's own sub-pages (e.g. Progress: Overview, History) show
+ *   as tabs under the top bar.
  */
 export function AppShell({
-  items,
-  more,
-  tabs,
+  sections,
+  phoneTabs,
   topBar,
   banner,
   children,
 }: {
-  items: ShellItem[];
-  more: ShellItem[];
-  tabs: ShellTabs[];
+  sections: ShellSection[];
+  phoneTabs: ShellPhoneTab[];
   topBar: ReactNode;
   banner?: ReactNode;
   children: ReactNode;
@@ -143,66 +104,109 @@ export function AppShell({
   const pathname = usePathname();
   const reduce = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState<string[]>([]);
 
   useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(COLLAPSED_KEY) ?? "[]");
+      if (Array.isArray(saved)) setCollapsed(saved.filter((k): k is string => typeof k === "string"));
+    } catch {
+      // A broken value just means nothing is folded.
+    }
+  }, []);
+  const toggle = (key: string) =>
+    setCollapsed((c) => {
+      const next = c.includes(key) ? c.filter((k) => k !== key) : [...c, key];
+      try {
+        localStorage.setItem(COLLAPSED_KEY, JSON.stringify(next));
+      } catch {
+        // Private mode: folding still works for this visit.
+      }
+      return next;
+    });
 
-  const activeTabs = tabs.find((g) => g.items.some((i) => isActive(pathname, i)));
-  const activeHref = items.find((i) => isActive(pathname, i))?.href ?? null;
+  const items = sections.flatMap((s) => s.items);
+  const activeHref = activeItemHref(
+    pathname,
+    items.map((i) => ({ href: i.href, match: itemPaths(i) })),
+  );
+  const activeItem = items.find((i) => i.href === activeHref) ?? null;
+  const activeSection = activeItem ? (sections.find((s) => s.items.includes(activeItem)) ?? null) : null;
+  const groupRow = activeSection && (activeSection.key === "sat" || activeSection.key === "admissions") ? activeSection : null;
+
+  const phoneActive =
+    phoneTabs.find((p) => p.section && p.section === activeSection?.key)?.href ??
+    activeItemHref(
+      pathname,
+      phoneTabs.filter((p) => !p.section),
+    );
+
+  const top = sections.filter((s) => s.key !== "account");
+  const account = sections.find((s) => s.key === "account");
 
   return (
     <MenuContext.Provider value={{ open: menuOpen, setOpen: setMenuOpen }}>
       <div className="relative isolate flex min-h-dvh flex-col">
         <div className="flex flex-1">
           {/* Desktop sidebar */}
-          <aside className="sticky top-0 hidden h-dvh w-[232px] shrink-0 flex-col border-e border-border bg-surface px-4 py-5 lg:flex" aria-label={t("appNavigation")}>
-            <div className="mb-7 px-2">
-              <Logo href="/sat" />
+          <aside className="sticky top-0 hidden h-dvh w-[240px] shrink-0 flex-col border-e border-border bg-surface lg:flex">
+            <div className="px-6 pt-5 pb-4">
+              <Logo href="/home" />
             </div>
-            <LiquidGroup as="nav" activeKey={activeHref} className="flex flex-col gap-1.5" indicatorClassName="rounded-2xl border-2 border-primary/45 bg-primary-soft">
-                {items.map((i) => {
-                  const Icon = ICONS[i.key] ?? Route;
-                  const active = isActive(pathname, i);
+            <nav aria-label={t("appNavigation")} className="flex flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-4">
+              <div className="flex flex-col gap-4">
+                {top.map((s) => {
+                  const open = !s.label || !collapsed.includes(s.key) || s === activeSection;
+                  const listId = `nav-${s.key}`;
                   return (
-                    <Link
-                      key={i.href}
-                      data-liquid-key={i.href}
-                      href={i.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "relative flex h-12 items-center gap-3.5 rounded-2xl px-3.5 font-display text-[13px] font-extrabold tracking-[0.06em] uppercase transition-colors duration-200 focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none",
-                        active ? "text-primary" : "text-muted-foreground hover:bg-surface-2 hover:text-foreground",
+                    <div key={s.key}>
+                      {s.label && (
+                        <button
+                          type="button"
+                          onClick={() => toggle(s.key)}
+                          aria-expanded={open}
+                          aria-controls={listId}
+                          title={t("toggleSection", { section: s.label })}
+                          className="flex h-8 w-full items-center gap-2 rounded-lg px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
+                        >
+                          <span className="flex-1 text-start">{s.label}</span>
+                          <ChevronDown className={cn("size-3.5 transition-transform", !open && "-rotate-90")} aria-hidden />
+                        </button>
                       )}
-                    >
-                      <Icon className="relative size-5 shrink-0" strokeWidth={2.25} aria-hidden />
-                      <span className="relative">{i.label}</span>
-                    </Link>
+                      {open && (
+                        <ul id={listId} className="flex flex-col gap-0.5">
+                          {s.items.map((i) => (
+                            <li key={i.href}>
+                              <SidebarLink item={i} active={i.href === activeHref} />
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   );
                 })}
-            </LiquidGroup>
-            <div className="mt-auto border-t border-border pt-4">
-              <p className="px-3.5 pb-1 text-xs font-semibold text-muted-foreground">{t("more")}</p>
-              {more.map((i) => {
-                const Icon = ICONS[i.key] ?? Route;
-                const active = isActive(pathname, i);
-                return (
-                  <Link
-                    key={i.href}
-                    href={i.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn("flex h-9 items-center gap-3 rounded-xl px-3.5 text-sm font-medium transition-colors", active ? "bg-surface-2 text-foreground" : "text-muted-foreground hover:bg-surface-2 hover:text-foreground")}
-                  >
-                    <Icon className="size-4" aria-hidden />
-                    {i.label}
-                  </Link>
-                );
-              })}
-            </div>
+              </div>
+              {account && (
+                <div className="mt-auto border-t border-border pt-3">
+                  <p className="px-3 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{account.label}</p>
+                  <ul className="flex flex-col gap-0.5">
+                    {account.items.map((i) => (
+                      <li key={i.href}>
+                        <SidebarLink item={i} active={i.href === activeHref} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </nav>
           </aside>
 
           <div className="flex min-w-0 flex-1 flex-col">
             {banner}
             {topBar}
-            {activeTabs && <SectionTabs items={activeTabs.items} pathname={pathname} />}
+            {groupRow && <GroupRow section={groupRow} activeHref={activeHref} />}
+            {activeItem?.tabs && <PageTabs item={activeItem} pathname={pathname} />}
             <main id="main" className="flex flex-1 flex-col pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-0">
               {children}
             </main>
@@ -210,28 +214,28 @@ export function AppShell({
         </div>
 
         {/* Phones and tablets: bottom tab bar */}
-        <nav aria-label={t("appNavigation")} className="glass fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] lg:hidden">
-          <LiquidGroup as="ul" activeKey={activeHref} className="mx-auto grid h-[68px] max-w-[560px] grid-cols-5 px-2" indicatorClassName="rounded-full bg-primary-soft">
-              {items.map((i) => {
-                const Icon = ICONS[i.key] ?? Route;
-                const active = isActive(pathname, i);
-                return (
-                  <li key={i.href} className="flex">
-                    <Link href={i.href} aria-current={active ? "page" : undefined} className="relative flex flex-1 flex-col items-center justify-center gap-1 rounded-2xl focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none">
-                      <span data-liquid-key={i.href} className="relative grid h-8 w-14 place-items-center">
-                        <m.span className="relative" animate={active && !reduce ? { y: [0, -3, 0] } : { y: 0 }} transition={{ duration: 0.35 }}>
-                          <Icon className={cn("size-[22px]", active ? "text-primary" : "text-muted-foreground")} strokeWidth={active ? 2.5 : 2} aria-hidden />
-                        </m.span>
-                      </span>
-                      <span className={cn("text-[11px] font-bold", active ? "text-primary" : "text-muted-foreground")}>{i.label}</span>
-                    </Link>
-                  </li>
-                );
-              })}
+        <nav aria-label={t("tabBar")} className="glass fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] lg:hidden">
+          <LiquidGroup as="ul" activeKey={phoneActive} className="mx-auto grid h-[68px] max-w-[560px] grid-cols-5 px-2" indicatorClassName="rounded-full bg-primary-soft">
+            {phoneTabs.map((i) => {
+              const Icon = ICONS[i.key];
+              const active = i.href === phoneActive;
+              return (
+                <li key={i.href} className="flex">
+                  <Link href={i.href} aria-current={active ? "page" : undefined} className="relative flex flex-1 flex-col items-center justify-center gap-1 rounded-2xl focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none">
+                    <span data-liquid-key={i.href} className="relative grid h-8 w-14 place-items-center">
+                      <m.span className="relative" animate={active && !reduce ? { y: [0, -3, 0] } : { y: 0 }} transition={{ duration: 0.35 }}>
+                        <Icon className={cn("size-[22px]", active ? "text-primary" : "text-muted-foreground")} strokeWidth={active ? 2.5 : 2} aria-hidden />
+                      </m.span>
+                    </span>
+                    <span className={cn("text-[11px] font-bold", active ? "text-primary" : "text-muted-foreground")}>{i.label}</span>
+                  </Link>
+                </li>
+              );
+            })}
           </LiquidGroup>
         </nav>
 
-        {/* Phones and tablets: "more" menu from ☰ */}
+        {/* Phones and tablets: the full grouped menu from ☰ */}
         <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
           <AnimatePresence>
             {menuOpen && (
@@ -254,7 +258,7 @@ export function AppShell({
                     }}
                   >
                     <div className="flex h-16 items-center justify-between border-b px-4">
-                      <Logo href="/sat" />
+                      <Logo href="/home" />
                       <Dialog.Title className="sr-only">{t("menu")}</Dialog.Title>
                       <Dialog.Close asChild>
                         <m.button
@@ -268,24 +272,31 @@ export function AppShell({
                         </m.button>
                       </Dialog.Close>
                     </div>
-                    <m.nav className="flex flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-3 py-4" aria-label={t("more")} variants={reduce ? undefined : listVariants} initial="closed" animate="open">
-                      {[...tabs.flatMap((g) => g.items), ...more].map((i, _, all) => {
-                        const Icon = ICONS[i.key] ?? Route;
-                        const active = i.href === activeItemHref(pathname, all);
-                        return (
-                          <m.div key={i.href} variants={reduce ? undefined : itemVariants}>
-                            <Link
-                              href={i.href}
-                              onClick={() => setMenuOpen(false)}
-                              aria-current={active ? "page" : undefined}
-                              className={cn("relative flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium transition-colors", active ? "bg-primary-soft text-primary" : "text-foreground hover:bg-surface-2")}
-                            >
-                              <Icon className={cn("size-[18px] shrink-0", !active && "text-muted-foreground")} aria-hidden />
-                              {i.label}
-                            </Link>
-                          </m.div>
-                        );
-                      })}
+                    <m.nav className="flex flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-3 py-4" aria-label={t("menu")} variants={reduce ? undefined : listVariants} initial="closed" animate="open">
+                      {sections.map((s) => (
+                        <div key={s.key}>
+                          {s.label && <p className="px-3 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{s.label}</p>}
+                          <ul className="flex flex-col gap-0.5">
+                            {s.items.map((i) => {
+                              const Icon = ICONS[i.key];
+                              const active = i.href === activeHref;
+                              return (
+                                <m.li key={i.href} variants={reduce ? undefined : itemVariants}>
+                                  <Link
+                                    href={i.href}
+                                    onClick={() => setMenuOpen(false)}
+                                    aria-current={active ? "page" : undefined}
+                                    className={cn("relative flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium transition-colors", active ? "bg-primary-soft text-primary" : "text-foreground hover:bg-surface-2")}
+                                  >
+                                    <Icon className={cn("size-[18px] shrink-0", !active && "text-muted-foreground")} aria-hidden />
+                                    {i.label}
+                                  </Link>
+                                </m.li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      ))}
                     </m.nav>
                   </m.div>
                 </Dialog.Content>
@@ -298,19 +309,65 @@ export function AppShell({
   );
 }
 
-/** Tabs inside a destination: the highlight glides between them like liquid. */
-function SectionTabs({ items, pathname }: { items: ShellItem[]; pathname: string }) {
-  const activeHref = activeItemHref(pathname, items);
+function SidebarLink({ item, active }: { item: ShellItem; active: boolean }) {
+  const Icon = ICONS[item.key];
+  return (
+    <Link
+      href={item.href}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "flex h-9 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none",
+        active ? "bg-primary-soft font-semibold text-primary" : "text-muted-foreground hover:bg-surface-2 hover:text-foreground",
+      )}
+    >
+      <Icon className="size-4 shrink-0" aria-hidden />
+      {item.label}
+    </Link>
+  );
+}
+
+/** Phones and tablets: the pages of the current group (SAT prep or Admissions), since the bottom bar has room for five tabs only. */
+function GroupRow({ section, activeHref }: { section: ShellSection; activeHref: string | null }) {
+  const t = useTranslations("shell");
+  return (
+    <nav aria-label={t("sectionPages", { section: section.label ?? "" })} className="border-b border-border bg-background/80 lg:hidden">
+      <ul className="swipe-row mx-auto flex max-w-[1200px] gap-1 overflow-x-auto px-4 py-2 sm:px-6">
+        {section.items.map((i) => {
+          const active = i.href === activeHref;
+          return (
+            <li key={i.href} className="shrink-0">
+              <Link
+                href={i.href}
+                aria-current={active ? "page" : undefined}
+                className={cn("flex h-8 items-center rounded-full px-3 text-sm font-semibold transition-colors", active ? "bg-primary-soft text-primary" : "text-muted-foreground hover:text-foreground")}
+              >
+                {i.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+/** A page's own sub-pages: the highlight glides between them like liquid. */
+function PageTabs({ item, pathname }: { item: ShellItem; pathname: string }) {
+  const t = useTranslations("shell");
+  const tabs = item.tabs ?? [];
+  // The item's own page also owns its other sub-pages (e.g. a college's page sits under Search).
+  const activeHref = activeItemHref(pathname, tabs) ?? (pathMatches(pathname, item.href) ? (tabs[0]?.href ?? null) : null);
   return (
     <div className="border-b border-border bg-background/80">
       <LiquidGroup
         as="nav"
         activeKey={activeHref}
+        aria-label={t("pageTabs", { page: item.label })}
         className="swipe-row mx-auto flex max-w-[1200px] gap-1 overflow-x-auto px-4 py-2 sm:px-6"
         indicatorClassName="rounded-full bg-primary shadow-[0_3px_0_var(--primary-edge)]"
       >
-        {items.map((i) => {
-          const Icon = ICONS[i.key] ?? Route;
+        {tabs.map((i) => {
+          const Icon = ICONS[i.key];
           const active = i.href === activeHref;
           return (
             <Link

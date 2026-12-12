@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { CreditCard, LayoutDashboard, LogOut, Settings, Shield } from "lucide-react";
+import { CreditCard, House, Library, LogOut, Settings, Shield } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,18 +33,23 @@ export function UserMenu({ name, email, isOwner }: { name: string | null; email:
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link href="/sat">
-            <LayoutDashboard aria-hidden /> {t("dashboard")}
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/billing">
-            <CreditCard aria-hidden /> {t("billing")}
+          <Link href="/home">
+            <House aria-hidden /> {t("home")}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link href="/settings">
             <Settings aria-hidden /> {t("settings")}
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/settings/billing">
+            <CreditCard aria-hidden /> {t("billing")}
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/resources">
+            <Library aria-hidden /> {t("resources")}
           </Link>
         </DropdownMenuItem>
         {isOwner && (

@@ -13,7 +13,7 @@ export async function generateMetadata() {
 }
 
 export default async function PracticePage({ searchParams }: { searchParams: Promise<{ skill?: string; section?: string }> }) {
-  const user = await requireUser("/practice");
+  const user = await requireUser("/sat/practice");
   const sp = await searchParams;
   const skillDomain = sp.skill ? domainOfSkill(sp.skill) : undefined;
   const t = await getTranslations("practice");

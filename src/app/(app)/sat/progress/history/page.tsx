@@ -34,7 +34,7 @@ function AccuracyBar({ percent }: { percent: number }) {
 
 /** Every attempt: cards on phones (no sideways scrolling), a table from tablets up. Open attempts can be resumed. */
 export default async function HistoryPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
-  const user = await requireUser("/history");
+  const user = await requireUser("/sat/progress/history");
   const t = await getTranslations("history");
   const format = await getFormatter();
   const page = z.coerce.number().int().min(1).catch(1).parse((await searchParams).page);
@@ -90,7 +90,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
           body={t("empty")}
           action={
             <Button asChild>
-              <Link href="/practice">{t("emptyCta")}</Link>
+              <Link href="/sat/practice">{t("emptyCta")}</Link>
             </Button>
           }
         />

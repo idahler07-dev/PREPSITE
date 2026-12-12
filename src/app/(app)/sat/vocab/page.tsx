@@ -12,7 +12,7 @@ export async function generateMetadata() {
 
 /** Vocabulary: a stats strip and a swipeable deck (brief §9: redesigned, not removed). */
 export default async function VocabPage() {
-  const user = await requireUser("/vocab");
+  const user = await requireUser("/sat/vocab");
   const t = await getTranslations("vocab");
   const locale = await getLocale();
   const [cards, counts] = await Promise.all([vocabSession(user.id), vocabCounts(user.id)]);

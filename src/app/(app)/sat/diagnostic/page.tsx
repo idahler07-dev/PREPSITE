@@ -13,7 +13,7 @@ export async function generateMetadata() {
 }
 
 export default async function DiagnosticPage() {
-  const user = await requireUser("/diagnostic");
+  const user = await requireUser("/sat/diagnostic");
   const t = await getTranslations("diagnostic");
   const tx = await getTranslations("taxonomy");
   const format = await getFormatter();
@@ -75,7 +75,7 @@ export default async function DiagnosticPage() {
               <Link href={`/attempts/${last.id}`}>{t("review")}</Link>
             </Button>
             <Button asChild variant="ghost">
-              <Link href="/plan">{t("plan")}</Link>
+              <Link href="/sat/plan">{t("plan")}</Link>
             </Button>
           </div>
         </section>

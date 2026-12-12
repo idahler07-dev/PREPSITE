@@ -25,7 +25,7 @@ export async function generateMetadata() {
 const TARGET_SECONDS = { RW: 71, MATH: 95 } as const;
 
 export default async function AnalyticsPage() {
-  const user = await requireUser("/analytics");
+  const user = await requireUser("/sat/progress");
   const t = await getTranslations("analytics");
   const tx = await getTranslations("taxonomy");
   const format = await getFormatter();
@@ -43,7 +43,7 @@ export default async function AnalyticsPage() {
       description={t("description")}
       actions={
         <Button asChild>
-          <Link href="/practice">
+          <Link href="/sat/practice">
             <Play aria-hidden /> {t("practice")}
           </Link>
         </Button>
@@ -61,7 +61,7 @@ export default async function AnalyticsPage() {
           body={t("empty")}
           action={
             <Button asChild>
-              <Link href="/practice">{t("emptyCta")}</Link>
+              <Link href="/sat/practice">{t("emptyCta")}</Link>
             </Button>
           }
         />

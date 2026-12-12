@@ -30,7 +30,7 @@ export const drillConfigSchema = z
     returnTo: z
       .string()
       .max(500)
-      .regex(/^\/question-bank(\?[^\s]*)?$/)
+      .regex(/^\/(?:sat\/)?question-bank(\?[^\s]*)?$/)
       .nullish(),
   })
   .transform((c) => {

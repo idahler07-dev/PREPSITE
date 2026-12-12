@@ -17,7 +17,7 @@ const CALLOUT_ICONS = [Clock, Calculator, Highlighter, XCircle, Flag, ListOrdere
 /** Landing page: one job, get a visitor into the free diagnostic. Real product, plain sections, no decoration. */
 export default async function HomePage() {
   const user = await getCurrentUser();
-  if (user) redirect("/dashboard");
+  if (user) redirect("/home");
 
   const t = await getTranslations("lp");
   const f = await getTranslations("faq");

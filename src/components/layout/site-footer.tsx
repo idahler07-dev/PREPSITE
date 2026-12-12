@@ -6,8 +6,10 @@ import { Logo } from "./logo";
 export async function SiteFooter() {
   const t = await getTranslations("footer");
   const b = await getTranslations("brand");
+  // Grouped by what a visitor wants: the product, free help, who we are, the rules.
   const cols = [
-    { title: t("product"), links: [{ href: "/#features", label: t("features") }, { href: "/pricing", label: t("pricing") }, { href: "/faq", label: t("faq") }, { href: "/resources", label: t("resources") }] },
+    { title: t("product"), links: [{ href: "/#features", label: t("features") }, { href: "/pricing", label: t("pricing") }, { href: "/sat/score-calculator", label: t("scoreCalculator") }] },
+    { title: t("resourcesTitle"), links: [{ href: "/resources", label: t("resources") }, { href: "/faq", label: t("faq") }] },
     { title: t("company"), links: [{ href: "/about", label: t("about") }, { href: "/contact", label: t("contact") }] },
     { title: t("legal"), links: [{ href: "/terms", label: t("terms") }, { href: "/privacy", label: t("privacy") }, { href: "/refunds", label: t("refunds") }] },
   ];
@@ -18,7 +20,7 @@ export async function SiteFooter() {
   ].filter((s) => s.href);
   return (
     <footer className="mt-auto border-t bg-section-tint">
-      <div className="mx-auto grid max-w-[1296px] gap-12 px-6 py-16 lg:grid-cols-[1.4fr_repeat(3,1fr)] lg:px-12 lg:py-20">
+      <div className="mx-auto grid max-w-[1296px] gap-12 px-6 py-16 lg:grid-cols-[1.4fr_repeat(4,1fr)] lg:px-12 lg:py-20">
         <div className="space-y-4">
           <Logo />
           <p className="max-w-[30ch] text-muted-foreground">{b("taglinePlain")}</p>

@@ -20,7 +20,7 @@ export async function generateMetadata() {
 }
 
 export default async function BillingPage() {
-  const user = await requireUser("/billing");
+  const user = await requireUser("/settings/billing");
   const t = await getTranslations("billing");
   const format = await getFormatter();
   const locale = await getLocale();
@@ -99,7 +99,7 @@ export default async function BillingPage() {
                   <TableCell>{t(`status.${o.status}`)}</TableCell>
                   <TableCell>
                     {(o.status === "PAID" || o.status === "REFUNDED") && (
-                      <Link href={`/billing/receipts/${o.id}`} className="underline">
+                      <Link href={`/settings/billing/receipts/${o.id}`} className="underline">
                         {t("page.receipt")}
                       </Link>
                     )}

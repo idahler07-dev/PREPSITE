@@ -30,8 +30,8 @@ export async function sendEveningReminders(now = new Date()) {
     if (!user) continue;
     const ok =
       streak >= 2
-        ? await notify(user, "streak", today, (t) => ({ subject: t("streak.subject", { count: streak }), body: t("streak.body", { count: streak }), path: "/practice", cta: t("streak.cta") }))
-        : await notify(user, "study", today, (t) => ({ subject: t("study.subject"), body: t("study.body"), path: "/plan", cta: t("study.cta") }));
+        ? await notify(user, "streak", today, (t) => ({ subject: t("streak.subject", { count: streak }), body: t("streak.body", { count: streak }), path: "/sat/practice", cta: t("streak.cta") }))
+        : await notify(user, "study", today, (t) => ({ subject: t("study.subject"), body: t("study.body"), path: "/sat/plan", cta: t("study.cta") }));
     if (ok) sent++;
   }
   await audit(null, "jobs.evening-reminders", "Job", today, { sent });
@@ -49,7 +49,7 @@ export async function announceNewTest(mockTestId: string, now = new Date()) {
   });
   let sent = 0;
   for (const u of users) {
-    if (await notify(u, "newTests", mockTestId, (t) => ({ subject: t("newTest.subject", { title: mock.title }), body: t("newTest.body", { title: mock.title }), path: "/mocks", cta: t("newTest.cta") }))) sent++;
+    if (await notify(u, "newTests", mockTestId, (t) => ({ subject: t("newTest.subject", { title: mock.title }), body: t("newTest.body", { title: mock.title }), path: "/sat/tests", cta: t("newTest.cta") }))) sent++;
   }
   return sent;
 }

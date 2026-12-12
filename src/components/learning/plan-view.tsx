@@ -27,10 +27,10 @@ const TILE: Record<PlanTask["kind"], string> = {
   rest: "from-[#8fd8b8] to-[#2fae82]",
 };
 const HREF: Record<PlanTask["kind"], (t: PlanTask) => string | null> = {
-  drill: (t) => (t.skill ? `/practice?skill=${t.skill}` : "/practice"),
-  review: () => "/review",
-  mock: () => "/mocks",
-  vocab: () => "/vocab",
+  drill: (t) => (t.skill ? `/sat/practice?skill=${t.skill}` : "/sat/practice"),
+  review: () => "/sat/review",
+  mock: () => "/sat/tests",
+  vocab: () => "/sat/vocab",
   rest: () => null,
 };
 

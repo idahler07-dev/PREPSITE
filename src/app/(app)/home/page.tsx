@@ -25,7 +25,7 @@ export async function generateMetadata() {
 
 /** Path (brief §6): the roadmap on the left, score/week/quests/weak spots on the right. */
 export default async function PathPage({ searchParams }: { searchParams: Promise<{ start?: string }> }) {
-  const user = await requireUser("/sat");
+  const user = await requireUser("/home");
   const t = await getTranslations("path");
   const tx = await getTranslations("taxonomy");
   const td = await getTranslations("dashboard");
@@ -73,10 +73,10 @@ export default async function PathPage({ searchParams }: { searchParams: Promise
           <p className="mt-2 text-muted-foreground">{t("newUser.body")}</p>
           <div className="mt-6 flex flex-col gap-3">
             <Button asChild size="lg">
-              <Link href="/mocks">{t("newUser.test")}</Link>
+              <Link href="/sat/tests">{t("newUser.test")}</Link>
             </Button>
             <ScoreEntry today={todayUtc} trigger={<Button size="lg" variant="outline">{t("newUser.have")}</Button>} />
-            <Link href="/sat?start=1" className="mt-1 text-sm font-semibold text-muted-foreground hover:text-foreground">
+            <Link href="/home?start=1" className="mt-1 text-sm font-semibold text-muted-foreground hover:text-foreground">
               {t("newUser.skip")}
             </Link>
           </div>

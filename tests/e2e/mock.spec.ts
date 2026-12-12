@@ -49,7 +49,7 @@ test("admin builds a practice test; a student takes it with the test tools and g
   const student = await browser.newPage();
   await signIn(student, uniqueEmail("mock"));
   await student.getByRole("button", { name: "Skip for now" }).click();
-  await student.goto("/mocks");
+  await student.goto("/sat/tests");
   const card = student.getByRole("listitem").filter({ hasText: "E2E Practice Test" });
   // .first(): a retry builds a second test with the same title.
   await card.getByRole("button", { name: "Start full test" }).first().click();

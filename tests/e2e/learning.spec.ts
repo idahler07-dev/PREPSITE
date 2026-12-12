@@ -6,7 +6,7 @@ test("plan, mistake notebook, vocabulary and notification settings", async ({ pa
   await page.getByRole("button", { name: "Skip for now" }).click();
 
   // Path: daily quests and the question of the day.
-  await page.goto("/sat?start=1");
+  await page.goto("/home?start=1");
   // While a route streams in, React keeps a hidden copy of the page for a moment.
   await expect(page.getByText("Daily quests", { exact: true }).filter({ visible: true })).toBeVisible();
   await page.getByRole("button", { name: "Question of the day" }).click();
@@ -19,14 +19,14 @@ test("plan, mistake notebook, vocabulary and notification settings", async ({ pa
   await page.getByRole("button", { name: "Check", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: /Nice one|Not quite/ })).toBeVisible();
 
-  await page.goto("/plan");
+  await page.goto("/sat/plan");
   await expect(page.getByRole("heading", { name: "Study plan" })).toBeVisible();
   await expect(page.getByText("Vocabulary cards").first()).toBeVisible();
 
-  await page.goto("/review");
+  await page.goto("/sat/review");
   await expect(page.getByRole("heading", { name: "Mistake notebook" })).toBeVisible();
 
-  await page.goto("/vocab");
+  await page.goto("/sat/vocab");
   await page.getByRole("button", { name: "Show meaning" }).click();
   await page.getByRole("button", { name: "Good" }).click();
   await expect(page.getByRole("list", { name: /Card 2 of/ })).toBeVisible();
@@ -42,7 +42,7 @@ test("plan, mistake notebook, vocabulary and notification settings", async ({ pa
 test("a student who already took a practice test enters the score with the rulers", async ({ page }) => {
   await signIn(page, uniqueEmail("score"));
   await page.getByRole("button", { name: "Skip for now" }).click();
-  await page.goto("/sat");
+  await page.goto("/home");
   await page.getByRole("button", { name: "I have a score" }).click();
 
   const math = page.getByRole("slider", { name: "Math" });

@@ -17,7 +17,7 @@ export async function generateMetadata() {
 }
 
 export default async function ReviewPage() {
-  const user = await requireUser("/review");
+  const user = await requireUser("/sat/review");
   const t = await getTranslations("review");
   const tx = await getTranslations("taxonomy");
   const format = await getFormatter();
@@ -133,7 +133,7 @@ export default async function ReviewPage() {
                   variant="secondary"
                   className="mt-auto self-start"
                 >
-                  <Link href={`/practice?skill=${encodeURIComponent(p.skill)}`}>
+                  <Link href={`/sat/practice?skill=${encodeURIComponent(p.skill)}`}>
                     {t("patterns.drill")}
                   </Link>
                 </Button>
@@ -156,7 +156,7 @@ export default async function ReviewPage() {
             body={t("empty")}
             action={
               <Button asChild>
-                <Link href="/practice">{t("emptyCta")}</Link>
+                <Link href="/sat/practice">{t("emptyCta")}</Link>
               </Button>
             }
           />
