@@ -8,8 +8,9 @@
  * (Source.withdrawnAt) hides every question from it. Safe to re-run: questions
  * are matched by their code ("CB-<section>-<College Board id>") and skipped if present.
  *
- * Only questions with complete text are in the data file (text choices, answer
- * key, explanation). Image-only questions are not included yet.
+ * Two data files: college-board-questions.jsonl (text read from the PDF) and
+ * college-board-math-image-questions.jsonl (math read from page images by an AI
+ * model; flagged AI_UNREVIEWED so a person checks each one before publishing).
  */
 import { readFileSync } from "node:fs";
 import { scriptClient } from "../db";
@@ -35,8 +36,8 @@ interface Row {
   correct: string | null;
   explanation: string;
   wrong: Partial<Record<"A" | "B" | "C" | "D", string>>;
-  needs_image?: boolean;
-  images?: string[];
+  ai_transcribed?: boolean;
+  unreadable?: boolean;
 }
 
 async function main() {
@@ -71,6 +72,9 @@ async function main() {
     }
     const flags: string[] = [];
     if (r.correct === null) flags.push("MISSING_ANSWER");
+    // Math questions read from page images by an AI model must be checked by a person before publishing.
+    if (r.ai_transcribed) flags.push("AI_UNREVIEWED");
+    if (r.unreadable) flags.push("MISSING_FIGURE");
     const choices = r.type === "MCQ" ? r.choices : undefined;
     await db.$transaction(async (tx) => {
       const q = await tx.question.create({

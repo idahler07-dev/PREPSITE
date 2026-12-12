@@ -26,7 +26,8 @@
     "check:contrast": "tsx scripts/check-contrast.ts",
     "brand": "tsx --tsconfig tsconfig.scripts.json scripts/make-brand.ts",
     "official:import": "tsx scripts/import-official.ts",
-    "cb:import": "tsx scripts/cb/import-question-bank.ts scripts/cb/data/college-board-questions.jsonl"
+    "cb:import": "tsx scripts/cb/import-question-bank.ts scripts/cb/data/college-board-questions.jsonl",
+    "cb:import-math": "tsx scripts/cb/import-question-bank.ts scripts/cb/data/college-board-math-image-questions.jsonl"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.3.0",
