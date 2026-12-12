@@ -81,7 +81,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ sl
           <ul className="text-sm">
             {entry.college.rounds.map((r) => (
               <li key={r.id} className={entry.round === r.kind ? "font-semibold" : ""}>
-                {a(`rounds.${r.kind}`)} ({r.cycleYear}): {r.deadline ? format.dateTime(r.deadline, { dateStyle: "medium", timeZone: "UTC" }) : t("rolling")}
+                {t("roundLine", { round: a(`rounds.${r.kind}`), year: r.cycleYear, date: r.deadline ? format.dateTime(r.deadline, { dateStyle: "medium", timeZone: "UTC" }) : t("rolling") })}
                 {entry.round === r.kind ? ` · ${t("yourRound")}` : ""}
               </li>
             ))}

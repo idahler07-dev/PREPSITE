@@ -3224,7 +3224,8 @@
         "stateOf": "Progress with {name}",
         "remove": "Remove {name}",
         "askedOn": "asked {date}"
-      }
+      },
+      "roundLine": "{round} ({year}): {date}"
     },
     "reviews": {
       "title": "Essay reviews",

@@ -25,8 +25,14 @@ test("student pages", async ({ page }) => {
   await check(page, page.url().replace(/^https?:\/\/[^/]+/, ""));
 });
 
+test("admissions pages", async ({ page }) => {
+  await signIn(page, uniqueEmail("a11y-adm"));
+  await page.getByRole("button", { name: "Skip for now" }).click();
+  for (const url of ["/colleges", "/colleges/sample-northfield-university", "/colleges/list", "/deadlines", "/essays", "/aid", "/applications", "/counselor", "/diagnostic", "/question-bank/official"]) await check(page, url);
+});
+
 test("admin pages", async ({ page }) => {
   await signIn(page, "owner@e2e.test");
   if (page.url().includes("onboarding")) await page.getByRole("button", { name: "Skip for now" }).click();
-  for (const url of ["/manage", "/manage/questions", "/manage/review", "/manage/import", "/manage/mocks", "/manage/orders", "/manage/analytics", "/manage/vocab"]) await check(page, url);
+  for (const url of ["/manage", "/manage/questions", "/manage/review", "/manage/import", "/manage/mocks", "/manage/orders", "/manage/analytics", "/manage/vocab", "/manage/colleges", "/manage/college-reports"]) await check(page, url);
 });
