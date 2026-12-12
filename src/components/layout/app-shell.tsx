@@ -22,6 +22,14 @@ import {
   Shield,
   User,
   Zap,
+  GraduationCap,
+  FileText,
+  CalendarClock,
+  Wallet,
+  ListTodo,
+  MessagesSquare,
+  Inbox,
+  Gauge,
   type LucideIcon,
 } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -50,6 +58,15 @@ const ICONS: Record<string, LucideIcon> = {
   billing: CreditCard,
   settings: Settings,
   admin: Shield,
+  colleges: GraduationCap,
+  list: ListChecks,
+  essays: FileText,
+  deadlines: CalendarClock,
+  aid: Wallet,
+  applications: ListTodo,
+  counselor: MessagesSquare,
+  reviews: Inbox,
+  diagnostic: Gauge,
 };
 
 export interface ShellItem {
