@@ -51,13 +51,14 @@ test("admin builds a practice test; a student takes it with the test tools and g
   await student.getByRole("button", { name: "Skip for now" }).click();
   await student.goto("/mocks");
   const card = student.getByRole("listitem").filter({ hasText: "E2E Practice Test" });
-  await card.getByRole("button", { name: "Start full test" }).click();
+  // .first(): a retry builds a second test with the same title.
+  await card.getByRole("button", { name: "Start full test" }).first().click();
   await expect(student).toHaveURL(/\/test\//);
   await expect(student.getByRole("heading", { name: "Reading and Writing: Module 1" })).toBeVisible();
 
   // Highlight part of the passage and add a note; both survive a reload.
   await student.getByRole("button", { name: "Highlight" }).click();
-  const passage = student.locator(".passage");
+  const passage = student.locator(".passage").filter({ hasText: "Mock passage" });
   const firstWords = await passage.evaluate((el) => {
     const text = el.querySelector("p")!.firstChild!;
     const r = document.createRange();

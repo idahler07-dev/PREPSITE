@@ -41,7 +41,7 @@ const emailProvider: EmailConfig = {
     return email;
   },
   async sendVerificationRequest({ identifier, url, token }) {
-    const limit = await rateLimit(`magic-link:email:${identifier}`, 5, 3600);
+    const limit = await rateLimit(`magic-link:email:${identifier}`, env().MAGIC_LINKS_PER_EMAIL_HOUR, 3600);
     if (!limit.ok) throw new Error("Too many sign-in emails. Try again later.");
     await sendMail(await magicLinkEmail(identifier, url, token, "en"));
   },

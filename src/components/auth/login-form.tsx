@@ -3,8 +3,6 @@
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, ExternalLink, Loader2, Mail } from "lucide-react";
-import CodeSlots from "@/components/fx/CodeSlots";
-import { useMediaQuery } from "@/lib/use-media-query";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { requestMagicLink, signInWithGoogle, verifyEmailCode, type CodeState, type LoginState } from "@/server/actions/login";
@@ -159,7 +157,6 @@ function CodeStep({
   const [wait, setWait] = useState(RESEND_AFTER_SEC);
   const [resent, setResent] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
-  const wide = useMediaQuery("(min-width: 640px)");
   const busy = verifying || !!state.redirectTo;
   const mailApp = MAIL_APPS.find((m) => m.domains.includes(email.split("@")[1] ?? ""));
 
@@ -215,22 +212,20 @@ function CodeStep({
         <input type="hidden" name="code" value={code} />
         <p className="text-sm font-medium">{t("codeLabel")}</p>
         <div className="flex justify-center py-1">
-          <CodeSlots
-            length={6}
+          <input
             value={code}
-            onChange={onChange}
-            status={state.redirectTo ? "success" : state.error && !code ? "error" : "idle"}
+            onChange={(e) => onChange(e.target.value)}
             disabled={busy}
             autoFocus
-            ariaLabel={t("codeLabel")}
-            slotSize={wide ? 48 : 40}
-            gap={wide ? 8 : 6}
-            radius={12}
-            slotColor="var(--surface-2)"
-            inkColor="var(--foreground)"
-            accentColor="var(--primary)"
-            digitColor="var(--primary-foreground)"
-            dangerColor="var(--danger)"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            pattern="\d{6}"
+            maxLength={6}
+            aria-label={t("codeLabel")}
+            aria-invalid={!!state.error && !code}
+            aria-describedby={error ? "code-error" : undefined}
+            placeholder="000000"
+            className="h-14 w-full max-w-[16rem] rounded-xl border border-input bg-surface px-4 text-center font-mono text-2xl tracking-[0.5em] tabular-nums outline-none transition-colors placeholder:text-muted-foreground/40 focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20 aria-invalid:border-destructive disabled:opacity-60"
           />
         </div>
         {error && (

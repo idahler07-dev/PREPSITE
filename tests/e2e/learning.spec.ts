@@ -16,8 +16,8 @@ test("plan, mistake notebook, vocabulary and notification settings", async ({ pa
   await expect(page.getByRole("radio").first().or(typed).first()).toBeVisible();
   if (await typed.isVisible()) await typed.fill("0");
   else await page.getByRole("radio").first().check({ force: true });
-  await page.getByRole("button", { name: "Check answer" }).click();
-  await expect(page.getByRole("status").filter({ hasText: /Correct|Incorrect/ })).toBeVisible();
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: /Nice one|Not quite/ })).toBeVisible();
 
   await page.goto("/plan");
   await expect(page.getByRole("heading", { name: "Study plan" })).toBeVisible();
@@ -29,7 +29,7 @@ test("plan, mistake notebook, vocabulary and notification settings", async ({ pa
   await page.goto("/vocab");
   await page.getByRole("button", { name: "Show meaning" }).click();
   await page.getByRole("button", { name: "Good" }).click();
-  await expect(page.getByText(/Card 2 of/)).toBeVisible();
+  await expect(page.getByRole("list", { name: /Card 2 of/ })).toBeVisible();
 
   await page.goto("/settings");
   const box = page.getByRole("switch", { name: "Study reminders — Email" });
@@ -56,6 +56,6 @@ test("a student who already took a practice test enters the score with the ruler
   await expect(rw).toHaveAttribute("aria-valuenow", "590");
 
   await page.getByRole("button", { name: "Save score" }).click();
-  await expect(page.getByText("Practice test,").filter({ visible: true })).toBeVisible();
-  await expect(page.getByText("Reading and Writing 590 · Math 630").filter({ visible: true })).toBeVisible();
+  // The saved score becomes the estimate in the top bar (590 + 630).
+  await expect(page.getByRole("listitem", { name: "Estimated score 1220" })).toBeVisible();
 });

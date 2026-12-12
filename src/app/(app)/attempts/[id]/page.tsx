@@ -7,7 +7,6 @@ import { getResults } from "@/server/attempts/service";
 import { HttpError } from "@/server/http";
 import { Container, PageHeader } from "@/components/layout/page-header";
 import { Odometer } from "@/components/motion/odometer";
-import { Celebration } from "@/components/mascot/celebrate";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ResultQuestion } from "@/components/practice/result-question";
@@ -53,8 +52,6 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
     const base = tt("moduleTitle", { section: tx(`sections.${m.section}`), module: m.moduleNumber ?? 1 });
     return m.moduleNumber === 2 && (m.variant === "easier" || m.variant === "harder") ? `${base} · ${t(`variant.${m.variant}`)}` : base;
   };
-  // Celebrate only right after finishing, not when coming back to old results.
-  const justFinished = !!r.completedAt && Date.now() - r.completedAt.getTime() < 10 * 60_000;
   const dur = (ms: number) => formatDuration(ms, (min, sec) => (min ? c("durationMinSec", { min, sec }) : c("secondsShort", { count: sec })));
 
   return (
@@ -88,7 +85,6 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
             <p className="text-sm text-muted-foreground">{t("estimate.disclaimer")}</p>
           </CardHeader>
           <CardContent className="grid items-center gap-6 sm:grid-cols-3">
-            {justFinished && <Celebration className="sm:col-span-3" />}
             {r.scores.total && (
               <div>
                 <p className="text-sm text-muted-foreground">{t("estimate.total")}</p>

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { NOTIFICATION_CHANNELS, NOTIFICATION_KINDS, type NotificationPrefs } from "@/config/notifications";
 import { saveNotificationPrefs } from "@/server/actions/preferences";
-import BellToggle from "@/components/fx/BellToggle";
+import { Bell } from "lucide-react";
 import { ToggleSwitch } from "@/components/ui/toggle-switch";
 
 export function NotificationSettings({ initial, hasEmail, hasTelegram }: { initial: NotificationPrefs; hasEmail: boolean; hasTelegram: boolean }) {
@@ -32,23 +32,18 @@ export function NotificationSettings({ initial, hasEmail, hasTelegram }: { initi
 
   return (
     <div className="space-y-3">
-      <BellToggle
-        offLabel={t("bellOff")}
-        onLabel={t("bellOn")}
-        pressed={channels.length > 0 && channels.every((ch) => prefs[ch].study)}
-        onChange={(on) => void setStudy(on)}
-        disabled={channels.length === 0}
-        badge={false}
-        waves={false}
-        size="sm"
-        radius={14}
-        ringDuration={480}
-        crossfadeMs={160}
-        color="var(--foreground)"
-        background="var(--surface-2)"
-        onColor="var(--primary-foreground)"
-        onBackground="var(--primary)"
-      />
+      <label className="flex items-center justify-between gap-3 rounded-xl border bg-surface px-4 py-3">
+        <span className="flex items-center gap-2 text-sm font-medium">
+          <Bell className="size-4 text-muted-foreground" aria-hidden />
+          {channels.length > 0 && channels.every((ch) => prefs[ch].study) ? t("bellOn") : t("bellOff")}
+        </span>
+        <ToggleSwitch
+          checked={channels.length > 0 && channels.every((ch) => prefs[ch].study)}
+          onChange={(on) => void setStudy(on)}
+          disabled={channels.length === 0}
+          label={t("bellOn")}
+        />
+      </label>
       <table className="w-full text-sm">
         <caption className="sr-only">{t("title")}</caption>
         <thead>

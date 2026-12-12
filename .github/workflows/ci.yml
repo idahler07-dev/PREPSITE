@@ -53,6 +53,9 @@ jobs:
         env:
           CI: "true"
           E2E_SKIP_BUILD: "1"
+      - name: Print what each failed test saw
+        if: failure()
+        run: find test-results -name error-context.md -print -exec cat {} \; || true
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

@@ -14,7 +14,7 @@ import { practiceFromBank } from "@/server/actions/bank";
 import { openTest } from "@/lib/open-test";
 import { DOMAINS } from "@/lib/taxonomy";
 import { cn } from "@/lib/utils";
-import RubberSegment from "@/components/fx/RubberSegment";
+import { Segmented } from "@/components/ui/segmented";
 import type { BankFilters, BankRow } from "@/server/bank/query";
 
 const SECTIONS = ["RW", "MATH"] as const;
@@ -191,18 +191,11 @@ export function BankView({ filters, page, counts, progress }: Props) {
   return (
     <div className="space-y-6">
       {/* Section tabs */}
-      <RubberSegment
-        items={SECTIONS.map((s) => t(`sections.${s}`))}
-        value={t(`sections.${filters.section}`)}
-        onChange={(_, i) => setParams({ section: SECTIONS[i]!, domain: undefined, skill: undefined })}
+      <Segmented
+        items={SECTIONS.map((s) => ({ value: s, label: t(`sections.${s}`) }))}
+        value={filters.section}
+        onChange={(v) => setParams({ section: v, domain: undefined, skill: undefined })}
         aria-label={t("title")}
-        trackColor="var(--surface-2)"
-        thumbColor="var(--primary)"
-        textColor="var(--foreground)"
-        activeTextColor="var(--primary-foreground)"
-        radius={14}
-        speed={1.4}
-        stretch={60}
       />
 
       {/* Per-domain progress */}

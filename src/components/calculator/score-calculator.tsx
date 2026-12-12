@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { LiquidGroup } from "@/components/motion/liquid-group";
 import { useTranslations } from "next-intl";
@@ -8,7 +8,6 @@ import { ArrowRight, Minus, Plus, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { Owl, type OwlPose } from "@/components/mascot/owl";
 import { Odometer } from "@/components/motion/odometer";
 import { MODULE_SIZE, clampRaw, likelyRoute, planFor, totalScore, type Route, type SectionInput } from "@/lib/scoreEstimate";
 import type { SectionKey } from "@/lib/taxonomy";
@@ -27,15 +26,7 @@ export function ScoreCalculator({ ctaHref }: { ctaHref: string }) {
   const [rw, setRw] = useState<SectionInput>({ m1: 20, m2: 18, route: "harder" });
   const [math, setMath] = useState<SectionInput>({ m1: 16, m2: 14, route: "harder" });
   const [target, setTarget] = useState(1400);
-  const [sliding, setSliding] = useState(false);
-  const idle = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  function touch() {
-    setSliding(true);
-    clearTimeout(idle.current);
-    idle.current = setTimeout(() => setSliding(false), 650);
-  }
-  useEffect(() => () => clearTimeout(idle.current), []);
 
   const est = useMemo(() => totalScore(rw, math), [rw, math]);
   const plan = useMemo(() => planFor(target), [target]);
@@ -43,10 +34,8 @@ export function ScoreCalculator({ ctaHref }: { ctaHref: string }) {
   const shownRw = mode === "estimate" ? est.rw : (plan?.rw.score ?? 200);
   const shownMath = mode === "estimate" ? est.math : (plan?.math.score ?? 200);
   const reached = mode === "estimate" && est.total >= target;
-  const pose: OwlPose = sliding ? "thinking" : reached ? "correct" : "happy";
 
   function update(section: SectionKey, patch: Partial<SectionInput>) {
-    touch();
     const set = section === "RW" ? setRw : setMath;
     set((prev) => {
       const next = { ...prev, ...patch };
@@ -97,7 +86,6 @@ export function ScoreCalculator({ ctaHref }: { ctaHref: string }) {
                 step={10}
                 value={target}
                 onChange={(e) => {
-                  touch();
                   setTarget(+e.target.value);
                 }}
                 className="range mt-4"
@@ -131,9 +119,6 @@ export function ScoreCalculator({ ctaHref }: { ctaHref: string }) {
       {/* Result */}
       <div className="rounded-3xl border border-border bg-surface p-5 shadow-[0_24px_50px_-30px_rgb(15_23_42/0.3)] sm:p-6 lg:sticky lg:top-24 dark:shadow-none">
         <div className="relative">
-          <div className="absolute -top-4 -right-2 w-[64px] sm:w-[72px]">
-            <Owl pose={pose} className="w-full" />
-          </div>
           <Gauge value={shownTotal} />
           <div className="-mt-16 text-center sm:-mt-[4.5rem]" aria-live="polite">
             <Odometer value={shownTotal} className="font-display text-5xl font-extrabold tracking-tight sm:text-6xl" />
@@ -341,10 +326,6 @@ function ShareButton({ total, rw, math }: { total: number; rw: number; math: num
     ctx.font = `500 34px ${display}`;
     ctx.fillText(t("shareFooter"), W / 2, 980);
     ctx.globalAlpha = 1;
-    const owl = new Image();
-    owl.src = "/mascot/owl-correct.svg";
-    await owl.decode().catch(() => {});
-    if (owl.complete && owl.naturalWidth) ctx.drawImage(owl, 70, 60, 180, 150);
     const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/png"));
     if (!blob) return;
     const file = new File([blob], `sat-score-${total}.png`, { type: "image/png" });

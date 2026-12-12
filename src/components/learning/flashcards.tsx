@@ -8,7 +8,6 @@ import { RotateCw } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { gradeVocabCard } from "@/server/actions/learning";
 import { Button } from "@/components/ui/button";
-import { Owl } from "@/components/mascot/owl";
 import { playSfx } from "@/lib/sfx";
 import { cn } from "@/lib/utils";
 
@@ -105,7 +104,6 @@ export function Flashcards({ cards }: { cards: Card[] }) {
   if (!card)
     return (
       <m.div role="status" className="flex flex-col items-center gap-4 rounded-[32px] border border-border bg-surface px-6 py-12 text-center shadow-sm" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
-        <Owl pose={cards.length ? "correct" : "happy"} className="w-28" />
         <p className="font-display text-2xl font-extrabold">{cards.length ? t("doneTitle") : t("nothingDue")}</p>
         {cards.length > 0 && <p className="text-muted-foreground">{t("reviewed", { count: cards.length })}</p>}
         <Button asChild variant="outline">
@@ -201,13 +199,13 @@ function TopCard({ card, shown, onFlip, onGrade, exit, reduce }: { card: Card; s
       <m.div
         role="button"
         tabIndex={0}
-        aria-label={t("flip")}
         aria-pressed={shown}
         onClick={onFlip}
         className="relative size-full outline-none [transform-style:preserve-3d] focus-visible:ring-4 focus-visible:ring-ring/40 rounded-[28px]"
         animate={{ rotateY: shown ? 180 : 0 }}
         transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 24 }}
       >
+        <span className="sr-only">{t("flip")}</span>
         {/* Front: the word in context */}
         <div className={face}>
           <div className="flex flex-wrap items-baseline gap-2.5">

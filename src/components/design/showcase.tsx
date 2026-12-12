@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Mascot, MASCOT_POSES } from "@/components/mascot/mascot";
 import { Odometer } from "@/components/motion/odometer";
 import { SpringBar } from "@/components/motion/progress";
 import { SpotlightCard } from "@/components/motion/interactive-card";
@@ -157,16 +156,6 @@ export function Showcase() {
             {checked ? "Reset" : "Check"}
           </Button>
         </div>
-      </Block>
-      <Block title={H.mascot}>
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {MASCOT_POSES.map((p) => (
-            <li key={p} className="flex flex-col items-center gap-2 rounded-[14px] border bg-surface p-4">
-              <Mascot pose={p} className="w-24" hoverReact />
-              <code className="font-mono text-label">{p}</code>
-            </li>
-          ))}
-        </ul>
       </Block>
       <Block title={H.empty}>
         <EmptyStateDemo />
