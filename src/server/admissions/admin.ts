@@ -88,3 +88,85 @@ export async function collegeReports() {
 export async function closeCollegeReport(id: string, status: "FIXED" | "DISMISSED") {
   await db.collegeReport.update({ where: { id }, data: { status } });
 }
+
+// ─── Editing by hand (owner) ─────────────────────────────────────────────────
+
+export interface CollegeFactsInput {
+  name?: string;
+  city?: string | null;
+  state?: string | null;
+  control?: "PUBLIC" | "PRIVATE_NONPROFIT" | "PRIVATE_FORPROFIT" | null;
+  undergradSize?: number | null;
+  acceptanceRate?: number | null;
+  sat25?: number | null;
+  sat75?: number | null;
+  testPolicy?: "REQUIRED" | "OPTIONAL" | "BLIND" | "UNKNOWN";
+  intlAid?: "NEED_BLIND" | "NEED_AWARE" | "LIMITED" | "NONE" | "UNKNOWN";
+  costOfAttendance?: number | null;
+  tuitionOutOfState?: number | null;
+  majors?: string[];
+  website?: string | null;
+  timeZone?: string;
+  aidNote?: string | null;
+  cssProfile?: boolean;
+  published?: boolean;
+  markChecked?: boolean;
+}
+
+export async function createCollegeByHand(name: string, state: string | null) {
+  const base = slugify(name);
+  if (!base) throw new HttpError(400, "VALIDATION");
+  const taken = await db.college.findUnique({ where: { slug: base }, select: { id: true } });
+  const slug = taken ? `${base}-${Date.now().toString(36)}` : base;
+  return db.college.create({ data: { name, slug, state, timeZone: zoneForState(state) } });
+}
+
+export async function updateCollegeFacts(id: string, input: CollegeFactsInput) {
+  const { markChecked, ...facts } = input;
+  return db.college.update({ where: { id }, data: { ...facts, ...(markChecked ? { checkedAt: new Date() } : {}) } });
+}
+
+export async function deleteCollege(id: string) {
+  await db.college.delete({ where: { id } });
+}
+
+export async function saveRound(
+  collegeId: string,
+  input: { kind: "EARLY_DECISION" | "EARLY_DECISION_2" | "EARLY_ACTION" | "RESTRICTIVE_EARLY_ACTION" | "REGULAR" | "ROLLING"; cycleYear: number; deadline: string | null; aidDeadline: string | null; decisionBy: string | null; sourceUrl: string | null },
+) {
+  const d = (s: string | null) => (s ? new Date(s + "T00:00:00Z") : null);
+  const data = { deadline: d(input.deadline), aidDeadline: d(input.aidDeadline), decisionBy: d(input.decisionBy), sourceUrl: input.sourceUrl, verifiedAt: new Date() };
+  return db.collegeRound.upsert({
+    where: { collegeId_kind_cycleYear: { collegeId, kind: input.kind, cycleYear: input.cycleYear } },
+    create: { collegeId, kind: input.kind, cycleYear: input.cycleYear, ...data },
+    update: data,
+  });
+}
+
+export async function deleteRound(id: string) {
+  await db.collegeRound.delete({ where: { id } });
+}
+
+export async function addPrompt(collegeId: string, input: { cycleYear: number; prompt: string; wordLimit: number | null; required: boolean }) {
+  return db.collegePrompt.create({ data: { collegeId, ...input } });
+}
+
+export async function deletePrompt(id: string) {
+  await db.collegePrompt.delete({ where: { id } });
+}
+
+/** Replace the college's requirements with this set. */
+export async function setRequirements(collegeId: string, items: { kind: string; required: boolean; detail: string | null }[]) {
+  await db.$transaction([
+    db.collegeRequirement.deleteMany({ where: { collegeId } }),
+    db.collegeRequirement.createMany({ data: items.map((i) => ({ collegeId, ...i })) }),
+  ]);
+}
+
+export async function addSource(collegeId: string, field: string, url: string) {
+  return db.collegeSource.create({ data: { collegeId, field, url } });
+}
+
+export async function deleteSource(id: string) {
+  await db.collegeSource.delete({ where: { id } });
+}

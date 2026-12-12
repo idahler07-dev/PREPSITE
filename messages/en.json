@@ -1095,7 +1095,9 @@
       "orders": "Orders",
       "promos": "Promo codes",
       "vocab": "Vocabulary",
-      "analytics": "Analytics"
+      "analytics": "Analytics",
+      "colleges": "Colleges",
+      "collegeReports": "College reports"
     },
     "overview": {
       "title": "Overview",
@@ -2640,7 +2642,10 @@
       "AI_OFF": "The AI counselor isn't switched on yet.",
       "SCORECARD_RATE_LIMIT": "College Scorecard is rate limiting this key. Add a free api.data.gov key or try later.",
       "SCORECARD_ERROR": "College Scorecard didn't answer. Try again later.",
-      "INTERNAL": "Something went wrong. Please try again."
+      "INTERNAL": "Something went wrong. Please try again.",
+      "TITLE": "Give it a title first.",
+      "NOT_FOUND": "We couldn't find that. It may have been removed.",
+      "CANNOT_CANCEL": "This request can't be cancelled now."
     },
     "fit": {
       "REACH": "Reach",
@@ -3237,6 +3242,118 @@
       "done": "Done",
       "off": "The AI counselor isn't switched on yet.",
       "disclaimer": "The counselor can be wrong. Check deadlines and aid rules on each college's own site. It won't write your essays."
+    },
+    "manage": {
+      "title": "Colleges",
+      "description": "Import colleges from College Scorecard, add the dates and prompts each school posts, and keep every fact sourced.",
+      "search": "Search colleges",
+      "searchButton": "Search",
+      "count": "{n, plural, one {# college} other {# colleges}}",
+      "stale": "Needs a fresh check",
+      "staleBody": "These colleges have facts older than a year or have never been checked.",
+      "noneStale": "Every college was checked within the last year.",
+      "empty": "No colleges yet. Import some to start.",
+      "published": "Published",
+      "draft": "Hidden",
+      "checked": "Checked {date}",
+      "neverChecked": "Never checked",
+      "rounds": {
+        "heading": "Rounds and deadlines",
+        "kind": "Round",
+        "cycleYear": "Entering year",
+        "deadline": "Deadline",
+        "aidDeadline": "Aid deadline",
+        "decisionBy": "Decision by",
+        "sourceUrl": "Source page",
+        "hint": "Leave the deadline empty for rolling admission. Saving the same round and year replaces it.",
+        "save": "Save round",
+        "saved": "Round saved.",
+        "none": "No rounds yet.",
+        "delete": "Delete this round",
+        "verified": "Verified {date}"
+      },
+      "edit": "Edit",
+      "back": "All colleges",
+      "import": {
+        "label": "College names, one per line",
+        "placeholder": "Harvard University\nUniversity of Michigan",
+        "submit": "Import from College Scorecard",
+        "working": "Importing…",
+        "starter": "Import the starter list",
+        "hint": "Needs SCORECARD_API_KEY on the server. Imported colleges show to students right away; you can hide one from its page.",
+        "imported": "{n, plural, one {Imported # college} other {Imported # colleges}}.",
+        "missed": "Not found: {names}"
+      },
+      "byHand": {
+        "name": "College name",
+        "state": "State",
+        "submit": "Add by hand"
+      },
+      "facts": {
+        "heading": "Facts",
+        "name": "Name",
+        "city": "City",
+        "state": "State",
+        "control": "Type",
+        "undergradSize": "Undergraduates",
+        "acceptanceRate": "Acceptance rate (%)",
+        "sat25": "SAT 25th percentile",
+        "sat75": "SAT 75th percentile",
+        "testPolicy": "Test policy",
+        "intlAid": "Aid for international students",
+        "costOfAttendance": "Cost of attendance (USD)",
+        "tuitionOutOfState": "Out-of-state tuition (USD)",
+        "website": "Website",
+        "timeZone": "Time zone",
+        "majors": "Majors, comma separated",
+        "aidNote": "Aid note",
+        "cssProfile": "Needs the CSS Profile",
+        "published": "Show to students",
+        "markChecked": "I checked these facts today",
+        "save": "Save facts",
+        "saved": "Facts saved.",
+        "delete": "Delete college",
+        "deleteConfirm": "Delete this college and everything students saved about it?"
+      },
+      "prompts": {
+        "heading": "Essay prompts",
+        "prompt": "Prompt",
+        "cycleYear": "Entering year",
+        "wordLimit": "Word limit",
+        "required": "Required",
+        "add": "Add prompt",
+        "none": "No prompts yet.",
+        "delete": "Delete this prompt",
+        "words": "{n} words"
+      },
+      "requirements": {
+        "heading": "What to send",
+        "required": "Required",
+        "detail": "Detail (optional)",
+        "detailFor": "Detail for {kind}",
+        "save": "Save requirements",
+        "saved": "Requirements saved."
+      },
+      "sources": {
+        "heading": "Sources",
+        "field": "Covers",
+        "url": "Page address",
+        "add": "Add source",
+        "none": "No sources yet.",
+        "delete": "Delete this source",
+        "retrieved": "Read {date}"
+      },
+      "reports": {
+        "title": "College reports",
+        "description": "Students flag facts that look wrong. Fix the college, then mark the report.",
+        "empty": "No open reports.",
+        "fixed": "Mark fixed",
+        "dismiss": "Dismiss",
+        "open": "Open college",
+        "by": "From {name}"
+      },
+      "roundCount": "{n, plural, one {# round} other {# rounds}}",
+      "viewPublic": "Open the student page"
     }
   }
 }
