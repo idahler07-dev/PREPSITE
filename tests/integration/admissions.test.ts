@@ -162,3 +162,34 @@ describe("parent report, deletion and the importer", () => {
     expect((await admin.staleColleges()).noRounds).toHaveLength(1);
   });
 });
+
+describe("owner college editing", () => {
+  it("adds by hand, saves a round twice as one, replaces requirements, and marks facts checked", async () => {
+    const c = await admin.createCollegeByHand("Hand Added College", "CA");
+    expect(c.slug).toBe("hand-added-college");
+    expect(c.timeZone).toBe("America/Los_Angeles");
+    const again = await admin.createCollegeByHand("Hand Added College", null);
+    expect(again.slug).not.toBe(c.slug);
+
+    const round = { kind: "REGULAR" as const, cycleYear: 2027, deadline: "2027-01-05", aidDeadline: null, decisionBy: null, sourceUrl: "https://example.edu/apply" };
+    await admin.saveRound(c.id, round);
+    await admin.saveRound(c.id, { ...round, deadline: "2027-01-10" });
+    const rounds = await db.collegeRound.findMany({ where: { collegeId: c.id } });
+    expect(rounds).toHaveLength(1);
+    expect(rounds[0]!.deadline?.toISOString().slice(0, 10)).toBe("2027-01-10");
+    expect(rounds[0]!.verifiedAt).not.toBeNull();
+
+    await admin.setRequirements(c.id, [{ kind: "COMMON_APP", required: true, detail: null }, { kind: "INTERVIEW", required: false, detail: "Optional" }]);
+    await admin.setRequirements(c.id, [{ kind: "TRANSCRIPT", required: true, detail: null }]);
+    expect((await db.collegeRequirement.findMany({ where: { collegeId: c.id } })).map((r) => r.kind)).toEqual(["TRANSCRIPT"]);
+
+    expect(c.checkedAt).toBeNull();
+    const updated = await admin.updateCollegeFacts(c.id, { sat25: 1300, sat75: 1450, markChecked: true });
+    expect(updated.sat25).toBe(1300);
+    expect(updated.checkedAt).not.toBeNull();
+    const stale = await admin.staleColleges(new Date(), 2027);
+    expect(stale.old.map((s) => s.id)).toContain(again.id);
+    expect(stale.old.map((s) => s.id)).not.toContain(c.id);
+    expect(stale.noRounds.map((s) => s.id)).toContain(again.id);
+  });
+});
