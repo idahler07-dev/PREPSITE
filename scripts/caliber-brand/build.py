@@ -1,6 +1,6 @@
 """Build the Caliber brand assets (palette, logo, tutor) for the site.
    python3 scripts/caliber-brand/build.py      -> writes TS art + SVGs + png list
-   node scripts/caliber-brand/render-png.cjs   -> renders the PNG sizes (needs Playwright + Chromium)
+   node scripts/caliber-brand/render-png.mjs   -> renders the PNG sizes (needs Playwright + Chromium)
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))

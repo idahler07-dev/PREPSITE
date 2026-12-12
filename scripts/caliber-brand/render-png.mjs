@@ -1,5 +1,8 @@
 // Renders public/brand/caliber/*.svg to the PNG sizes in png-jobs.json (transparent background).
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+import { chromium } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+const __dirname = import.meta.dirname;
 const dir = path.join(__dirname, '..', '..', 'public', 'brand', 'caliber');
 const jobs = JSON.parse(fs.readFileSync(path.join(__dirname, 'png-jobs.json'), 'utf8'));
 (async () => {

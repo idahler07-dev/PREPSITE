@@ -6,7 +6,7 @@ Source for the Caliber palette, logo and glass tutor mascot (approved v5, Dec 12
 - `logo.py`: cap-on-C mark and outlined wordmark paths
 - `ink5.py`: the approved tutor art (glass ball, ink eyes, eyes-to-C loop); `tart.py` wraps it for reuse
 - `build.py`: writes `public/brand/caliber/*.svg`, `src/components/brand/caliber-art.ts`, `src/lib/caliber-palette.ts`
-- `render-png.cjs`: renders the PNG sizes (`node scripts/caliber-brand/render-png.cjs`, needs Playwright)
+- `render-png.mjs`: renders the PNG sizes (`node scripts/caliber-brand/render-png.mjs`, needs Playwright)
 - `page.py OUT.html`: the brand-kit preview page
 
 React: `Tutor`, `TutorLoader`, `InkSpinner` in `src/components/brand/tutor.tsx`; `CaliberLogo`, `CaliberMark` in `src/components/brand/caliber-logo.tsx`.
