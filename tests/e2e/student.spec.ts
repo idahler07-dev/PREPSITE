@@ -13,19 +13,15 @@ test("sign up → onboarding → drill → results → dashboard", async ({ page
   await page.getByRole("button", { name: "10 math questions" }).click();
   await expect(page).toHaveURL(/\/test\//);
 
+  // Drills that check as you go use the lesson screen: Check, then Continue (Finish on the last one).
   for (let i = 0; i < 10; i++) {
-    await expect(page.getByRole("button", { name: `Question ${i + 1} of 10` })).toBeVisible();
+    await expect(page.getByRole("progressbar", { name: `${i} of 10 done` })).toBeVisible();
     if (await page.getByRole("radio").count()) await page.getByRole("radio").first().check({ force: true });
     else await page.getByLabel("Your answer").fill("1");
-    await page.getByRole("button", { name: "Check answer" }).click();
-    await expect(page.getByRole("status").filter({ hasText: /Correct|Incorrect/ })).toBeVisible();
-    await page.getByRole("button", { name: "Next", exact: true }).click();
+    await page.getByRole("button", { name: "Check", exact: true }).click();
+    await expect(page.getByRole("status").filter({ hasText: /Nice one|Not quite/ })).toBeVisible();
+    await page.getByRole("button", { name: i === 9 ? "Finish" : "Continue", exact: true }).click();
   }
-
-  await expect(page.getByRole("heading", { name: "Check your work" })).toBeVisible();
-  await expect(page.getByText("All questions answered")).toBeVisible();
-  await page.getByRole("button", { name: "Finish drill" }).click();
-  await page.getByRole("button", { name: "Submit", exact: true }).click();
 
   await expect(page).toHaveURL(/\/attempts\//);
   await expect(page.getByRole("heading", { name: "Drill results" })).toBeVisible();
@@ -43,11 +39,11 @@ test("answers survive a reload in the middle of a drill", async ({ page }) => {
   await page.getByRole("button", { name: "10 reading & writing questions" }).click();
   await expect(page).toHaveURL(/\/test\//);
   await page.getByRole("radio", { name: "Choice C" }).check({ force: true });
-  await page.getByRole("button", { name: "Mark for review" }).click();
-  await expect(page.getByText("All answers saved")).toBeVisible();
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: /Nice one|Not quite/ })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("radio", { name: "Choice C" })).toBeChecked();
-  await expect(page.getByRole("button", { name: "Marked for review" })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: /Nice one|Not quite/ })).toBeVisible();
 });
 
 test("a wrong sign-in code is rejected", async ({ page }) => {

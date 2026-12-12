@@ -34,6 +34,8 @@ const schema = z.object({
   OWNER_EMAILS: csv,
   /** Sign-in emails one IP address may request per hour (raise it if a whole classroom shares one IP). */
   MAGIC_LINKS_PER_IP_HOUR: z.coerce.number().int().min(1).default(10),
+  /** Sign-in emails one address may request per hour. */
+  MAGIC_LINKS_PER_EMAIL_HOUR: z.coerce.number().int().min(1).default(5),
 
   EMAIL_TRANSPORT: z.enum(["outbox", "smtp", "resend"]).default("outbox"),
   EMAIL_FROM: z.string().default("Satify <no-reply@example.com>"),

@@ -9,7 +9,6 @@ export async function generateMetadata() {
   return { title: t("title") };
 }
 
-const LETTERS = ["Aa", "¶", "“”", "abc", "?", "&", "Zz"];
 
 /** Vocabulary: a stats strip and a swipeable deck (brief §9: redesigned, not removed). */
 export default async function VocabPage() {
@@ -24,17 +23,6 @@ export default async function VocabPage() {
   ];
   return (
     <div className="relative mx-auto w-full max-w-[760px] px-4 py-8 sm:px-6">
-      {/* Decorative letters drifting behind the deck */}
-      {LETTERS.map((g, i) => (
-        <span
-          key={g}
-          aria-hidden
-          className="path-glyph -z-10 hidden text-review md:block"
-          style={{ [i % 2 ? "right" : "left"]: `${-6 + (i % 3) * 4}%`, top: `${18 + i * 11}%`, fontSize: 28 + (i % 3) * 14, opacity: 0.16, ["--t" as string]: `${8 + i}s`, ["--d" as string]: `${-i * 1.7}s`, ["--r" as string]: `${i % 2 ? 12 : -10}deg` }}
-        >
-          {g}
-        </span>
-      ))}
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-display text-4xl font-extrabold tracking-tight">{t("title")}</h1>
         <ul className="flex gap-2">

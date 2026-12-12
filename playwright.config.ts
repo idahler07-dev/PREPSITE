@@ -18,6 +18,8 @@ export const e2eEnv = {
   STORAGE_LOCAL_DIR: ".data/e2e-storage",
   PAYMENT_PROVIDERS: "mock",
   MAGIC_LINKS_PER_IP_HOUR: "100",
+  // The owner account signs in from several specs (and retries).
+  MAGIC_LINKS_PER_EMAIL_HOUR: "100",
   ALLOW_MOCK_PAYMENTS: "true",
   TELEGRAM_BOT_TOKEN: "123456:E2E-TELEGRAM-TOKEN",
   PORT: String(PORT),

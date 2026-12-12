@@ -199,13 +199,13 @@ function TopCard({ card, shown, onFlip, onGrade, exit, reduce }: { card: Card; s
       <m.div
         role="button"
         tabIndex={0}
-        aria-label={t("flip")}
         aria-pressed={shown}
         onClick={onFlip}
         className="relative size-full outline-none [transform-style:preserve-3d] focus-visible:ring-4 focus-visible:ring-ring/40 rounded-[28px]"
         animate={{ rotateY: shown ? 180 : 0 }}
         transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 24 }}
       >
+        <span className="sr-only">{t("flip")}</span>
         {/* Front: the word in context */}
         <div className={face}>
           <div className="flex flex-wrap items-baseline gap-2.5">
