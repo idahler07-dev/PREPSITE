@@ -9,6 +9,7 @@ import { computeContentFlags } from "../src/lib/questions/flags";
 import { fingerprintText } from "../src/lib/questions/fingerprint";
 import { SAMPLE_MATH, SAMPLE_RW, type SampleQuestion } from "./seed-data";
 import { STARTER_VOCAB } from "./vocab-data";
+import { SAMPLE_COLLEGES } from "./college-samples";
 
 const db = scriptClient();
 
@@ -73,8 +74,47 @@ async function seedVocab() {
   console.log(`Vocabulary: ${created} new words (${STARTER_VOCAB.length} in the starter set).`);
 }
 
+/** Fictional sample colleges with deadlines for the coming cycle (sample = true, removed with samples:remove). */
+async function seedColleges() {
+  const now = new Date();
+  // From March on, the next deadlines are for students starting the year after; January and February still close the current cycle.
+  const cycleYear = now.getUTCMonth() >= 2 ? now.getUTCFullYear() + 1 : now.getUTCFullYear();
+  for (const c of SAMPLE_COLLEGES) {
+    const { rounds, prompt, ...facts } = c;
+    const college = await db.college.upsert({
+      where: { slug: c.slug },
+      create: { ...facts, sample: true, checkedAt: now },
+      update: { ...facts, sample: true },
+    });
+    for (const r of rounds) {
+      // Autumn rounds fall in the year before the start year; January and later rounds in the start year.
+      const year = r.month >= 8 ? cycleYear - 1 : cycleYear;
+      const deadline = new Date(Date.UTC(year, r.month - 1, r.day));
+      await db.collegeRound.upsert({
+        where: { collegeId_kind_cycleYear: { collegeId: college.id, kind: r.kind, cycleYear } },
+        create: { collegeId: college.id, kind: r.kind, cycleYear, deadline, verifiedAt: now },
+        update: { deadline },
+      });
+    }
+    if ((await db.collegePrompt.count({ where: { collegeId: college.id } })) === 0) {
+      await db.collegePrompt.create({ data: { collegeId: college.id, cycleYear, prompt, wordLimit: 250 } });
+    }
+    if ((await db.collegeRequirement.count({ where: { collegeId: college.id } })) === 0) {
+      await db.collegeRequirement.createMany({
+        data: [
+          { collegeId: college.id, kind: "COMMON_APP", required: true },
+          { collegeId: college.id, kind: "TEACHER_RECS", required: true, detail: "Two teachers" },
+          { collegeId: college.id, kind: "ENGLISH_TEST", required: true },
+        ],
+      });
+    }
+  }
+  console.log(`Sample colleges: ${SAMPLE_COLLEGES.length} (cycle ${cycleYear}).`);
+}
+
 seedSamples()
   .then(seedVocab)
+  .then(seedColleges)
   .then(() => db.$disconnect())
   .catch(async (e) => {
     console.error(e);

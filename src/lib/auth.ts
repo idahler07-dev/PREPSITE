@@ -150,6 +150,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth(() => ({
   events: {
     async createUser({ user }) {
       if (user.id) await applyReferralFromCookie(user.id);
+      if (user.id) {
+        const { track } = await import("@/server/analytics/events");
+        await track(user.id, "signed up", {});
+      }
     },
     async signIn({ user, account, profile }) {
       // Auth.js only marks emails verified for the email provider; Google tells us itself.

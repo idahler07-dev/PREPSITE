@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { requireOwner } from "@/server/auth/session";
 import { analyticsOverview } from "@/server/analytics/overview";
 import { calibrationReport } from "@/server/analytics/calibration";
+import { db } from "@/lib/db";
 import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -25,6 +26,13 @@ export default async function AnalyticsPage() {
   await requireOwner();
   const t = await getTranslations("admin.analytics");
   const tx = await getTranslations("taxonomy");
+  const since = new Date(Date.now() - 30 * 86_400_000);
+  const events = (
+    await db.$queryRaw<{ name: string; count: bigint; people: bigint }[]>`
+      SELECT name, COUNT(*) AS count, COUNT(DISTINCT "userId") AS people
+      FROM "AnalyticsEvent" WHERE "createdAt" >= ${since}
+      GROUP BY name ORDER BY people DESC`
+  ).map((r) => ({ name: r.name, count: Number(r.count), people: Number(r.people) }));
   const te = await getTranslations("enums");
   const format = await getFormatter();
   const [o, calibration] = await Promise.all([analyticsOverview(), calibrationReport()]);
@@ -146,6 +154,36 @@ export default async function AnalyticsPage() {
               </TableBody>
             </Table>
           )}
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">{t("events.title")}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {events.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("events.empty")}</p>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t("events.name")}</TableHead>
+                  <TableHead>{t("events.people")}</TableHead>
+                  <TableHead>{t("events.count")}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {events.map((e) => (
+                  <TableRow key={e.name}>
+                    <TableCell>{e.name}</TableCell>
+                    <TableCell>{e.people}</TableCell>
+                    <TableCell>{e.count}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+          <p className="mt-2 text-sm text-muted-foreground">{t("events.note")}</p>
         </CardContent>
       </Card>
     </div>

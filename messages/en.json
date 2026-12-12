@@ -90,7 +90,17 @@
     "path": "Path",
     "progress": "Progress",
     "profile": "Profile",
-    "overview": "Overview"
+    "overview": "Overview",
+    "colleges": "Colleges",
+    "collegeSearch": "Search",
+    "myList": "My list",
+    "deadlines": "Deadlines",
+    "essays": "Essays",
+    "applications": "Applications",
+    "aid": "Aid",
+    "counselor": "AI counselor",
+    "diagnostic": "Diagnostic test",
+    "reviews": "Essay reviews"
   },
   "footer": {
     "disclaimer": "SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.",
@@ -529,7 +539,15 @@
     "inProgress": "In progress",
     "resume": "Resume",
     "drillStarted": "Drill started. Good luck!",
-    "moreInProgress": "{count, plural, one {# more in progress} other {# more in progress}}"
+    "moreInProgress": "{count, plural, one {# more in progress} other {# more in progress}}",
+    "quickWeak": "Weak-spot mix",
+    "quickWeakHint": "10 questions on {skills}",
+    "savedTitle": "Your saved drills",
+    "saveSettings": "Save these settings",
+    "saveName": "Name these drill settings",
+    "savedDrill": "Saved. It's at the top of this page.",
+    "savedLimit": "You can keep up to 20 saved drills. Delete one first.",
+    "deleteSaved": "Delete saved drill {name}"
   },
   "test": {
     "drillTitle": "Practice drill",
@@ -865,10 +883,10 @@
     "exportBody": "A CSV file with every answer you have submitted.",
     "exportButton": "Download CSV",
     "deleteTitle": "Delete account",
-    "deleteBody": "This permanently deletes your account and all practice history. It cannot be undone.",
+    "deleteBody": "Your account and all practice history are deleted 7 days after you ask. Sign in before then to keep it.",
     "deleteButton": "Delete my account",
     "deleteConfirmTitle": "Delete your account?",
-    "deleteConfirmBody": "Type DELETE to confirm. All your data will be removed permanently.",
+    "deleteConfirmBody": "Type DELETE to confirm. You will be signed out, and everything is removed for good after 7 days unless you sign in and keep the account.",
     "deleteConfirmWord": "DELETE",
     "deleteConfirmButton": "Delete permanently",
     "notifications": {
@@ -894,13 +912,22 @@
         "renewals": {
           "label": "Plan renewals",
           "help": "3 days and 1 day before premium ends."
+        },
+        "deadlines": {
+          "label": "Deadline reminders",
+          "help": "14, 7 and 1 days before each deadline on your list."
+        },
+        "parentReport": {
+          "label": "Parent weekly report",
+          "help": "A short weekly summary for the parent email you added."
         }
       },
       "telegramHint": "Telegram messages need a sign-in with Telegram.",
       "bellOff": "Remind me to practise",
       "bellOn": "Study reminders on",
       "error": "Could not save. Please try again."
-    }
+    },
+    "admissions": "Applications and parent report"
   },
   "errors": {
     "notFoundTitle": "We can’t find that page",
@@ -1075,7 +1102,9 @@
       "orders": "Orders",
       "promos": "Promo codes",
       "vocab": "Vocabulary",
-      "analytics": "Analytics"
+      "analytics": "Analytics",
+      "colleges": "Colleges",
+      "collegeReports": "College reports"
     },
     "overview": {
       "title": "Overview",
@@ -1627,7 +1656,15 @@
         "tooEasy": "Easier than labelled (suggest {suggested})",
         "tooHard": "Harder than labelled (suggest {suggested})"
       },
-      "suspect": "Choice {choice} is picked more than the key — check the question"
+      "suspect": "Choice {choice} is picked more than the key — check the question",
+      "events": {
+        "title": "Product events, last 30 days",
+        "empty": "No events yet.",
+        "name": "Event",
+        "people": "People",
+        "count": "Times",
+        "note": "Funnel: signed up, finished onboarding, finished diagnostic, started plan, practice set done, test done, upgraded. With POSTHOG_KEY set, events also go to PostHog."
+      }
     }
   },
   "mocks": {
@@ -1893,6 +1930,23 @@
       "dueLabel": "{count, plural, one {question is} other {questions are}} ready for another try.",
       "caught": "All caught up",
       "caughtBody": "Nothing to review today. Wrong answers come back here on a schedule."
+    },
+    "causeLabel": "Why did you miss it?",
+    "causeNone": "Not tagged",
+    "causes": {
+      "CONCEPT": "Didn't know it",
+      "CARELESS": "Careless slip",
+      "MISREAD": "Misread the question",
+      "TIME": "Ran out of time",
+      "GUESS": "Guessed"
+    },
+    "patterns": {
+      "title": "Patterns in your mistakes",
+      "body": "Skills you keep missing. A short drill on one of them pays off most.",
+      "count": "{count, plural, one {# mistake} other {# mistakes}}",
+      "mostly": "mostly: {cause}",
+      "drill": "Drill this skill",
+      "tagHint": "Tag why you missed each question below to see what trips you up."
     }
   },
   "vocab": {
@@ -1948,7 +2002,9 @@
     "quick": "Quick practice",
     "dailyQuestion": "Question of the day",
     "reviewDue": "{count, plural, =0 {Mistake notebook} one {# question to review} other {# questions to review}}",
-    "vocabDue": "{count, plural, =0 {Vocabulary cards} one {# word card} other {# word cards}}"
+    "vocabDue": "{count, plural, =0 {Vocabulary cards} one {# word card} other {# word cards}}",
+    "missed": "missed",
+    "carried": "moved from a missed day"
   },
   "notifications": {
     "footer": "{name}. Change which messages you get: {settings}",
@@ -1971,6 +2027,16 @@
       "subject": "{name}: your premium ends in {days, plural, one {# day} other {# days}}",
       "body": "Your premium access ends on {date} ({days, plural, one {in # day} other {in # days}}). Renew to keep unlimited practice, practice tests and the AI tutor.",
       "cta": "Renew"
+    },
+    "deadlines": {
+      "subject": "{title}: {days, plural, one {tomorrow} other {in # days}}",
+      "body": "{title} is due on {date} ({days, plural, one {tomorrow} other {in # days}}). Open your deadlines to check what's left.",
+      "cta": "See my deadlines"
+    },
+    "parentReport": {
+      "subject": "{name}'s week on {site}",
+      "body": "{summary}",
+      "cta": "Open {site}"
     }
   },
   "demo": {
@@ -2128,7 +2194,8 @@
     "previous": "Previous",
     "next": "Next",
     "flagged": "Flagged",
-    "spr": "Typed answer"
+    "spr": "Typed answer",
+    "officialLink": "Official College Board question IDs"
   },
   "landing": {
     "nav": {
@@ -2574,5 +2641,835 @@
       "progress": "Question 7 of 27",
       "next": "Next"
     }
+  },
+  "adm": {
+    "errors": {
+      "LIST_LIMIT": "Your list is full ({n} colleges on your plan). Remove one or upgrade to add more.",
+      "FEEDBACK_LIMIT": "You've used this week's essay feedback ({n}). It resets 7 days after each use.",
+      "TOO_SHORT": "Write at least 30 words first.",
+      "ALREADY_REQUESTED": "This essay is already waiting for a review.",
+      "RATE_LIMITED": "Too many requests. Wait a minute and try again.",
+      "UNAUTHORIZED": "Please sign in first.",
+      "VALIDATION": "Please check what you entered.",
+      "TOO_LONG": "That's too long to save.",
+      "ALREADY_CLAIMED": "Another reviewer took this essay.",
+      "NOT_YOURS": "Only the reviewer who took it can send it back.",
+      "AI_LIMIT": "You've used today's counselor answers ({n}).",
+      "AI_OFF": "The AI counselor isn't switched on yet.",
+      "SCORECARD_RATE_LIMIT": "College Scorecard is rate limiting this key. Add a free api.data.gov key or try later.",
+      "SCORECARD_ERROR": "College Scorecard didn't answer. Try again later.",
+      "INTERNAL": "Something went wrong. Please try again.",
+      "TITLE": "Give it a title first.",
+      "NOT_FOUND": "We couldn't find that. It may have been removed.",
+      "CANNOT_CANCEL": "This request can't be cancelled now."
+    },
+    "fit": {
+      "REACH": "Reach",
+      "MATCH": "Match",
+      "SAFETY": "Safety",
+      "unknown": "Fit unknown"
+    },
+    "control": {
+      "PUBLIC": "Public",
+      "PRIVATE_NONPROFIT": "Private",
+      "PRIVATE_FORPROFIT": "Private for-profit",
+      "UNKNOWN": "Type not listed"
+    },
+    "policy": {
+      "REQUIRED": "SAT/ACT required",
+      "OPTIONAL": "Test-optional",
+      "BLIND": "Test-blind",
+      "UNKNOWN": "Test policy unknown"
+    },
+    "intlAid": {
+      "NEED_BLIND": "Need-blind for internationals",
+      "NEED_AWARE": "Need-aware aid for internationals",
+      "LIMITED": "Limited aid for internationals",
+      "NONE": "No need-based aid for internationals",
+      "UNKNOWN": "Aid for internationals not checked yet"
+    },
+    "rounds": {
+      "EARLY_DECISION": "Early Decision",
+      "EARLY_DECISION_2": "Early Decision II",
+      "EARLY_ACTION": "Early Action",
+      "RESTRICTIVE_EARLY_ACTION": "Restrictive Early Action",
+      "REGULAR": "Regular Decision",
+      "ROLLING": "Rolling"
+    },
+    "status": {
+      "CONSIDERING": "Considering",
+      "APPLYING": "Applying",
+      "SUBMITTED": "Submitted",
+      "ACCEPTED": "Accepted",
+      "WAITLISTED": "Waitlisted",
+      "DEFERRED": "Deferred",
+      "REJECTED": "Not admitted",
+      "WITHDRAWN": "Withdrawn",
+      "ENROLLED": "Enrolling"
+    },
+    "stepState": {
+      "NOT_STARTED": "Not started",
+      "IN_PROGRESS": "In progress",
+      "DONE": "Done",
+      "NOT_NEEDED": "Not needed"
+    },
+    "steps": {
+      "FORM": "Application form",
+      "PERSONAL_ESSAY": "Personal essay",
+      "SUPPLEMENTS": "Supplements",
+      "SAT_SENT": "Test scores sent",
+      "ENGLISH_SENT": "English test sent",
+      "SCHOOL_REPORT": "School report and transcript",
+      "RECOMMENDATIONS": "Recommendations",
+      "AID_FORMS": "Aid forms",
+      "INTERVIEW": "Interview",
+      "SUBMITTED": "Submitted"
+    },
+    "requirements": {
+      "COMMON_APP": "Common App",
+      "COALITION_APP": "Coalition App",
+      "OWN_APP": "College's own application",
+      "PERSONAL_ESSAY": "Personal essay",
+      "SUPPLEMENTS": "Supplemental essays",
+      "TEACHER_RECS": "Teacher recommendations",
+      "COUNSELOR_REC": "Counselor recommendation",
+      "SAT_ACT": "SAT or ACT",
+      "ENGLISH_TEST": "English test (TOEFL, IELTS, Duolingo)",
+      "TRANSCRIPT": "Transcript",
+      "INTERVIEW": "Interview",
+      "PORTFOLIO": "Portfolio",
+      "FINANCIAL_CERT": "Certification of finances",
+      "CSS_PROFILE": "CSS Profile",
+      "APP_FEE": "Application fee or waiver"
+    },
+    "common": {
+      "signInToSave": "Sign in to save",
+      "add": "Add to my list",
+      "added": "On my list",
+      "remove": "Remove",
+      "save": "Save",
+      "saved": "Saved",
+      "acceptance": "Acceptance",
+      "sat": "SAT middle 50%",
+      "cost": "Cost per year",
+      "size": "Undergraduates",
+      "notListed": "Not listed",
+      "open": "Open",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "notes": "Notes",
+      "date": "Date",
+      "title": "Title",
+      "college": "College",
+      "none": "None",
+      "yourCollegeTime": "{time} college time · {local} your time"
+    },
+    "aidForms": {
+      "CSS_PROFILE": "CSS Profile",
+      "ISFAA": "ISFAA",
+      "CERT_OF_FINANCES": "Certification of finances",
+      "BANK_STATEMENT": "Bank statement",
+      "TAX_DOCS": "Tax or income documents"
+    },
+    "search": {
+      "title": "Find colleges",
+      "description": "Search US colleges by place, size, admission rate, SAT range, cost and aid for international students.",
+      "discover": "Discover one at a time",
+      "myList": "My list ({n})",
+      "filtersLabel": "Search filters",
+      "any": "Any",
+      "qPlaceholder": "Name or city",
+      "filters": {
+        "q": "Search",
+        "state": "State",
+        "region": "Region",
+        "size": "Size",
+        "control": "Type",
+        "admit": "Admission rate",
+        "policy": "Test policy",
+        "aid": "Aid for internationals",
+        "cost": "Cost per year",
+        "satMin": "SAT at least",
+        "satMax": "SAT at most",
+        "major": "Major",
+        "sort": "Sort by"
+      },
+      "region": {
+        "NORTHEAST": "Northeast",
+        "MIDWEST": "Midwest",
+        "SOUTH": "South",
+        "WEST": "West"
+      },
+      "size": {
+        "SMALL": "Small (under 5,000)",
+        "MEDIUM": "Medium (5,000 to 15,000)",
+        "LARGE": "Large (over 15,000)"
+      },
+      "controlFilter": {
+        "PUBLIC": "Public",
+        "PRIVATE": "Private"
+      },
+      "admit": {
+        "UNDER15": "Under 15%",
+        "15TO30": "15% to 30%",
+        "30TO60": "30% to 60%",
+        "OVER60": "Over 60%"
+      },
+      "aid": {
+        "ANY": "Any aid for internationals",
+        "NEED_BLIND": "Need-blind",
+        "NEED_AWARE": "Need-aware",
+        "LIMITED": "Limited"
+      },
+      "costBand": {
+        "UNDER30": "Under $30,000",
+        "30TO60": "$30,000 to $60,000",
+        "OVER60": "Over $60,000"
+      },
+      "sort": {
+        "name": "Name",
+        "fit": "Fit for my score",
+        "acceptance": "Most selective first",
+        "cost": "Lowest cost first"
+      },
+      "apply": "Search",
+      "clear": "Clear",
+      "signInForFit": "Sign in to see which colleges are a reach, match or safety for you.",
+      "noScoreForFit": "Add a practice test or official score to see fit.",
+      "count": "{n, plural, =0 {No colleges} one {# college} other {# colleges}}",
+      "emptyTitle": "No colleges match",
+      "emptyBody": "Try fewer filters.",
+      "compare": "Compare",
+      "compareSelected": "Compare selected (up to {max})"
+    },
+    "college": {
+      "tracker": "Application tracker",
+      "sample": "This is a sample college for testing. Its facts are made up.",
+      "stale": "Some facts here may be out of date. Check the college's own site before you rely on them.",
+      "overview": "Overview",
+      "website": "Website",
+      "majors": "Majors",
+      "addScore": "Add a practice test or official score to see your fit.",
+      "costAid": "Cost and aid",
+      "coa": "Cost of attendance per year",
+      "tuition": "Tuition per year",
+      "intlAid": "Aid for international students",
+      "aidForms": "Aid forms",
+      "aidDisclaimer": "Aid policies change. Check the college's financial aid page for this year.",
+      "deadlines": "Deadlines",
+      "noRounds": "No deadlines entered yet for this college.",
+      "cycle": "For fall {year}",
+      "due": "Due {date}",
+      "aidDue": "Aid forms due {date}",
+      "decisionBy": "Decision by {date}",
+      "verified": "Checked {date}",
+      "notVerified": "Not checked yet",
+      "source": "Source",
+      "requirements": "What to send",
+      "noRequirements": "Requirements not entered yet.",
+      "optional": "Optional",
+      "prompts": "Essay prompts",
+      "noPrompts": "No essay prompts entered yet.",
+      "words": "{n} words",
+      "startEssay": "Start this essay",
+      "sources": "Sources",
+      "checked": "Facts last checked {date}.",
+      "neverChecked": "Facts not checked yet.",
+      "report": {
+        "open": "Report a mistake",
+        "field": "What's wrong",
+        "message": "Tell us what you saw",
+        "send": "Send report",
+        "cancel": "Cancel",
+        "thanks": "Thanks. We'll check it.",
+        "fields": {
+          "deadline": "A deadline",
+          "acceptance": "Admission rate",
+          "sat": "SAT range",
+          "cost": "Cost",
+          "aid": "Aid for internationals",
+          "requirements": "What to send",
+          "prompts": "Essay prompts",
+          "other": "Something else"
+        }
+      },
+      "noFixedDate": "No fixed deadline (rolling)."
+    },
+    "list": {
+      "title": "My college list",
+      "description": "{n} of {limit} colleges on your plan.",
+      "find": "Find colleges",
+      "rank": "Rank by pairs",
+      "compare": "Compare top 4",
+      "hint": {
+        "empty": "Your list is empty.",
+        "needSafety": "Add at least one safety college.",
+        "needMatch": "Add a match or two.",
+        "tooManyReach": "Most of your list is reach. Think about adding matches and safeties.",
+        "balanced": "Your list looks balanced."
+      },
+      "counts": "{REACH} reach · {MATCH} match · {SAFETY} safety",
+      "noScore": "Fit uses your latest official score or estimate. Add one to see it.",
+      "emptyTitle": "No colleges yet",
+      "emptyBody": "Discover colleges near your score, search, or paste a list below.",
+      "discover": "Discover colleges",
+      "steps": "{done} of {total} steps",
+      "up": "Move {name} up",
+      "down": "Move {name} down",
+      "remove": "Remove {name}",
+      "fit": "Fit",
+      "fitAuto": "Automatic ({fit})",
+      "status": "Status",
+      "round": "Round",
+      "noRound": "Not chosen",
+      "rating": "My rating",
+      "noRating": "No rating",
+      "stars": "{n} of 5",
+      "aidOffered": "Aid offered (USD per year)",
+      "netCost": "Net cost (USD per year)",
+      "paste": {
+        "label": "Paste a list of colleges, one per line",
+        "placeholder": "Boston University\nUniversity of Michigan",
+        "submit": "Add these",
+        "added": "{n, plural, =0 {Nothing added.} one {Added # college.} other {Added # colleges.}}",
+        "notFound": "Not found: {names}",
+        "limitHit": "Your list is full, so some were not added."
+      }
+    },
+    "compare": {
+      "title": "Compare colleges",
+      "description": "Up to {max} colleges side by side.",
+      "emptyTitle": "Nothing to compare",
+      "emptyBody": "Tick Compare on two or more colleges in search.",
+      "search": "Search colleges",
+      "fact": "Fact",
+      "location": "Location",
+      "type": "Type",
+      "testPolicy": "Test policy",
+      "tuition": "Tuition",
+      "intlAid": "Aid for internationals",
+      "css": "CSS Profile",
+      "yes": "Yes",
+      "no": "No",
+      "deadlines": "Deadlines",
+      "majors": "Majors",
+      "fit": "Fit for you",
+      "rolling": "rolling"
+    },
+    "discover": {
+      "title": "Discover colleges",
+      "description": "Colleges whose middle SAT range is closest to your {score} come first.",
+      "noScore": "Add a score to see colleges near it first. Until then, these come in name order.",
+      "skip": "Skip",
+      "add": "Add to my list",
+      "left": "{n, plural, one {# college left} other {# colleges left}}",
+      "doneTitle": "You've seen them all",
+      "doneBody": "Every college has been added or skipped.",
+      "toList": "Open my list"
+    },
+    "rank": {
+      "title": "Rank your list",
+      "description": "Pick between two colleges at a time and we'll put your list in order (your top {max}).",
+      "needTwo": "Add at least two colleges first.",
+      "progress": "Pair {n} of {total}",
+      "question": "Which would you rather go to?",
+      "cantDecide": "Can't decide",
+      "stopAndSave": "Stop and save order",
+      "save": "Save this order",
+      "saved": "List order saved."
+    },
+    "deadlines": {
+      "title": "Deadlines",
+      "description": "Your own deadlines, the rounds of colleges on your list, aid forms and SAT dates. We remind you {days} days before.",
+      "satTest": "SAT test day",
+      "satRegister": "SAT registration closes",
+      "aid": "Aid forms due",
+      "ics": "Add to my calendar (.ics)",
+      "showPast": "Show past",
+      "hidePast": "Hide past",
+      "empty": "No deadlines yet. Add colleges to your list or add your own.",
+      "closes": "closes {time} college time ({local} your time)",
+      "passed": "Passed",
+      "inDays": "{n, plural, =0 {Today} one {Tomorrow} other {In # days}}",
+      "kind": {
+        "SAT_TEST": "SAT",
+        "SAT_REGISTER": "SAT registration",
+        "ROUND": "Application",
+        "AID": "Aid",
+        "OWN": "Mine"
+      },
+      "done": "Done",
+      "delete": "Delete {title}",
+      "add": {
+        "title": "What's due",
+        "date": "Date",
+        "college": "College",
+        "noCollege": "No college",
+        "submit": "Add deadline",
+        "added": "Deadline added."
+      }
+    },
+    "essays": {
+      "title": "Essays",
+      "description": "Your personal statement and supplements, with feedback that never writes for you.",
+      "brainstorm": "Find your stories",
+      "empty": "No essays yet. Start one below or from a college's prompt.",
+      "kind": {
+        "PERSONAL": "Personal statement",
+        "SUPPLEMENT": "Supplement",
+        "ACTIVITY": "Activity description",
+        "OTHER": "Other"
+      },
+      "words": "{n, plural, one {# word} other {# words}}",
+      "wordsOf": "{n} of {limit} words",
+      "edited": "edited {date}",
+      "review": {
+        "REQUESTED": "Waiting for review",
+        "IN_REVIEW": "In review",
+        "RETURNED": "Review back"
+      },
+      "done": "Done",
+      "draft": "Draft",
+      "missing": "Prompts from your list not started",
+      "limit": "{n} words",
+      "start": "Start",
+      "newTitle": "New essay",
+      "new": {
+        "title": "Title",
+        "kind": "Type",
+        "kinds": {
+          "PERSONAL": "Personal statement",
+          "SUPPLEMENT": "Supplement",
+          "ACTIVITY": "Activity description",
+          "OTHER": "Other"
+        },
+        "prompt": "Prompt (optional)",
+        "limit": "Word limit (optional)",
+        "college": "College (optional)",
+        "noCollege": "No college",
+        "submit": "Create essay"
+      }
+    },
+    "essay": {
+      "metaTitle": "Essay",
+      "back": "All essays",
+      "titleLabel": "Title",
+      "limitLabel": "Word limit",
+      "promptLabel": "Prompt",
+      "bodyLabel": "Your essay",
+      "words": "{n, plural, one {# word} other {# words}}",
+      "wordsOf": "{n} of {limit} words",
+      "saving": "Saving…",
+      "unsaved": "Not saved yet",
+      "saveError": "Couldn't save. Copy your text somewhere safe and try again.",
+      "saved": "Saved",
+      "savedAt": "Saved at {time}",
+      "markDone": "This essay is finished",
+      "delete": "Delete essay",
+      "deleteConfirm": "Delete this essay and its versions? This can't be undone.",
+      "feedback": {
+        "title": "Feedback",
+        "about": "Comments on what works, what's unclear and what to dig into. It never writes or rewrites your essay.",
+        "ask": "Get feedback",
+        "working": "Reading your essay…",
+        "left": "{n} of {limit} left this week",
+        "basic": "Basic checks only: the AI reader isn't switched on yet.",
+        "answersPrompt": "Does it answer the prompt?",
+        "strengths": "What works",
+        "unclear": "What's unclear or generic",
+        "questionsToAsk": "Questions to dig deeper",
+        "structure": "Structure",
+        "length": "Length",
+        "nextStep": "The one change that would help most"
+      },
+      "review": {
+        "title": "Human review",
+        "about": "A human reviewer reads your essay and sends back comments. They comment; they don't rewrite.",
+        "waiting": "Waiting for a reviewer.",
+        "inReview": "A reviewer is reading it now.",
+        "cancel": "Cancel request",
+        "note": "Anything you want the reviewer to look at (optional)",
+        "ask": "Ask for a human review",
+        "sent": "Sent for review.",
+        "returned": "Comments from {date}"
+      },
+      "versions": {
+        "title": "Versions",
+        "name": "Version name",
+        "namePlaceholder": "First full draft",
+        "save": "Save a version",
+        "savedToast": "Version saved.",
+        "none": "No saved versions yet.",
+        "words": "{n, plural, one {# word} other {# words}}",
+        "restore": "Restore",
+        "restored": "Restored. Your text before restoring was saved as a version."
+      }
+    },
+    "brainstorm": {
+      "title": "Find your stories",
+      "back": "All essays",
+      "description": "Answer a few questions in your head or on paper, then keep the story ideas worth writing about.",
+      "questions": "Questions to start with",
+      "list": {
+        "q1": "What do you do when nobody asks you to?",
+        "q2": "When did you change your mind about something important?",
+        "q3": "What problem in your family, school or town have you tried to fix?",
+        "q4": "What do people come to you for?",
+        "q5": "When did you fail at something, and what did you do next?",
+        "q6": "What part of where you grew up would surprise a reader in the US?",
+        "q7": "Which small, ordinary moment shows who you are?",
+        "q8": "What would you study for free?"
+      },
+      "themes": "My story ideas",
+      "themeTitle": "Idea",
+      "themeNotes": "Notes",
+      "add": "Save idea",
+      "delete": "Delete {title}"
+    },
+    "aid": {
+      "title": "Financial aid",
+      "description": "What your family can pay, how each college on your list treats aid for international students, and the forms you'll need.",
+      "profileTitle": "What your family can pay",
+      "collegesTitle": "Your colleges",
+      "noColleges": "No colleges on your list yet.",
+      "find": "Find colleges",
+      "gap": "{gap} a year short",
+      "afford": {
+        "covered": "Within your budget",
+        "unknown": "Add your budget to compare"
+      },
+      "netCost": "net cost {cost} a year",
+      "sticker": "sticker cost {cost} a year",
+      "offered": "aid offered {aid}",
+      "netHint": "Use each college's net price calculator and enter the result on your list as net cost.",
+      "formsTitle": "Aid forms",
+      "forms": {
+        "state": "Progress on {form}",
+        "due": "Due date for {form}"
+      },
+      "profile": {
+        "incomeBand": "Family income per year (USD)",
+        "savingsBand": "Family savings (USD)",
+        "payer": "Who pays",
+        "canPay": "Most your family can pay per year (USD)",
+        "needsAid": "I need financial aid",
+        "preferNot": "Prefer not to say",
+        "private": "Only you see this. It's never shared with parents or reviewers.",
+        "save": "Save",
+        "saved": "Saved.",
+        "incomeBandOptions": {
+          "UNDER_10K": "Under $10,000",
+          "10K_30K": "$10,000 to $30,000",
+          "30K_60K": "$30,000 to $60,000",
+          "60K_100K": "$60,000 to $100,000",
+          "100K_200K": "$100,000 to $200,000",
+          "OVER_200K": "Over $200,000"
+        },
+        "savingsBandOptions": {
+          "UNDER_5K": "Under $5,000",
+          "5K_25K": "$5,000 to $25,000",
+          "25K_100K": "$25,000 to $100,000",
+          "OVER_100K": "Over $100,000"
+        },
+        "payerOptions": {
+          "FAMILY": "My family",
+          "SPONSOR": "A sponsor or scholarship",
+          "SELF": "Me",
+          "MIXED": "A mix"
+        }
+      }
+    },
+    "tracker": {
+      "title": "Applications",
+      "description": "Every step for every college, from the form to submitting.",
+      "empty": "Add colleges to your list to track their applications.",
+      "find": "Find colleges",
+      "noRound": "Round not chosen",
+      "progress": "{p} done",
+      "back": "All applications",
+      "summary": "{p} done · {status}",
+      "collegePage": "College page",
+      "steps": "Steps",
+      "stateOf": "Progress on {step}",
+      "noteOf": "Note on {step}",
+      "notePlaceholder": "Note",
+      "requirements": "What this college asks for",
+      "optional": "optional",
+      "rounds": "Rounds",
+      "noRounds": "No deadlines entered yet for this college.",
+      "rolling": "rolling",
+      "yourRound": "your round",
+      "roundHint": "Pick your round on your college list.",
+      "essays": "Essays",
+      "essayDone": "done",
+      "startEssay": "Start this essay",
+      "recs": {
+        "title": "Recommenders",
+        "about": "Teachers and counselors who write for you. Ask them early, at least a month before your first deadline.",
+        "name": "Name",
+        "role": "Role",
+        "subject": "Subject",
+        "add": "Add recommender",
+        "roles": {
+          "TEACHER": "Teacher",
+          "COUNSELOR": "Counselor",
+          "OTHER": "Other"
+        },
+        "states": {
+          "NOT_ASKED": "Not asked",
+          "ASKED": "Asked",
+          "AGREED": "Agreed",
+          "SUBMITTED": "Submitted"
+        },
+        "stateOf": "Progress with {name}",
+        "remove": "Remove {name}",
+        "askedOn": "asked {date}"
+      },
+      "roundLine": "{round} ({year}): {date}"
+    },
+    "reviews": {
+      "title": "Essay reviews",
+      "description": "Essays students sent for a human review, oldest first.",
+      "empty": "No essays waiting.",
+      "take": "Take this one",
+      "asked": "Asked {date}",
+      "words": "{n} words",
+      "takenBy": "taken by {who}",
+      "note": "Student's note: {note}",
+      "comments": "Your comments",
+      "rule": "Comment and ask questions. Don't rewrite sentences: the essay must stay the student's own.",
+      "send": "Send back to student",
+      "returned": "Sent back."
+    },
+    "counselor": {
+      "title": "AI counselor",
+      "description": "Ask about your college list, deadlines, aid or what to do next. It knows your list, score and deadlines.",
+      "intro": "Ask anything about applying to US colleges. For example: \"Is my list balanced?\" or \"What should I do this month?\"",
+      "you": "You",
+      "counselor": "Counselor",
+      "thinking": "Thinking…",
+      "ask": "Your question",
+      "send": "Send",
+      "left": "{n, plural, one {# answer left today} other {# answers left today}}",
+      "myList": "Open my list",
+      "addCollege": "Add {name} to my list",
+      "addDeadline": "Add deadline: {title} ({date})",
+      "addedCollege": "{name} added to your list.",
+      "addedDeadline": "Deadline added.",
+      "done": "Done",
+      "off": "The AI counselor isn't switched on yet.",
+      "disclaimer": "The counselor can be wrong. Check deadlines and aid rules on each college's own site. It won't write your essays."
+    },
+    "manage": {
+      "title": "Colleges",
+      "description": "Import colleges from College Scorecard, add the dates and prompts each school posts, and keep every fact sourced.",
+      "search": "Search colleges",
+      "searchButton": "Search",
+      "count": "{n, plural, one {# college} other {# colleges}}",
+      "stale": "Needs a fresh check",
+      "staleBody": "These colleges have facts older than a year or have never been checked.",
+      "noneStale": "Every college was checked within the last year.",
+      "empty": "No colleges yet. Import some to start.",
+      "published": "Published",
+      "draft": "Hidden",
+      "checked": "Checked {date}",
+      "neverChecked": "Never checked",
+      "rounds": {
+        "heading": "Rounds and deadlines",
+        "kind": "Round",
+        "cycleYear": "Entering year",
+        "deadline": "Deadline",
+        "aidDeadline": "Aid deadline",
+        "decisionBy": "Decision by",
+        "sourceUrl": "Source page",
+        "hint": "Leave the deadline empty for rolling admission. Saving the same round and year replaces it.",
+        "save": "Save round",
+        "saved": "Round saved.",
+        "none": "No rounds yet.",
+        "delete": "Delete this round",
+        "verified": "Verified {date}"
+      },
+      "edit": "Edit",
+      "back": "All colleges",
+      "import": {
+        "label": "College names, one per line",
+        "placeholder": "Harvard University\nUniversity of Michigan",
+        "submit": "Import from College Scorecard",
+        "working": "Importing…",
+        "starter": "Import the starter list",
+        "hint": "Needs SCORECARD_API_KEY on the server. Imported colleges show to students right away; you can hide one from its page.",
+        "imported": "{n, plural, one {Imported # college} other {Imported # colleges}}.",
+        "missed": "Not found: {names}"
+      },
+      "byHand": {
+        "name": "College name",
+        "state": "State",
+        "submit": "Add by hand"
+      },
+      "facts": {
+        "heading": "Facts",
+        "name": "Name",
+        "city": "City",
+        "state": "State",
+        "control": "Type",
+        "undergradSize": "Undergraduates",
+        "acceptanceRate": "Acceptance rate (%)",
+        "sat25": "SAT 25th percentile",
+        "sat75": "SAT 75th percentile",
+        "testPolicy": "Test policy",
+        "intlAid": "Aid for international students",
+        "costOfAttendance": "Cost of attendance (USD)",
+        "tuitionOutOfState": "Out-of-state tuition (USD)",
+        "website": "Website",
+        "timeZone": "Time zone",
+        "majors": "Majors, comma separated",
+        "aidNote": "Aid note",
+        "cssProfile": "Needs the CSS Profile",
+        "published": "Show to students",
+        "markChecked": "I checked these facts today",
+        "save": "Save facts",
+        "saved": "Facts saved.",
+        "delete": "Delete college",
+        "deleteConfirm": "Delete this college and everything students saved about it?"
+      },
+      "prompts": {
+        "heading": "Essay prompts",
+        "prompt": "Prompt",
+        "cycleYear": "Entering year",
+        "wordLimit": "Word limit",
+        "required": "Required",
+        "add": "Add prompt",
+        "none": "No prompts yet.",
+        "delete": "Delete this prompt",
+        "words": "{n} words"
+      },
+      "requirements": {
+        "heading": "What to send",
+        "required": "Required",
+        "detail": "Detail (optional)",
+        "detailFor": "Detail for {kind}",
+        "save": "Save requirements",
+        "saved": "Requirements saved."
+      },
+      "sources": {
+        "heading": "Sources",
+        "field": "Covers",
+        "url": "Page address",
+        "add": "Add source",
+        "none": "No sources yet.",
+        "delete": "Delete this source",
+        "retrieved": "Read {date}"
+      },
+      "reports": {
+        "title": "College reports",
+        "description": "Students flag facts that look wrong. Fix the college, then mark the report.",
+        "empty": "No open reports.",
+        "fixed": "Mark fixed",
+        "dismiss": "Dismiss",
+        "open": "Open college",
+        "by": "From {name}"
+      },
+      "roundCount": "{n, plural, one {# round} other {# rounds}}",
+      "viewPublic": "Open the student page"
+    },
+    "profile": {
+      "title": "About your applications",
+      "description": "This shapes your college list, deadlines and study plan. Every answer is optional.",
+      "grade": "Grade",
+      "grades": {
+        "9": "Grade 9",
+        "10": "Grade 10",
+        "11": "Grade 11",
+        "12": "Grade 12",
+        "GAP": "Gap year or finished school"
+      },
+      "country": "Country (two-letter code)",
+      "countryHint": "UZ",
+      "startYear": "Year you want to start college",
+      "applyingUS": "Applying to US colleges?",
+      "studyMinutes": "Time you can study each day",
+      "minutes": "{n} minutes",
+      "studyTime": "When you usually study",
+      "times": {
+        "MORNING": "Morning",
+        "AFTERNOON": "Afternoon",
+        "EVENING": "Evening",
+        "LATE": "Late at night"
+      },
+      "notSaying": "Prefer not to say",
+      "notSure": "Not sure yet",
+      "yes": "Yes",
+      "no": "No",
+      "parentEmail": "Parent or guardian email for a weekly report",
+      "parentHint": "They get one email a week with study time, scores and upcoming deadlines. Leave empty to stop it.",
+      "parentSeesEssays": "Include essay titles and progress in the parent report",
+      "save": "Save",
+      "saved": "Saved.",
+      "continue": "Continue",
+      "skip": "Skip for now"
+    },
+    "roadmap": {
+      "title": "Your road to college",
+      "steps": {
+        "PROFILE": "Profile",
+        "SAT": "SAT score",
+        "LIST": "College list",
+        "ESSAYS": "Essays",
+        "APPLY": "Apply"
+      },
+      "state": {
+        "done": "Done",
+        "current": "Now",
+        "later": "Later"
+      },
+      "next": "Next deadlines",
+      "noDeadlines": "No deadlines yet. Add colleges to your list to see their dates.",
+      "allDeadlines": "All deadlines",
+      "inDays": "{n, plural, =0 {today} one {in # day} other {in # days}}"
+    },
+    "deletion": {
+      "banner": "Your account is set to be deleted on {date}. Until then you can keep it.",
+      "undo": "Keep my account",
+      "undone": "Your account will not be deleted."
+    }
+  },
+  "diagnostic": {
+    "title": "Diagnostic",
+    "description": "{n} questions across every SAT skill, with answers at the end. It takes about 25 minutes and gives you a starting score range and the skills to work on first.",
+    "start": "Start the diagnostic",
+    "again": "Take it again",
+    "continue": "Continue your diagnostic",
+    "resultTitle": "Your result from {date}",
+    "correct": "{n} of {total} correct",
+    "total": "Total",
+    "rw": "Reading and Writing",
+    "math": "Math",
+    "range": "{low}–{high}",
+    "rough": "This is a rough range from 20 questions. A full practice test gives a closer estimate.",
+    "weakTitle": "Skills to work on first",
+    "noWeak": "You got every question right. Try a full practice test next.",
+    "weakRow": "{skill}: {correct} of {total} right",
+    "review": "Review answers",
+    "plan": "Open your study plan"
+  },
+  "official": {
+    "title": "Official question IDs",
+    "description": "Every question in College Board's free SAT Suite Question Bank, listed by ID with its domain, skill and difficulty.",
+    "howTo": "We list the IDs and labels only. To read a question, search its ID in College Board's own bank.",
+    "openBank": "Open the SAT Suite Question Bank",
+    "section": "Section",
+    "domain": "Domain",
+    "skill": "Skill",
+    "difficulty": "Difficulty",
+    "id": "Question ID",
+    "all": "All",
+    "filter": "Show",
+    "count": "{n, plural, one {# question} other {# questions}}",
+    "empty": "No question IDs match. The list may not be loaded yet.",
+    "commandOfEvidence": "Command of Evidence",
+    "pages": "Pages",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}"
   }
 }

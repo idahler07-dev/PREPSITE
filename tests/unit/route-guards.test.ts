@@ -15,7 +15,7 @@ function files(dir: string, name: RegExp): string[] {
 }
 
 const GUARDS =
-  /requireApiUser\(|requireApiOwner\(|requireOwner\(|requireUser\(|getCurrentUser\(\)/;
+  /requireApiUser\(|requireApiOwner\(|requireApiReviewer\(|requireReviewer\(|requireOwner\(|requireUser\(|getCurrentUser\(\)/;
 const ROUTE_EXCEPTIONS: Record<string, { pattern: RegExp; why: string }> = {
   "src/app/api/auth/[...nextauth]/route.ts": {
     pattern: /handlers/,

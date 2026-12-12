@@ -37,23 +37,42 @@ model User {
   currentScore Int?
   onboardedAt  DateTime?
 
+  // Admissions profile (onboarding)
+  /// "9" | "10" | "11" | "12" | "GAP"
+  grade               String?
+  /// ISO 3166 alpha-2
+  country             String?
+  /// Year they want to start college
+  startYear           Int?
+  /// Daily study minutes picked in onboarding (15/30/60/90)
+  studyMinutes        Int?
+  /// "MORNING" | "AFTERNOON" | "EVENING" | "LATE"
+  studyTime           String?
+  /// Applying to US colleges (shows the admissions half of the site)
+  applyingUS          Boolean?
+  /// Parent weekly report
+  parentEmail         String?
+  parentSeesEssays    Boolean   @default(false)
+  /// Account deletion with a 7-day undo window
+  deletionScheduledAt DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   accounts          Account[]
   sessions          Session[]
   attempts          Attempt[]
-  questionReports   QuestionReport[]  @relation("ReportAuthor")
-  resolvedReports   QuestionReport[]  @relation("ReportResolver")
-  createdQuestions  Question[]        @relation("QuestionCreatedBy")
-  reviewedQuestions Question[]        @relation("QuestionReviewedBy")
-  importedQuestions Question[]        @relation("QuestionImportedBy")
+  questionReports   QuestionReport[]   @relation("ReportAuthor")
+  resolvedReports   QuestionReport[]   @relation("ReportResolver")
+  createdQuestions  Question[]         @relation("QuestionCreatedBy")
+  reviewedQuestions Question[]         @relation("QuestionReviewedBy")
+  importedQuestions Question[]         @relation("QuestionImportedBy")
   questionVersions  QuestionVersion[]
   sourcesConfirmed  Source[]
   sourceFiles       SourceFile[]
   questionAssets    QuestionAsset[]
-  importBatches     ImportBatch[]     @relation("ImportCreatedBy")
-  importsConfirmed  ImportBatch[]     @relation("ImportRightsConfirmedBy")
+  importBatches     ImportBatch[]      @relation("ImportCreatedBy")
+  importsConfirmed  ImportBatch[]      @relation("ImportRightsConfirmedBy")
   auditLogs         AuditLog[]
   aiUsages          AiUsage[]
   aiConversations   AiConversation[]
@@ -67,6 +86,19 @@ model User {
   officialScores    OfficialScore[]
   studyPlans        StudyPlan[]
   notifications     NotificationLog[]
+  collegeList       CollegeListEntry[]
+  collegeSkips      CollegeSkip[]
+  collegeReports    CollegeReport[]    @relation("CollegeReportAuthor")
+  deadlines         Deadline[]
+  essays            Essay[]
+  reviewRequests    ReviewRequest[]    @relation("ReviewRequester")
+  reviewsTaken      ReviewRequest[]    @relation("ReviewReviewer")
+  storyThemes       StoryTheme[]
+  aidProfile        AidProfile?
+  aidForms          AidFormItem[]
+  recommenders      Recommender[]
+  savedDrills       SavedDrill[]
+  analyticsEvents   AnalyticsEvent[]
 
   /// { email: { study, streak, newTests, renewals }, telegram: { ... } } — missing keys use defaults (src/config/notifications.ts)
   notificationPrefs Json @default("{}")
@@ -466,25 +498,25 @@ enum FeedbackMode {
 }
 
 model Attempt {
-  id            String        @id @default(cuid())
-  userId        String
-  kind          AttemptKind
-  status        AttemptStatus @default(IN_PROGRESS)
+  id              String        @id @default(cuid())
+  userId          String
+  kind            AttemptKind
+  status          AttemptStatus @default(IN_PROGRESS)
   /// Snapshot of the options used to build it (filters, counts, timing).
-  config        Json
-  feedbackMode  FeedbackMode  @default(END)
-  timed         Boolean       @default(false)
-  currentModule Int           @default(0)
-  startedAt     DateTime      @default(now())
-  completedAt   DateTime?
-  correctCount  Int?
-  totalCount    Int?
+  config          Json
+  feedbackMode    FeedbackMode  @default(END)
+  timed           Boolean       @default(false)
+  currentModule   Int           @default(0)
+  startedAt       DateTime      @default(now())
+  completedAt     DateTime?
+  correctCount    Int?
+  totalCount      Int?
   /// Full and section tests: the test the questions come from.
-  mockTestId    String?
+  mockTestId      String?
   /// Estimated scores (see src/lib/mock/scoring.ts), set when the attempt completes.
-  scores        Json?
+  scores          Json?
   /// Break between sections ends at this time (null when not on a break).
-  breakEndsAt   DateTime?
+  breakEndsAt     DateTime?
   /// Desmos calculator state ({ graphing, scientific, tab }) so graphs survive a reload or another device.
   calculatorState Json?
 
@@ -875,6 +907,8 @@ model ReviewItem {
   lastReviewedAt DateTime?
   /// Set when the student removes it or it is learned (interval over the limit).
   archivedAt     DateTime?
+  /// Why the student missed it, in their own words: CONCEPT | CARELESS | MISREAD | TIME | GUESS (optional).
+  cause          String?
   createdAt      DateTime  @default(now())
 
   user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -981,4 +1015,450 @@ model NotificationLog {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, kind, key])
+}
+
+// ─── Admissions ─────────────────────────────────────────────────────────────
+
+enum CollegeControl {
+  PUBLIC
+  PRIVATE_NONPROFIT
+  PRIVATE_FORPROFIT
+}
+
+enum TestPolicy {
+  REQUIRED
+  OPTIONAL
+  BLIND
+  UNKNOWN
+}
+
+/// How a college treats financial aid for international students.
+enum IntlAid {
+  NEED_BLIND
+  NEED_AWARE
+  LIMITED
+  NONE
+  UNKNOWN
+}
+
+model College {
+  id                String          @id @default(cuid())
+  slug              String          @unique
+  name              String
+  /// IPEDS unit id (College Scorecard "id")
+  unitId            Int?            @unique
+  city              String?
+  /// Two-letter state code
+  state             String?
+  control           CollegeControl?
+  undergradSize     Int?
+  acceptanceRate    Float?
+  sat25             Int?
+  sat75             Int?
+  testPolicy        TestPolicy      @default(UNKNOWN)
+  intlAid           IntlAid         @default(UNKNOWN)
+  /// Yearly cost of attendance in USD
+  costOfAttendance  Int?
+  tuitionOutOfState Int?
+  /// Free-text majors list (top programs)
+  majors            String[]
+  website           String?
+  /// IANA zone used to show deadlines in the college's time
+  timeZone          String          @default("America/New_York")
+  aidNote           String?
+  cssProfile        Boolean         @default(false)
+  /// Sample rows (seed) can be removed with samples:remove
+  sample            Boolean         @default(false)
+  published         Boolean         @default(true)
+  /// When the facts were last checked; older than a year shows in the stale list.
+  checkedAt         DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  rounds       CollegeRound[]
+  requirements CollegeRequirement[]
+  sources      CollegeSource[]
+  prompts      CollegePrompt[]
+  listEntries  CollegeListEntry[]
+  skips        CollegeSkip[]
+  reports      CollegeReport[]
+  deadlines    Deadline[]
+  essays       Essay[]
+
+  @@index([state])
+  @@index([name])
+}
+
+enum RoundKind {
+  EARLY_DECISION
+  EARLY_DECISION_2
+  EARLY_ACTION
+  RESTRICTIVE_EARLY_ACTION
+  REGULAR
+  ROLLING
+}
+
+model CollegeRound {
+  id          String    @id @default(cuid())
+  collegeId   String
+  kind        RoundKind
+  /// Year the student would start (e.g. 2027)
+  cycleYear   Int
+  deadline    DateTime? @db.Date
+  aidDeadline DateTime? @db.Date
+  decisionBy  DateTime? @db.Date
+  sourceUrl   String?
+  verifiedAt  DateTime?
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@unique([collegeId, kind, cycleYear])
+}
+
+model CollegeRequirement {
+  id        String  @id @default(cuid())
+  collegeId String
+  /// See src/lib/admissions/requirements.ts
+  kind      String
+  required  Boolean @default(true)
+  detail    String?
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@unique([collegeId, kind])
+}
+
+/// Where a college fact came from, and when.
+model CollegeSource {
+  id          String   @id @default(cuid())
+  collegeId   String
+  /// Which facts this source backs, e.g. "scorecard", "deadlines", "aid"
+  field       String
+  url         String
+  retrievedAt DateTime @default(now())
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+}
+
+/// Supplement essay prompts.
+model CollegePrompt {
+  id        String  @id @default(cuid())
+  collegeId String
+  cycleYear Int
+  prompt    String
+  wordLimit Int?
+  required  Boolean @default(true)
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId, cycleYear])
+}
+
+enum FitBand {
+  REACH
+  MATCH
+  SAFETY
+}
+
+enum ApplicationStatus {
+  CONSIDERING
+  APPLYING
+  SUBMITTED
+  ACCEPTED
+  WAITLISTED
+  DEFERRED
+  REJECTED
+  WITHDRAWN
+  ENROLLED
+}
+
+model CollegeListEntry {
+  id          String            @id @default(cuid())
+  userId      String
+  collegeId   String
+  position    Int               @default(0)
+  /// The student's own band; null = computed fit
+  fitOverride FitBand?
+  round       RoundKind?
+  status      ApplicationStatus @default(CONSIDERING)
+  /// 1–5 stars
+  rating      Int?
+  notes       String?
+  /// Aid offered per year (USD), after a decision
+  aidOffered  Int?
+  /// Net cost per year (USD), after a decision
+  netCost     Int?
+  decidedAt   DateTime?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  user    User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  college College           @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  steps   ApplicationStep[]
+
+  @@unique([userId, collegeId])
+  @@index([userId, position])
+}
+
+/// Colleges the student swiped away in Discover.
+model CollegeSkip {
+  userId    String
+  collegeId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, collegeId])
+}
+
+enum StepState {
+  NOT_STARTED
+  IN_PROGRESS
+  DONE
+  NOT_NEEDED
+}
+
+model ApplicationStep {
+  id        String    @id @default(cuid())
+  entryId   String
+  /// See src/lib/admissions/tracker.ts
+  kind      String
+  state     StepState @default(NOT_STARTED)
+  note      String?
+  updatedAt DateTime  @updatedAt
+
+  entry CollegeListEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@unique([entryId, kind])
+}
+
+enum ReportStatusCollege {
+  OPEN
+  FIXED
+  DISMISSED
+}
+
+model CollegeReport {
+  id        String              @id @default(cuid())
+  collegeId String
+  userId    String?
+  field     String
+  message   String
+  status    ReportStatusCollege @default(OPEN)
+  createdAt DateTime            @default(now())
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  user    User?   @relation("CollegeReportAuthor", fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+}
+
+/// The student's own deadlines and to-dos (college rounds and SAT dates are computed).
+model Deadline {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String
+  dueOn     DateTime  @db.Date
+  collegeId String?
+  note      String?
+  doneAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  college College? @relation(fields: [collegeId], references: [id], onDelete: SetNull)
+
+  @@index([userId, dueOn])
+}
+
+enum EssayKind {
+  PERSONAL
+  SUPPLEMENT
+  ACTIVITY
+  OTHER
+}
+
+model Essay {
+  id        String    @id @default(cuid())
+  userId    String
+  collegeId String?
+  kind      EssayKind @default(PERSONAL)
+  title     String
+  prompt    String?
+  wordLimit Int?
+  content   String    @default("")
+  doneAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  college  College?        @relation(fields: [collegeId], references: [id], onDelete: SetNull)
+  versions EssayVersion[]
+  feedback EssayFeedback[]
+  reviews  ReviewRequest[]
+
+  @@index([userId, updatedAt])
+}
+
+model EssayVersion {
+  id        String   @id @default(cuid())
+  essayId   String
+  name      String
+  content   String
+  createdAt DateTime @default(now())
+
+  essay Essay @relation(fields: [essayId], references: [id], onDelete: Cascade)
+
+  @@index([essayId, createdAt])
+}
+
+/// AI feedback in fixed parts (see src/lib/admissions/essay-feedback.ts). Never rewrites the essay.
+model EssayFeedback {
+  id        String   @id @default(cuid())
+  essayId   String
+  wordCount Int
+  feedback  Json
+  createdAt DateTime @default(now())
+
+  essay Essay @relation(fields: [essayId], references: [id], onDelete: Cascade)
+
+  @@index([essayId, createdAt])
+}
+
+enum ReviewState {
+  REQUESTED
+  IN_REVIEW
+  RETURNED
+  CANCELLED
+}
+
+/// Human essay review queue.
+model ReviewRequest {
+  id          String      @id @default(cuid())
+  essayId     String
+  userId      String
+  reviewerId  String?
+  state       ReviewState @default(REQUESTED)
+  /// The essay text as sent for review
+  content     String
+  studentNote String?
+  comments    String?
+  requestedAt DateTime    @default(now())
+  returnedAt  DateTime?
+
+  essay    Essay @relation(fields: [essayId], references: [id], onDelete: Cascade)
+  user     User  @relation("ReviewRequester", fields: [userId], references: [id], onDelete: Cascade)
+  reviewer User? @relation("ReviewReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+
+  @@index([state, requestedAt])
+}
+
+/// Brainstorm: the themes of the student's story.
+model StoryTheme {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  notes     String   @default("")
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model AidProfile {
+  userId      String   @id
+  /// Bands from src/lib/admissions/aid.ts
+  incomeBand  String?
+  savingsBand String?
+  currency    String   @default("USD")
+  /// "FAMILY" | "SPONSOR" | "SELF" | "MIXED"
+  payer       String?
+  /// Most the family can pay per year, in USD
+  canPayUsd   Int?
+  needsAid    Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// Aid forms checklist (CSS Profile, ISFAA, bank statement...).
+model AidFormItem {
+  id     String    @id @default(cuid())
+  userId String
+  kind   String
+  state  StepState @default(NOT_STARTED)
+  dueOn  DateTime? @db.Date
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, kind])
+}
+
+enum RecommenderState {
+  NOT_ASKED
+  ASKED
+  AGREED
+  SUBMITTED
+}
+
+model Recommender {
+  id        String           @id @default(cuid())
+  userId    String
+  name      String
+  /// "TEACHER" | "COUNSELOR" | "OTHER"
+  role      String
+  subject   String?
+  state     RecommenderState @default(NOT_ASKED)
+  askedOn   DateTime?        @db.Date
+  note      String?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ─── SAT extras ─────────────────────────────────────────────────────────────
+
+/// Saved drill settings the student can start again in one tap.
+model SavedDrill {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  /// Same shape as the drill form (see src/lib/practice)
+  config    Json
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// Index of official SAT Suite Question Bank items: ID and labels only, never the question text.
+model OfficialQuestionRef {
+  id         String @id
+  section    String
+  domain     String
+  skill      String
+  difficulty String
+  /// e.g. "SAT", "PSAT/NMSQT"
+  assessment String @default("SAT")
+
+  @@index([section, domain])
+}
+
+/// Product analytics events (also forwarded to PostHog when POSTHOG_KEY is set).
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  userId    String?
+  name      String
+  props     Json     @default("{}")
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([name, createdAt])
 }

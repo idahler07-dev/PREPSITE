@@ -7,6 +7,8 @@ import { signOut } from "@/lib/auth";
 import { goalSchema, daysUntil } from "@/lib/goals";
 import { requireApiUser } from "@/server/auth/session";
 import { audit } from "@/server/audit";
+import { track } from "@/server/analytics/events";
+import { admissionsProfileSchema, readAdmissionsForm } from "@/lib/admissions/profile";
 
 export type FormState = { ok?: boolean; errors?: Record<string, string> };
 
@@ -33,17 +35,23 @@ export async function saveGoal(_prev: FormState, form: FormData): Promise<FormSt
   const user = await requireApiUser();
   const { data, errors } = parseGoal(form);
   if (errors) return { errors };
+  // Onboarding also sends the admissions profile; a bad value there is dropped, never blocks the goal.
+  const profile = form.get("admissions") ? admissionsProfileSchema().safeParse(readAdmissionsForm(form)) : null;
   await db.user.update({
     where: { id: user.id },
-    data: { ...data, onboardedAt: user.onboardedAt ?? new Date() },
+    data: { ...data, ...(profile?.success ? profile.data : {}), onboardedAt: user.onboardedAt ?? new Date() },
   });
+  if (!user.onboardedAt) await track(user.id, "finished onboarding", { applyingUS: profile?.success ? (profile.data.applyingUS ?? null) : null });
   revalidatePath("/", "layout");
   return { ok: true };
 }
 
 export async function skipOnboarding() {
   const user = await requireApiUser();
-  if (!user.onboardedAt) await db.user.update({ where: { id: user.id }, data: { onboardedAt: new Date() } });
+  if (!user.onboardedAt) {
+    await db.user.update({ where: { id: user.id }, data: { onboardedAt: new Date() } });
+    await track(user.id, "finished onboarding", { skipped: true });
+  }
 }
 
 const nameSchema = z.string().trim().max(80);
@@ -60,8 +68,15 @@ export async function saveName(_prev: FormState, form: FormData): Promise<FormSt
 export async function deleteAccount(confirmation: string) {
   const user = await requireApiUser();
   if (confirmation.trim() !== "DELETE") return { error: "CONFIRMATION" };
-  await audit(null, "user.delete", "User", user.id, {});
-  // Cascades remove accounts, attempts, modules and responses. Reports stay, anonymized.
-  await db.user.delete({ where: { id: user.id } });
+  // Deleted for good after 7 days (daily job); signing in again before then can undo it.
+  // Cascades then remove accounts, attempts, modules and responses. Reports stay, anonymized.
+  await audit(null, "user.delete-scheduled", "User", user.id, {});
+  await db.user.update({ where: { id: user.id }, data: { deletionScheduledAt: new Date() } });
   await signOut({ redirectTo: "/" });
+}
+
+export async function undoDeleteAccount() {
+  const user = await requireApiUser();
+  await db.user.update({ where: { id: user.id }, data: { deletionScheduledAt: null } });
+  revalidatePath("/", "layout");
 }

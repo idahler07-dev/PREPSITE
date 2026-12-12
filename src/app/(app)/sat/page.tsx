@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { ScoreEntry } from "@/components/learning/score-entry";
 import { DailyQuestionButton } from "@/components/learning/review-actions";
 import { PathView, Rail, type RailData, type UnitVM } from "@/components/path/path-view";
+import { RoadmapCard } from "@/components/admissions/roadmap-card";
 
 const DAILY_QUESTIONS = 20;
 
@@ -136,6 +137,7 @@ export default async function PathPage({ searchParams }: { searchParams: Promise
     <div className="mx-auto w-full max-w-[1100px] px-4 py-6 sm:px-6 lg:py-8">
       <h1 className="sr-only">{t("title")}</h1>
       {pastCard}
+      {user.applyingUS !== false && <RoadmapCard user={user} />}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
         <aside className="min-w-0 lg:sticky lg:top-24 lg:order-2 lg:self-start">
           <Rail data={rail} questSlot={<DailyQuestionButton label={tc("dailyQuestion")} />} scoreSlot={<ScoreEntry today={todayUtc} trigger={<Button size="sm" variant="outline">{t("rail.addScore")}</Button>} />} />

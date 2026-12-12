@@ -3,6 +3,7 @@ import { requireUser } from "@/server/auth/session";
 import { bankFiltersSchema, getBankPage, getDifficultyCounts, getDomainProgress } from "@/server/bank/query";
 import { Container, PageHeader } from "@/components/layout/page-header";
 import { BankView } from "@/components/bank/bank-view";
+import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata() {
   const t = await getTranslations("bank");
@@ -18,7 +19,14 @@ export default async function QuestionBankPage({ searchParams }: { searchParams:
   const [page, counts, progress] = await Promise.all([getBankPage(user.id, filters), getDifficultyCounts(user.id, filters), getDomainProgress(user.id, filters.section)]);
   return (
     <Container className="space-y-6">
-      <PageHeader title={t("title")} />
+      <PageHeader
+        title={t("title")}
+        actions={
+          <Link href="/question-bank/official" className="text-sm font-semibold text-primary hover:underline">
+            {t("officialLink")}
+          </Link>
+        }
+      />
       <BankView filters={filters} page={page} counts={counts} progress={progress} />
     </Container>
   );

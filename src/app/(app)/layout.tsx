@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
-import { getCurrentUser, isOwner } from "@/server/auth/session";
+import { getFormatter, getTranslations } from "next-intl/server";
+import { DeletionBanner } from "@/components/account/deletion-banner";
+import { getCurrentUser, isOwner, isReviewer } from "@/server/auth/session";
 import { AppShell, ShellMenuButton, type ShellItem, type ShellTabs } from "@/components/layout/app-shell";
 import { TopStats } from "@/components/layout/top-stats";
 import { topBarStats } from "@/server/stats/topbar";
@@ -41,10 +42,22 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     { key: "path", href: "/sat", label: t("path"), match: ["/dashboard", "/plan", "/onboarding"] },
     { key: "practice", href: "/practice", label: t("practice"), match: ["/question-bank", "/review", "/vocab", "/attempts"] },
     { key: "tests", href: "/mocks", label: t("tests") },
+    { key: "colleges", href: "/colleges", label: t("colleges"), match: ["/deadlines", "/essays", "/aid", "/applications", "/counselor"] },
     { key: "progress", href: "/analytics", label: t("progress"), match: ["/history"] },
     { key: "profile", href: "/settings", label: t("profile"), match: ["/billing"] },
   ];
   const tabs: ShellTabs[] = [
+    {
+      parent: "/colleges",
+      items: [
+        { key: "colleges", href: "/colleges", label: t("collegeSearch"), match: ["/colleges/compare", "/colleges/discover"] },
+        { key: "list", href: "/colleges/list", label: t("myList"), match: ["/colleges/rank"] },
+        { key: "deadlines", href: "/deadlines", label: t("deadlines") },
+        { key: "essays", href: "/essays", label: t("essays") },
+        { key: "applications", href: "/applications", label: t("applications") },
+        { key: "aid", href: "/aid", label: t("aid") },
+      ],
+    },
     {
       parent: "/practice",
       items: [
@@ -71,11 +84,18 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   ];
   const more: ShellItem[] = [
     { key: "plan", href: "/plan", label: t("plan") },
+    { key: "counselor", href: "/counselor", label: t("counselor") },
+    { key: "diagnostic", href: "/diagnostic", label: t("diagnostic") },
     { key: "resources", href: "/resources", label: t("resources") },
+    ...(isReviewer(user) ? [{ key: "reviews", href: "/reviews", label: t("reviews") } as const] : []),
     ...(isOwner(user) ? [{ key: "admin", href: "/manage", label: t("manage") } as const] : []),
   ];
 
   const c = await getTranslations("common");
+  const format = await getFormatter();
+  const deletion = user.deletionScheduledAt ? (
+    <DeletionBanner date={format.dateTime(new Date(user.deletionScheduledAt.getTime() + 7 * 86_400_000), { dateStyle: "long" })} />
+  ) : null;
   const stats = await topBarStats(user.id, user.timeZone);
 
   const topBar = (
@@ -106,7 +126,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <AppShell items={items} more={more} tabs={tabs} topBar={topBar} banner={demo}>
+    <AppShell items={items} more={more} tabs={tabs} topBar={topBar} banner={deletion ?? demo}>
       <PageTransition>{children}</PageTransition>
       <CommandPaletteHost signedIn />
     </AppShell>

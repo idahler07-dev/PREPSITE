@@ -22,9 +22,18 @@ import {
   Shield,
   User,
   Zap,
+  GraduationCap,
+  FileText,
+  CalendarClock,
+  Wallet,
+  ListTodo,
+  MessagesSquare,
+  Inbox,
+  Gauge,
   type LucideIcon,
 } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
+import { activeItemHref } from "@/lib/nav";
 import { Logo } from "@/components/layout/logo";
 import { MenuBars } from "@/components/ui/menu-bars";
 import { fade, spring } from "@/lib/motion";
@@ -50,6 +59,15 @@ const ICONS: Record<string, LucideIcon> = {
   billing: CreditCard,
   settings: Settings,
   admin: Shield,
+  colleges: GraduationCap,
+  list: ListChecks,
+  essays: FileText,
+  deadlines: CalendarClock,
+  aid: Wallet,
+  applications: ListTodo,
+  counselor: MessagesSquare,
+  reviews: Inbox,
+  diagnostic: Gauge,
 };
 
 export interface ShellItem {
@@ -251,9 +269,9 @@ export function AppShell({
                       </Dialog.Close>
                     </div>
                     <m.nav className="flex flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-3 py-4" aria-label={t("more")} variants={reduce ? undefined : listVariants} initial="closed" animate="open">
-                      {[...tabs.flatMap((g) => g.items), ...more].map((i) => {
+                      {[...tabs.flatMap((g) => g.items), ...more].map((i, _, all) => {
                         const Icon = ICONS[i.key] ?? Route;
-                        const active = isActive(pathname, i);
+                        const active = i.href === activeItemHref(pathname, all);
                         return (
                           <m.div key={i.href} variants={reduce ? undefined : itemVariants}>
                             <Link
@@ -282,7 +300,7 @@ export function AppShell({
 
 /** Tabs inside a destination: the highlight glides between them like liquid. */
 function SectionTabs({ items, pathname }: { items: ShellItem[]; pathname: string }) {
-  const activeHref = items.find((i) => isActive(pathname, i))?.href ?? null;
+  const activeHref = activeItemHref(pathname, items);
   return (
     <div className="border-b border-border bg-background/80">
       <LiquidGroup
@@ -293,7 +311,7 @@ function SectionTabs({ items, pathname }: { items: ShellItem[]; pathname: string
       >
         {items.map((i) => {
           const Icon = ICONS[i.key] ?? Route;
-          const active = isActive(pathname, i);
+          const active = i.href === activeHref;
           return (
             <Link
               key={i.href}

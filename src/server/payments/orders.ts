@@ -1,4 +1,5 @@
 import "server-only";
+import { track } from "@/server/analytics/events";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
@@ -143,6 +144,7 @@ export async function markPaid(orderId: string, opts: { providerRef?: string } =
   if (paid) {
     await audit(paid.userId, "order.paid", "Order", paid.id, { number: paid.number, amount: paid.amount, currency: paid.currency, provider: paid.provider });
     await sendReceipt(paid.id).catch((e) => console.error("[billing] receipt", e));
+    await track(paid.userId, "upgraded", { planId: paid.planId, provider: paid.provider });
   }
   return !!paid;
 }

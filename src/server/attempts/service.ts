@@ -12,6 +12,8 @@ import { HttpError } from "@/server/http";
 import { afterMockModule, scoreAttempt } from "@/server/mock/service";
 import { assertQuestionAllowance } from "@/server/billing/entitlement";
 import { recordOutcomes } from "@/server/review/service";
+import { track } from "@/server/analytics/events";
+import { DIAGNOSTIC_SIZE, pickDiagnostic } from "@/lib/practice/diagnostic";
 
 /** Answers saved this long after the deadline are still accepted (network delays). */
 export const DEADLINE_GRACE_MS = 30_000;
@@ -406,6 +408,12 @@ export async function submitModule(attemptId: string, userId: string, moduleId: 
       data: { status: "COMPLETED", completedAt: now, correctCount: correct, totalCount: total, currentModule: m.index, breakEndsAt: null },
     });
     await scoreAttempt(attemptId);
+    const isDiagnostic = (attempt.config as { diagnostic?: boolean } | null)?.diagnostic === true;
+    await track(
+      userId,
+      isDiagnostic ? "finished diagnostic" : attempt.kind === "MOCK" || attempt.kind === "SECTION" || attempt.kind === "MODULE" ? "test done" : "practice set done",
+      { kind: attempt.kind, correct, total },
+    );
     return { completed: true };
   }
   const next = attempt.modules.find((x) => !x.submittedAt && x.id !== m.id);
@@ -481,4 +489,64 @@ export async function saveCalculatorState(attemptId: string, userId: string, sta
   if (attempt.status !== "IN_PROGRESS") throw new HttpError(409, "NOT_IN_PROGRESS");
   await db.attempt.update({ where: { id: attemptId }, data: { calculatorState: state as object } });
   return { ok: true };
+}
+
+// ─── Diagnostic ──────────────────────────────────────────────────────────────
+
+/** A 20-question diagnostic across every domain, answers shown at the end. Counts against the free allowance like any drill. */
+export async function createDiagnostic(userId: string) {
+  const candidates = await db.question.findMany({
+    where: { status: "PUBLISHED" },
+    select: { id: true, section: true, domain: true, difficulty: true },
+    take: 5000,
+  });
+  const ids = pickDiagnostic(candidates, seededRandom(randomInt(2 ** 31)));
+  if (ids.length === 0) throw new HttpError(422, "NO_QUESTIONS");
+  await assertQuestionAllowance(userId, ids.length);
+  const config = drillConfigSchema.parse({ count: Math.min(ids.length, DIAGNOSTIC_SIZE), feedback: "END", questionIds: ids, unseenFirst: false });
+  return db.attempt.create({
+    data: {
+      userId,
+      kind: "DRILL",
+      config: { ...config, diagnostic: true } as Prisma.InputJsonValue,
+      feedbackMode: "END",
+      timed: false,
+      modules: {
+        create: {
+          index: 0,
+          section: null,
+          startedAt: new Date(),
+          responses: { create: ids.map((questionId, position) => ({ questionId, position })) },
+        },
+      },
+    },
+    select: { id: true },
+  });
+}
+
+/** The student's latest finished diagnostic, with what is needed for the range and weak skills. */
+export async function latestDiagnostic(userId: string) {
+  const attempt = await db.attempt.findFirst({
+    where: { userId, kind: "DRILL", status: "COMPLETED", config: { path: ["diagnostic"], equals: true } },
+    orderBy: { completedAt: "desc" },
+    select: {
+      id: true,
+      completedAt: true,
+      modules: { select: { responses: { select: { isCorrect: true, question: { select: { section: true, skill: true, difficulty: true } } } } } },
+    },
+  });
+  if (!attempt) return null;
+  const answers = attempt.modules.flatMap((m) =>
+    m.responses.map((r) => ({ section: r.question.section, skill: r.question.skill, difficulty: r.question.difficulty, correct: r.isCorrect === true })),
+  );
+  return { id: attempt.id, completedAt: attempt.completedAt, answers };
+}
+
+/** An unfinished diagnostic to continue, if any. */
+export async function openDiagnostic(userId: string) {
+  return db.attempt.findFirst({
+    where: { userId, kind: "DRILL", status: "IN_PROGRESS", config: { path: ["diagnostic"], equals: true } },
+    orderBy: { createdAt: "desc" },
+    select: { id: true },
+  });
 }
