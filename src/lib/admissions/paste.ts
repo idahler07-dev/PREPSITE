@@ -33,9 +33,9 @@ export function matchCollege(line: string, colleges: NameRow[]): NameRow | null 
   const exact = norm.find((x) => x.n === q);
   if (exact) return exact.c;
   const starts = norm.filter((x) => x.n.startsWith(q));
-  if (starts.length === 1) return starts[0].c;
+  if (starts.length === 1) return starts[0]!.c;
   const words = q.split(" ");
   const all = norm.filter((x) => words.every((w) => x.n.split(" ").includes(w)));
-  if (all.length >= 1) return all.sort((a, b) => a.n.length - b.n.length)[0].c;
+  if (all.length >= 1) return all.sort((a, b) => a.n.length - b.n.length)[0]!.c;
   return null;
 }

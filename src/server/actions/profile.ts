@@ -60,8 +60,15 @@ export async function saveName(_prev: FormState, form: FormData): Promise<FormSt
 export async function deleteAccount(confirmation: string) {
   const user = await requireApiUser();
   if (confirmation.trim() !== "DELETE") return { error: "CONFIRMATION" };
-  await audit(null, "user.delete", "User", user.id, {});
-  // Cascades remove accounts, attempts, modules and responses. Reports stay, anonymized.
-  await db.user.delete({ where: { id: user.id } });
+  // Deleted for good after 7 days (daily job); signing in again before then can undo it.
+  // Cascades then remove accounts, attempts, modules and responses. Reports stay, anonymized.
+  await audit(null, "user.delete-scheduled", "User", user.id, {});
+  await db.user.update({ where: { id: user.id }, data: { deletionScheduledAt: new Date() } });
   await signOut({ redirectTo: "/" });
+}
+
+export async function undoDeleteAccount() {
+  const user = await requireApiUser();
+  await db.user.update({ where: { id: user.id }, data: { deletionScheduledAt: null } });
+  revalidatePath("/", "layout");
 }

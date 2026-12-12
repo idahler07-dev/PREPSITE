@@ -20,7 +20,7 @@ export function applyChoice(r: Ratings, winner: string, loser: string): Ratings 
 /** Every pair once, in a stable order (n·(n−1)/2 questions). */
 export function allPairs(ids: string[]): [string, string][] {
   const pairs: [string, string][] = [];
-  for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) pairs.push([ids[i], ids[j]]);
+  for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) pairs.push([ids[i]!, ids[j]!]);
   return pairs;
 }
 

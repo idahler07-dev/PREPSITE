@@ -896,6 +896,14 @@
         "renewals": {
           "label": "Plan renewals",
           "help": "3 days and 1 day before premium ends."
+        },
+        "deadlines": {
+          "label": "Deadline reminders",
+          "help": "14, 7 and 1 days before each deadline on your list."
+        },
+        "parentReport": {
+          "label": "Parent weekly report",
+          "help": "A short weekly summary for the parent email you added."
         }
       },
       "telegramHint": "Telegram messages need a sign-in with Telegram.",
@@ -1992,6 +2000,16 @@
       "subject": "{name}: your premium ends in {days, plural, one {# day} other {# days}}",
       "body": "Your premium access ends on {date} ({days, plural, one {in # day} other {in # days}}). Renew to keep unlimited practice, practice tests and the AI tutor.",
       "cta": "Renew"
+    },
+    "deadlines": {
+      "subject": "{title}: {days, plural, one {tomorrow} other {in # days}}",
+      "body": "{title} is due on {date} ({days, plural, one {tomorrow} other {in # days}}). Open your deadlines to check what's left.",
+      "cta": "See my deadlines"
+    },
+    "parentReport": {
+      "subject": "{name}'s week on {site}",
+      "body": "{summary}",
+      "cta": "Open {site}"
     }
   },
   "demo": {

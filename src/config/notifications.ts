@@ -1,13 +1,13 @@
 /** Notification kinds, channels and their defaults. Students change them in Settings. */
-export const NOTIFICATION_KINDS = ["study", "streak", "newTests", "renewals"] as const;
+export const NOTIFICATION_KINDS = ["study", "streak", "newTests", "renewals", "deadlines", "parentReport"] as const;
 export const NOTIFICATION_CHANNELS = ["email", "telegram"] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 export type NotificationChannel = (typeof NOTIFICATION_CHANNELS)[number];
 export type NotificationPrefs = Record<NotificationChannel, Record<NotificationKind, boolean>>;
 
 export const DEFAULT_PREFS: NotificationPrefs = {
-  email: { study: false, streak: true, newTests: true, renewals: true },
-  telegram: { study: true, streak: true, newTests: true, renewals: true },
+  email: { study: false, streak: true, newTests: true, renewals: true, deadlines: true, parentReport: true },
+  telegram: { study: true, streak: true, newTests: true, renewals: true, deadlines: true, parentReport: false },
 };
 
 /** Evening reminders go out at this hour (site time zone) to students who haven't practised today. */
