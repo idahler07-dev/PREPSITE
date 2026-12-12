@@ -44,7 +44,7 @@ export async function sendReceipt(orderId: string) {
     [tr("receipt.paidAt"), date(order.paidAt ?? new Date())],
     ...(order.subscription ? ([[tr("receipt.validUntil"), date(order.subscription.endsAt)]] as [string, string][]) : []),
   ];
-  const url = `${siteUrl()}/${loc}/billing/receipts/${order.id}`;
+  const url = `${siteUrl()}/settings/billing/receipts/${order.id}`;
   if (order.user.email) await sendMail(await receiptEmail(order.user.email, loc, { number: order.number, lines, url }));
   if (order.user.telegramId) await sendTelegram(order.user.telegramId, `${tr("telegram.paid", { name: siteConfig.name })}\n${lines.map(([k, v]) => `${k}: ${v}`).join("\n")}`);
 }
@@ -61,7 +61,7 @@ export async function sendRenewalReminder(
   await notify(user, "renewals", key, (t) => ({
     subject: t("renewal.subject", { name: siteConfig.name, days }),
     body: t("renewal.body", { days, date: endsOn }),
-    path: "/billing",
+    path: "/settings/billing",
     cta: t("renewal.cta"),
   }));
 }

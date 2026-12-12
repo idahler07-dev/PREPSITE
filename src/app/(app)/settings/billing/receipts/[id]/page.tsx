@@ -9,7 +9,7 @@ import { PrintButton } from "@/components/billing/print-button";
 
 export default async function ReceiptPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const user = await requireUser(`/billing/receipts/${id}`);
+  const user = await requireUser(`/settings/billing/receipts/${id}`);
   const order = await db.order.findUnique({ where: { id }, include: { user: { select: { name: true, email: true } }, subscription: true } });
   if (!order || (order.userId !== user.id && !isOwner(user)) || (order.status !== "PAID" && order.status !== "REFUNDED")) notFound();
   const t = await getTranslations("billing");

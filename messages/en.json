@@ -83,7 +83,7 @@
     "mistakes": "Mistakes",
     "analytics": "Analytics",
     "mockTests": "Mock tests",
-    "manage": "Manage",
+    "manage": "Admin",
     "questionBank": "Question bank",
     "drills": "Drills",
     "tests": "Tests",
@@ -97,10 +97,24 @@
     "deadlines": "Deadlines",
     "essays": "Essays",
     "applications": "Applications",
-    "aid": "Aid",
+    "aid": "Financial aid",
     "counselor": "AI counselor",
     "diagnostic": "Diagnostic test",
-    "reviews": "Essay reviews"
+    "reviews": "Essay reviews",
+    "satPrep": "SAT prep",
+    "admissions": "Admissions",
+    "studyPlan": "Study plan",
+    "practiceTests": "Practice tests",
+    "fullTests": "Full tests",
+    "allQuestions": "All questions",
+    "officialIds": "Official question IDs",
+    "discover": "Discover",
+    "compare": "Compare",
+    "rank": "Rank",
+    "myEssays": "My essays",
+    "brainstorm": "Brainstorm",
+    "sat": "SAT",
+    "ai": "AI"
   },
   "footer": {
     "disclaimer": "SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.",
@@ -120,7 +134,9 @@
     "social": "Follow us",
     "telegram": "Telegram",
     "instagram": "Instagram",
-    "youtube": "YouTube"
+    "youtube": "YouTube",
+    "scoreCalculator": "Score calculator",
+    "resourcesTitle": "Resources"
   },
   "theme": {
     "label": "Theme",
@@ -1104,7 +1120,11 @@
       "vocab": "Vocabulary",
       "analytics": "Analytics",
       "colleges": "Colleges",
-      "collegeReports": "College reports"
+      "collegeReports": "College reports",
+      "groupContent": "SAT content",
+      "groupAdmissions": "Admissions",
+      "groupPeople": "Students and sales",
+      "groupInsights": "Insights"
     },
     "overview": {
       "title": "Overview",
@@ -2084,7 +2104,11 @@
     "xp": "{count} XP",
     "score": "Estimated score {score}",
     "noScore": "No estimate yet",
-    "daysLeft": "{days, plural, =0 {Test day} one {# day to your SAT} other {# days to your SAT}}"
+    "daysLeft": "{days, plural, =0 {Test day} one {# day to your SAT} other {# days to your SAT}}",
+    "toggleSection": "Show or hide {section}",
+    "sectionPages": "{section} pages",
+    "pageTabs": "Pages in {page}",
+    "tabBar": "Main sections"
   },
   "analytics": {
     "title": "Analytics",

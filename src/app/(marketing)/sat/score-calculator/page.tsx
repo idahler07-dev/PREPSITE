@@ -28,7 +28,7 @@ export default async function ScoreCalculatorPage() {
         </span>
         <h1 className="relative font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{t("title")}</h1>
       </header>
-      <ScoreCalculator ctaHref={user ? "/practice" : "/login"} />
+      <ScoreCalculator ctaHref={user ? "/sat/practice" : "/login"} />
     </div>
   );
 }

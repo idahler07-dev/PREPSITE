@@ -10,11 +10,11 @@ test("free limit → upgrade with the test provider → premium unlocked, receip
 
   // Two quick drills use up the 20 free questions for today; the third is refused.
   for (let i = 0; i < 2; i++) {
-    await page.goto("/practice");
+    await page.goto("/sat/practice");
     await page.getByRole("button", { name: "10 math questions" }).click();
     await expect(page).toHaveURL(/\/test\//);
   }
-  await page.goto("/practice");
+  await page.goto("/sat/practice");
   await page.getByRole("button", { name: "10 math questions" }).click();
   await expect(page.getByText(/You've used today's free practice questions/)).toBeVisible();
 
@@ -28,7 +28,7 @@ test("free limit → upgrade with the test provider → premium unlocked, receip
   await page.getByRole("button", { name: "Pay (test)" }).click();
   await expect(page.getByText("Payment received. Premium is active")).toBeVisible();
 
-  await page.goto("/billing");
+  await page.goto("/settings/billing");
   await expect(page.getByText("Premium", { exact: true }).filter({ visible: true })).toBeVisible();
   await expect(page.getByRole("cell", { name: "Paid" })).toBeVisible();
   await page.getByRole("link", { name: "Receipt" }).click();
@@ -41,7 +41,7 @@ test("free limit → upgrade with the test provider → premium unlocked, receip
     .toBe(true);
 
   // Premium: practice is no longer limited.
-  await page.goto("/practice");
+  await page.goto("/sat/practice");
   await page.getByRole("button", { name: "10 math questions" }).click();
   await expect(page).toHaveURL(/\/test\//);
 });

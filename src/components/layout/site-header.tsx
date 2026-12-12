@@ -19,7 +19,8 @@ export async function SiteHeader() {
   const items = [
     { href: "/#how", label: h("how") },
     { href: "/sat/score-calculator", label: h("calc") },
-    { href: "/#pricing", label: h("pricing") },
+    { href: "/resources", label: t("resources") },
+    { href: "/pricing", label: h("pricing") },
   ];
 
   return (
@@ -47,7 +48,7 @@ export async function SiteHeader() {
             <>
               <ThemeSync theme={user.theme} />
               <Button asChild size="sm" className="hidden sm:inline-flex">
-                <Link href="/sat">{h("dashboard")}</Link>
+                <Link href="/home">{h("dashboard")}</Link>
               </Button>
               <UserMenu name={user.name} email={user.email} isOwner={isOwner(user)} />
             </>

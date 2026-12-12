@@ -327,7 +327,7 @@ function NodeButton({ node, unitSize, rw, dueReviews }: { node: NodeVM; unitSize
                   <div className="mt-4">
                     {node.kind === "review" ? (
                       <Button asChild className="w-full">
-                        <Link href="/review">{t("review")}</Link>
+                        <Link href="/sat/review">{t("review")}</Link>
                       </Button>
                     ) : (
                       <Button className="w-full" onClick={go} disabled={pending} variant={done ? "outline" : "default"}>

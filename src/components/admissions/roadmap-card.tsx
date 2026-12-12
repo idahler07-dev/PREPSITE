@@ -12,7 +12,7 @@ import { deadlineLabels } from "@/server/admissions/labels";
 
 const LINKS: Record<(typeof ROADMAP_STEPS)[number], string> = {
   PROFILE: "/settings",
-  SAT: "/sat",
+  SAT: "/home",
   LIST: "/colleges/list",
   ESSAYS: "/essays",
   APPLY: "/applications",

@@ -16,7 +16,7 @@ export async function generateMetadata() {
 }
 
 export default async function PlanPage() {
-  const user = await requireUser("/plan");
+  const user = await requireUser("/sat/plan");
   const t = await getTranslations("coach");
   const tx = await getTranslations("taxonomy");
   const row = await currentPlan(user.id);

@@ -471,7 +471,7 @@ export async function getResults(attemptId: string, userId: string) {
 /** The validated "Back to bank" link stored in a drill's config, if any. */
 export function returnToOf(config: unknown): string | null {
   const v = (config as { returnTo?: unknown } | null)?.returnTo;
-  return typeof v === "string" && /^\/question-bank(\?[^\s]*)?$/.test(v) ? v : null;
+  return typeof v === "string" && /^\/(?:sat\/)?question-bank(\?[^\s]*)?$/.test(v) ? v : null;
 }
 
 // ─── Calculator state ────────────────────────────────────────────────────────

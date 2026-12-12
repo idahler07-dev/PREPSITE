@@ -8,7 +8,7 @@ test("sign up → onboarding → drill → results → dashboard", async ({ page
   await expect(page).toHaveURL(/\/onboarding$/);
   await page.getByLabel("Target score").fill("1400");
   await page.getByRole("button", { name: "Save and continue" }).click();
-  await expect(page).toHaveURL(/\/practice$/);
+  await expect(page).toHaveURL(/\/sat\/practice$/);
 
   await page.getByRole("button", { name: "10 math questions" }).click();
   await expect(page).toHaveURL(/\/test\//);
@@ -28,14 +28,14 @@ test("sign up → onboarding → drill → results → dashboard", async ({ page
   await expect(page.getByText(/^(sample|mk)-/i)).toHaveCount(0); // question codes only appear in the question bank
 
   // The path now has a first lesson to start, and the top bar shows XP.
-  await page.goto("/sat");
+  await page.goto("/home");
   await expect(page.getByRole("heading", { name: "Information and Ideas" }).filter({ visible: true })).toBeVisible();
 });
 
 test("answers survive a reload in the middle of a drill", async ({ page }) => {
   await signIn(page, uniqueEmail("reload"), "link");
   await page.getByRole("button", { name: "Skip for now" }).click();
-  await page.goto("/practice");
+  await page.goto("/sat/practice");
   await page.getByRole("button", { name: "10 reading & writing questions" }).click();
   await expect(page).toHaveURL(/\/test\//);
   await page.getByRole("radio", { name: "Choice C" }).check({ force: true });

@@ -104,7 +104,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
               </TableCell>
               <TableCell className="space-x-2 whitespace-nowrap">
                 {(o.status === "PAID" || o.status === "REFUNDED") && (
-                  <Link href={`/billing/receipts/${o.id}`} className="text-sm underline">
+                  <Link href={`/settings/billing/receipts/${o.id}`} className="text-sm underline">
                     {tb("page.receipt")}
                   </Link>
                 )}

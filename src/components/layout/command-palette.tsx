@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { Command } from "cmdk";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { BookOpen, CalendarDays, ClipboardList, CreditCard, History, LayoutDashboard, Library, Monitor, Moon, NotebookPen, Search, Settings, Sun, Target, Zap } from "lucide-react";
+import { BookOpen, CreditCard, LayoutDashboard, Library, Monitor, Moon, Search, Sun, Target, Zap } from "lucide-react";
+import { navForRoles } from "@/config/navigation";
+import { NAV_ICONS } from "@/components/layout/nav-icons";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useRouter } from "@/i18n/navigation";
 import { DOMAINS } from "@/lib/taxonomy";
@@ -12,7 +14,7 @@ import { useStartDrill } from "@/components/practice/use-start-drill";
 
 const KEY_ESC = "Esc";
 
-/** Ctrl/Cmd + K: jump to pages, start a drill on any domain, change settings. */
+/** Ctrl/Cmd + K: jump to any page (grouped like the sidebar), start a drill on any domain, change the theme. */
 export function CommandPalette({ signedIn, openOnMount = false }: { signedIn: boolean; openOnMount?: boolean }) {
   const t = useTranslations("command");
   const nav = useTranslations("nav");
@@ -44,24 +46,25 @@ export function CommandPalette({ signedIn, openOnMount = false }: { signedIn: bo
     fn();
   };
 
-  const pages = signedIn
-    ? [
-        { href: "/sat", label: nav("dashboard"), icon: LayoutDashboard },
-        { href: "/practice", label: nav("practice"), icon: Zap },
-        { href: "/mocks", label: nav("mocks"), icon: ClipboardList },
-        { href: "/plan", label: nav("plan"), icon: CalendarDays },
-        { href: "/review", label: nav("review"), icon: NotebookPen },
-        { href: "/vocab", label: nav("vocab"), icon: BookOpen },
-        { href: "/history", label: nav("history"), icon: History },
-        { href: "/resources", label: nav("resources"), icon: Library },
-      ]
-    : [
-        { href: "/", label: nav("home"), icon: LayoutDashboard },
-        { href: "/pricing", label: nav("pricing"), icon: CreditCard },
-        { href: "/resources", label: nav("resources"), icon: Library },
-        { href: "/faq", label: nav("faq"), icon: BookOpen },
-        { href: "/login", label: nav("signIn"), icon: Target },
-      ];
+  // Signed in: every app page, grouped like the sidebar (role-only pages left out).
+  const sections = navForRoles({ owner: false, reviewer: false }).map((sec) => ({
+    key: sec.key,
+    heading: sec.label ? nav(sec.label) : t("pages"),
+    pages: sec.items.flatMap((i) => [
+      { href: i.href, label: nav(i.label), icon: NAV_ICONS[i.key] },
+      ...(i.tabs ?? []).filter((tab) => tab.href !== i.href).map((tab) => ({ href: tab.href, label: nav(tab.label), icon: NAV_ICONS[tab.key] })),
+    ]),
+  }));
+  const publicPages = [
+    { href: "/", label: nav("home"), icon: LayoutDashboard },
+    { href: "/pricing", label: nav("pricing"), icon: CreditCard },
+    { href: "/resources", label: nav("resources"), icon: Library },
+    { href: "/faq", label: nav("faq"), icon: BookOpen },
+    { href: "/login", label: nav("signIn"), icon: Target },
+  ];
+  const groups = signedIn
+    ? [...sections, { key: "help", heading: nav("resources"), pages: [{ href: "/resources", label: nav("resources"), icon: Library }] }]
+    : [{ key: "pages", heading: t("pages"), pages: publicPages }];
 
   const item = "flex cursor-pointer items-center gap-3 rounded-[var(--radius-input)] px-3 py-2.5 text-sm aria-selected:bg-primary-soft aria-selected:text-foreground [&_svg]:size-4 [&_svg]:text-muted-foreground";
   const group = "px-1 py-1 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-muted-foreground";
@@ -79,13 +82,15 @@ export function CommandPalette({ signedIn, openOnMount = false }: { signedIn: bo
           </div>
           <Command.List className="overflow-y-auto p-1">
             <Command.Empty className="px-4 py-8 text-center text-sm text-muted-foreground">{t("empty")}</Command.Empty>
-            <Command.Group heading={t("pages")} className={group}>
-              {pages.map((p) => (
-                <Command.Item key={p.href} value={p.label} onSelect={run(() => router.push(p.href))} className={item}>
-                  <p.icon aria-hidden /> {p.label}
-                </Command.Item>
-              ))}
-            </Command.Group>
+            {groups.map((g) => (
+              <Command.Group key={g.key} heading={g.heading} className={group}>
+                {g.pages.map((p) => (
+                  <Command.Item key={p.href} value={`${g.heading} ${p.label}`} onSelect={run(() => router.push(p.href))} className={item}>
+                    <p.icon aria-hidden /> {p.label}
+                  </Command.Item>
+                ))}
+              </Command.Group>
+            ))}
             {signedIn && (
               <Command.Group heading={t("drills")} className={group}>
                 <Command.Item value={t("drillSection", { section: tx("sections.RW") })} onSelect={run(() => launch({ section: "RW", count: 10 }))} className={item}>
@@ -102,16 +107,6 @@ export function CommandPalette({ signedIn, openOnMount = false }: { signedIn: bo
               </Command.Group>
             )}
             <Command.Group heading={t("settings")} className={group}>
-              {signedIn && (
-                <>
-                  <Command.Item value={nav("settings")} onSelect={run(() => router.push("/settings"))} className={item}>
-                    <Settings aria-hidden /> {nav("settings")}
-                  </Command.Item>
-                  <Command.Item value={nav("billing")} onSelect={run(() => router.push("/billing"))} className={item}>
-                    <CreditCard aria-hidden /> {nav("billing")}
-                  </Command.Item>
-                </>
-              )}
               <Command.Item value={`${th("label")} ${th("light")}`} onSelect={run(() => setTheme("light"))} className={item}>
                 <Sun aria-hidden /> {t("themeTo", { theme: th("light") })}
               </Command.Item>

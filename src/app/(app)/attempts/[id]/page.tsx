@@ -63,7 +63,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
           <>
             {r.correct < r.total && (
               <Button asChild variant="secondary">
-                <Link href="/review">{t("reviewMistakes")}</Link>
+                <Link href="/sat/review">{t("reviewMistakes")}</Link>
               </Button>
             )}
             {r.returnTo ? (
@@ -72,7 +72,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
               </Button>
             ) : (
               <Button asChild>
-                <Link href="/practice">{t("practiceAgain")}</Link>
+                <Link href="/sat/practice">{t("practiceAgain")}</Link>
               </Button>
             )}
           </>

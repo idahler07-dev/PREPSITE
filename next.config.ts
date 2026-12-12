@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { MOVED_PATHS } from "./src/config/navigation";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -23,6 +24,12 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     serverActions: { bodySizeLimit: "8mb" },
+  },
+  // SAT pages moved under /sat and billing under /settings (Dec 2026): old links and bookmarks keep working.
+  async redirects() {
+    return MOVED_PATHS.map(({ from, to, exact }) =>
+      exact ? { source: from, destination: to, permanent: false } : { source: `${from}/:path*`, destination: `${to}/:path*`, permanent: false },
+    );
   },
   async headers() {
     return [

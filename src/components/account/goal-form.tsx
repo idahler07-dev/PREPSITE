@@ -27,7 +27,7 @@ export function GoalForm({
 
   useEffect(() => {
     if (!state.ok) return;
-    if (mode === "onboarding") router.push("/practice");
+    if (mode === "onboarding") router.push("/sat/practice");
     else toast.success(s("saved"));
   }, [state, mode, router, s]);
 
@@ -69,7 +69,7 @@ export function GoalForm({
             variant="ghost"
             onClick={async () => {
               await skipOnboarding();
-              router.push("/sat");
+              router.push("/home");
             }}
           >
             {t("skip")}

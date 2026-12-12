@@ -27,6 +27,6 @@ test("find a college, add it, see its deadlines, start its essay", async ({ page
 test("diagnostic page offers a start", async ({ page }) => {
   await signIn(page, uniqueEmail("diag"));
   await page.getByRole("button", { name: "Skip for now" }).click();
-  await page.goto("/diagnostic");
+  await page.goto("/sat/diagnostic");
   await expect(page.getByRole("button", { name: "Start the diagnostic" })).toBeVisible();
 });

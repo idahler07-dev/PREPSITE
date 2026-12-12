@@ -12,7 +12,7 @@ export async function generateMetadata() {
 
 /** Every published question with the student's own results; filters live in the URL. */
 export default async function QuestionBankPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const user = await requireUser("/question-bank");
+  const user = await requireUser("/sat/question-bank");
   const t = await getTranslations("bank");
   const sp = await searchParams;
   const filters = bankFiltersSchema.parse(Object.fromEntries(Object.entries(sp).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v])));
@@ -22,7 +22,7 @@ export default async function QuestionBankPage({ searchParams }: { searchParams:
       <PageHeader
         title={t("title")}
         actions={
-          <Link href="/question-bank/official" className="text-sm font-semibold text-primary hover:underline">
+          <Link href="/sat/question-bank/official" className="text-sm font-semibold text-primary hover:underline">
             {t("officialLink")}
           </Link>
         }
