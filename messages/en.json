@@ -106,8 +106,6 @@
     "studyPlan": "Study plan",
     "practiceTests": "Practice tests",
     "fullTests": "Full tests",
-    "allQuestions": "All questions",
-    "officialIds": "Official question IDs",
     "discover": "Discover",
     "compare": "Compare",
     "rank": "Rank",
@@ -2236,8 +2234,7 @@
     "previous": "Previous",
     "next": "Next",
     "flagged": "Flagged",
-    "spr": "Typed answer",
-    "officialLink": "Official College Board question IDs"
+    "spr": "Typed answer"
   },
   "landing": {
     "nav": {
@@ -3525,25 +3522,5 @@
     "weakRow": "{skill}: {correct} of {total} right",
     "review": "Review answers",
     "plan": "Open your study plan"
-  },
-  "official": {
-    "title": "Official question IDs",
-    "description": "College Board's free SAT question bank, listed by ID, skill and difficulty.",
-    "howTo": "We list the IDs and labels only. To read a question, search its ID in College Board's own bank.",
-    "openBank": "Open the SAT Suite Question Bank",
-    "section": "Section",
-    "domain": "Domain",
-    "skill": "Skill",
-    "difficulty": "Difficulty",
-    "id": "Question ID",
-    "all": "All",
-    "filter": "Show",
-    "count": "{n, plural, one {# question} other {# questions}}",
-    "empty": "No question IDs match. The list may not be loaded yet.",
-    "commandOfEvidence": "Command of Evidence",
-    "pages": "Pages",
-    "prev": "Previous",
-    "next": "Next",
-    "pageOf": "Page {page} of {pages}"
   }
 }

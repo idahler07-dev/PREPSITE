@@ -26,7 +26,6 @@ export type NavIcon =
   | "diagnostic"
   | "review"
   | "bank"
-  | "official"
   | "vocab"
   | "progress"
   | "history"
@@ -129,15 +128,7 @@ export const APP_NAV: NavSectionDef[] = [
         ],
       },
       { key: "review", href: "/sat/review", label: "review" },
-      {
-        key: "bank",
-        href: "/sat/question-bank",
-        label: "questionBank",
-        tabs: [
-          { key: "bank", href: "/sat/question-bank", label: "allQuestions" },
-          { key: "official", href: "/sat/question-bank/official", label: "officialIds" },
-        ],
-      },
+      { key: "bank", href: "/sat/question-bank", label: "questionBank" },
       { key: "vocab", href: "/sat/vocab", label: "vocab" },
       {
         key: "progress",

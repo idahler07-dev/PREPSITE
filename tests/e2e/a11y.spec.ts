@@ -28,7 +28,7 @@ test("student pages", async ({ page }) => {
 test("admissions pages", async ({ page }) => {
   await signIn(page, uniqueEmail("a11y-adm"));
   await page.getByRole("button", { name: "Skip for now" }).click();
-  for (const url of ["/colleges", "/colleges/sample-northfield-university", "/colleges/list", "/deadlines", "/essays", "/aid", "/applications", "/counselor", "/sat/diagnostic", "/sat/question-bank/official"]) await check(page, url);
+  for (const url of ["/colleges", "/colleges/sample-northfield-university", "/colleges/list", "/deadlines", "/essays", "/aid", "/applications", "/counselor", "/sat/diagnostic"]) await check(page, url);
 });
 
 test("admin pages", async ({ page }) => {
