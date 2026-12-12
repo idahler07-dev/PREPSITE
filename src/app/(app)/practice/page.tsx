@@ -20,6 +20,7 @@ export default async function PracticePage({ searchParams }: { searchParams: Pro
   const th = await getTranslations("history");
   const format = await getFormatter();
   const weak = await weakSkills(user.id);
+  const savedDrills = await db.savedDrill.findMany({ where: { userId: user.id }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, config: true } });
   const open = await db.attempt.findMany({
     where: { userId: user.id, status: "IN_PROGRESS" },
     orderBy: { startedAt: "desc" },
@@ -65,6 +66,7 @@ export default async function PracticePage({ searchParams }: { searchParams: Pro
       )}
       <DrillBuilder
         weakSkills={weak}
+        saved={savedDrills.map((d) => ({ id: d.id, name: d.name, config: d.config as Record<string, unknown> }))}
         initial={
           skillDomain
             ? { section: skillDomain.section, domains: [skillDomain.key], skills: [sp.skill!] }

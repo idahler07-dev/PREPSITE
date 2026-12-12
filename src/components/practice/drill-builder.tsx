@@ -3,11 +3,11 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { ChevronRight, Loader2, Play, Zap } from "lucide-react";
+import { Bookmark, ChevronRight, Loader2, Play, X, Zap } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { DOMAINS, type SectionKey } from "@/lib/taxonomy";
 import { MAX_DRILL_QUESTIONS } from "@/lib/practice/drill";
-import { countMatchingQuestions, startDrill } from "@/server/actions/practice";
+import { countMatchingQuestions, deleteDrillTemplate, saveDrillTemplate, startDrill } from "@/server/actions/practice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,8 +20,11 @@ type Difficulty = "EASY" | "MEDIUM" | "HARD";
 export function DrillBuilder({
   initial,
   weakSkills = [],
+  saved = [],
 }: {
   initial?: { section?: SectionKey; domains?: string[]; skills?: string[] };
+  /** The student's saved drill settings. */
+  saved?: { id: string; name: string; config: Record<string, unknown> }[];
   /** The student's weakest skills, weakest first: offered as a one-click mix. */
   weakSkills?: string[];
 }) {
@@ -139,8 +142,50 @@ export function DrillBuilder({
     { label: t("quickRw"), cfg: { section: "RW", count: 10 } },
   ];
 
+  function saveTemplate() {
+    const name = window.prompt(t("saveName"))?.trim();
+    if (!name) return;
+    start(async () => {
+      const res = await saveDrillTemplate(name, config);
+      if (res.ok) {
+        toast.success(t("savedDrill"));
+        router.refresh();
+      } else toast.error(res.error === "LIMIT" ? t("savedLimit") : c("unknownError"));
+    });
+  }
+
   return (
     <div className="space-y-6">
+      {saved.length > 0 && (
+        <section aria-labelledby="saved-drills">
+          <h2 id="saved-drills" className="mb-3 flex items-center gap-2 text-base font-semibold">
+            <Bookmark className="size-4 text-primary" aria-hidden /> {t("savedTitle")}
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {saved.map((d) => (
+              <li key={d.id} className="flex items-center rounded-lg bg-surface-2">
+                <Button variant="ghost" size="sm" disabled={pending} onClick={() => launch(d.config)}>
+                  {d.name}
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t("deleteSaved", { name: d.name })}
+                  disabled={pending}
+                  onClick={() =>
+                    start(async () => {
+                      await deleteDrillTemplate(d.id);
+                      router.refresh();
+                    })
+                  }
+                >
+                  <X aria-hidden />
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section aria-labelledby="quick-start">
         <h2
           id="quick-start"
@@ -357,6 +402,9 @@ export function DrillBuilder({
                 <Play aria-hidden />
               )}
               {pending ? t("starting") : t("start")}
+            </Button>
+            <Button variant="outline" disabled={pending} onClick={saveTemplate}>
+              <Bookmark aria-hidden /> {t("saveSettings")}
             </Button>
             <p className="text-sm text-muted-foreground" aria-live="polite">
               {matching === null

@@ -541,7 +541,13 @@
     "drillStarted": "Drill started. Good luck!",
     "moreInProgress": "{count, plural, one {# more in progress} other {# more in progress}}",
     "quickWeak": "Weak-spot mix",
-    "quickWeakHint": "10 questions on {skills}"
+    "quickWeakHint": "10 questions on {skills}",
+    "savedTitle": "Your saved drills",
+    "saveSettings": "Save these settings",
+    "saveName": "Name these drill settings",
+    "savedDrill": "Saved. It's at the top of this page.",
+    "savedLimit": "You can keep up to 20 saved drills. Delete one first.",
+    "deleteSaved": "Delete saved drill {name}"
   },
   "test": {
     "drillTitle": "Practice drill",
@@ -3416,5 +3422,24 @@
       "undo": "Keep my account",
       "undone": "Your account will not be deleted."
     }
+  },
+  "diagnostic": {
+    "title": "Diagnostic",
+    "description": "{n} questions across every SAT skill, with answers at the end. It takes about 25 minutes and gives you a starting score range and the skills to work on first.",
+    "start": "Start the diagnostic",
+    "again": "Take it again",
+    "continue": "Continue your diagnostic",
+    "resultTitle": "Your result from {date}",
+    "correct": "{n} of {total} correct",
+    "total": "Total",
+    "rw": "Reading and Writing",
+    "math": "Math",
+    "range": "{low}–{high}",
+    "rough": "This is a rough range from 20 questions. A full practice test gives a closer estimate.",
+    "weakTitle": "Skills to work on first",
+    "noWeak": "You got every question right. Try a full practice test next.",
+    "weakRow": "{skill}: {correct} of {total} right",
+    "review": "Review answers",
+    "plan": "Open your study plan"
   }
 }
