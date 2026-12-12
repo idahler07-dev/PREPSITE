@@ -4,8 +4,6 @@ import { DeletionBanner } from "@/components/account/deletion-banner";
 import { getCurrentUser, isOwner, isReviewer } from "@/server/auth/session";
 import { AppShell, ShellMenuButton, type ShellPhoneTab, type ShellSection } from "@/components/layout/app-shell";
 import { navForRoles, PHONE_TABS } from "@/config/navigation";
-import { TopStats } from "@/components/layout/top-stats";
-import { topBarStats } from "@/server/stats/topbar";
 import { Logo } from "@/components/layout/logo";
 import { CommandPaletteButton } from "@/components/layout/command-palette-button";
 import { CommandPaletteHost } from "@/components/layout/command-palette-host";
@@ -17,7 +15,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { CookieNotice } from "@/components/layout/cookie-notice";
 import { DemoBanner, showDemoBanner } from "@/components/layout/demo-banner";
 
-/** Signed-in app pages: a grouped sidebar (desktop) or five bottom tabs and a ☰ menu (phones), and a top bar with days to the SAT, streak, XP and estimated score. */
+/** Signed-in app pages: a grouped sidebar (desktop) or five bottom tabs and a ☰ menu (phones), and a slim top bar with search, theme and the account menu. */
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const user = await getCurrentUser();
   const demo = showDemoBanner() ? <DemoBanner /> : null;
@@ -57,7 +55,6 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   const deletion = user.deletionScheduledAt ? (
     <DeletionBanner date={format.dateTime(new Date(user.deletionScheduledAt.getTime() + 7 * 86_400_000), { dateStyle: "long" })} />
   ) : null;
-  const stats = await topBarStats(user.id, user.timeZone);
 
   const topBar = (
     <header className="glass sticky top-0 z-30 border-b">
@@ -74,7 +71,6 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <Logo href="/home" className="hidden sm:inline-flex" />
         </div>
         <div className="ms-auto flex items-center gap-1 sm:gap-2">
-          <TopStats stats={stats} testDate={user.testDate} />
           <CommandPaletteButton className="hidden md:inline-flex" />
           <span className="hidden sm:inline-flex">
             <ThemeOrb signedIn />

@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 import { signIn, uniqueEmail } from "./helpers";
 
-test("plan, mistake notebook, vocabulary and notification settings", async ({ page }) => {
+test("plan, mistake notebook and notification settings", async ({ page }) => {
   await signIn(page, uniqueEmail("learner"));
   await page.getByRole("button", { name: "Skip for now" }).click();
 
-  // SAT path: daily quests and the question of the day.
+  // SAT overview: today's steps and the question of the day.
   await page.goto("/sat?start=1");
   // While a route streams in, React keeps a hidden copy of the page for a moment.
-  await expect(page.getByText("Daily quests", { exact: true }).filter({ visible: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Today", exact: true }).filter({ visible: true })).toBeVisible();
   await page.getByRole("button", { name: "Question of the day" }).click();
   await expect(page).toHaveURL(/\/test\//);
   // The daily question changes by date: multiple choice or a typed answer.
@@ -21,15 +21,9 @@ test("plan, mistake notebook, vocabulary and notification settings", async ({ pa
 
   await page.goto("/sat/plan");
   await expect(page.getByRole("heading", { name: "Study plan" })).toBeVisible();
-  await expect(page.getByText("Vocabulary cards").first()).toBeVisible();
 
   await page.goto("/sat/review");
   await expect(page.getByRole("heading", { name: "Mistake notebook" })).toBeVisible();
-
-  await page.goto("/sat/vocab");
-  await page.getByRole("button", { name: "Show meaning" }).click();
-  await page.getByRole("button", { name: "Good" }).click();
-  await expect(page.getByRole("list", { name: /Card 2 of/ })).toBeVisible();
 
   await page.goto("/settings");
   const box = page.getByRole("switch", { name: "Study reminders — Email" });
@@ -56,6 +50,6 @@ test("a student who already took a practice test enters the score with the ruler
   await expect(rw).toHaveAttribute("aria-valuenow", "590");
 
   await page.getByRole("button", { name: "Save score" }).click();
-  // The saved score becomes the estimate in the top bar (590 + 630).
-  await expect(page.getByRole("listitem", { name: "Estimated score 1220" })).toBeVisible();
+  // The saved score becomes the estimate on the SAT overview (590 + 630).
+  await expect(page.getByText("1220", { exact: true }).filter({ visible: true })).toBeVisible();
 });

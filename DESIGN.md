@@ -1,6 +1,6 @@
 # Satify design system
 
-Satify is calm, spacious and friendly: mostly white and neutral, cobalt for actions and data, and Pip the highlighter for personality. This file is the source of truth. The owner-only page **/manage/design** shows every token, component and Pip pose in both themes.
+Satify is calm, spacious and friendly: mostly white and neutral, cobalt for actions and data, and Pip the highlighter for personality. This file is the source of truth.
 
 Tagline: **Your SAT score, *planned* and proven.** (`brand.tagline` in `messages/en.json`).
 
@@ -157,7 +157,7 @@ The mark is the **Rising S**: the S of Satify finishing as an upward stroke with
 
 Wordmark: Geist 700, tracking −0.035em. Mark height = cap height (0.71em) × 1.3; gap 0.35em (`components/layout/logo.tsx`).
 
-Three concepts were drawn (Rising S, Steps, Bubble) and are compared at 16/32/64/256px on `/manage/design`. **Rising S** won: it carries the name and the promise (it rises) and stays crisp from a 16px favicon to a 256px icon; Steps reads as a signal icon and Bubble turns into a plain dot at 16px.
+Three concepts were drawn (Rising S, Steps, Bubble) and compared at 16/32/64/256px. **Rising S** won: it carries the name and the promise (it rises) and stays crisp from a 16px favicon to a 256px icon; Steps reads as a signal icon and Bubble turns into a plain dot at 16px.
 
 `pnpm brand` writes everything to `public/brand/` (plus `public/favicon.ico`): `logo(-dark).svg` and `logo-flat(-dark).svg`, `mark.svg` (theme-aware favicon), `mark-small(-dark).svg`, `mark-gloss(-dark).svg`, `favicon-16/32/48.png`, `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png`, `mark-1024.png`, `logo-email.png` and the 1200×630 `og.png`.
 

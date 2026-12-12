@@ -30,12 +30,14 @@ const HREF: Record<PlanTask["kind"], (t: PlanTask) => string | null> = {
   drill: (t) => (t.skill ? `/sat/practice/custom?skill=${t.skill}` : "/sat/practice"),
   review: () => "/sat/review",
   mock: () => "/sat/tests",
-  vocab: () => "/sat/vocab",
+  vocab: () => null,
   rest: () => null,
 };
 
-export async function TaskList({ tasks }: { tasks: PlanTask[] }) {
+export async function TaskList({ tasks: all }: { tasks: PlanTask[] }) {
   const t = await getTranslations("coach");
+  // Vocabulary tasks in older saved plans: the page is gone, so they are hidden.
+  const tasks = all.filter((task) => task.kind !== "vocab");
   const tx = await getTranslations("taxonomy");
   if (!tasks.length)
     return <p className="text-sm text-muted-foreground">{t("nothing")}</p>;

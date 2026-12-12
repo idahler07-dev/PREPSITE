@@ -18,7 +18,7 @@ test("public pages", async ({ page }) => {
 test("student pages", async ({ page }) => {
   await signIn(page, uniqueEmail("a11y"));
   await page.getByRole("button", { name: "Skip for now" }).click();
-  for (const url of ["/home", "/sat", "/sat/practice", "/sat/practice/custom", "/sat/tests", "/sat/plan", "/sat/review", "/sat/vocab", "/settings/billing", "/settings"]) await check(page, url);
+  for (const url of ["/home", "/sat", "/sat/practice", "/sat/practice/custom", "/sat/tests", "/sat/plan", "/sat/review", "/settings/billing", "/settings"]) await check(page, url);
   await page.goto("/sat/practice/custom");
   await page.getByRole("button", { name: "10 math questions" }).click();
   await page.waitForURL(/\/test\//);
@@ -28,11 +28,11 @@ test("student pages", async ({ page }) => {
 test("admissions pages", async ({ page }) => {
   await signIn(page, uniqueEmail("a11y-adm"));
   await page.getByRole("button", { name: "Skip for now" }).click();
-  for (const url of ["/colleges", "/colleges/sample-northfield-university", "/colleges/list", "/deadlines", "/essays", "/aid", "/applications", "/counselor", "/sat/diagnostic", "/sat/question-bank/official"]) await check(page, url);
+  for (const url of ["/colleges", "/colleges/sample-northfield-university", "/colleges/list", "/deadlines", "/essays", "/aid", "/applications", "/counselor", "/sat/diagnostic"]) await check(page, url);
 });
 
 test("admin pages", async ({ page }) => {
   await signIn(page, "owner@e2e.test");
   if (page.url().includes("onboarding")) await page.getByRole("button", { name: "Skip for now" }).click();
-  for (const url of ["/manage", "/manage/questions", "/manage/review", "/manage/import", "/manage/mocks", "/manage/orders", "/manage/analytics", "/manage/vocab", "/manage/colleges", "/manage/college-reports"]) await check(page, url);
+  for (const url of ["/manage", "/manage/questions", "/manage/review", "/manage/import", "/manage/mocks", "/manage/orders", "/manage/analytics", "/manage/colleges", "/manage/college-reports"]) await check(page, url);
 });

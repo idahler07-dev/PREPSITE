@@ -8,8 +8,7 @@
  *   S is a soft 3D ribbon (gradient, highlight, ambient occlusion underneath).
  *   Brighter edges in dark mode.
  *
- * Everything is built as SVG strings so the React components, the /manage/design
- * page and scripts/make-brand.ts (favicons, app icons, OG image) share it.
+ * Everything is built as SVG strings so the React components and scripts/make-brand.ts (favicons, app icons, OG image) share it.
  * The viewBox is 64×64 throughout.
  */
 

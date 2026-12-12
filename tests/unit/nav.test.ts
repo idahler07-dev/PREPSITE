@@ -75,7 +75,6 @@ describe("app navigation", () => {
     expect(activeItemHref("/settings/billing", items)).toBe("/settings/billing");
     expect(activeItemHref("/attempts/abc", items)).toBe("/sat/practice");
     expect(activeItemHref("/sat", items)).toBe("/sat");
-    expect(activeItemHref("/sat/vocab", items)).toBe("/sat/vocab");
   });
   it("puts admissions first, then SAT prep as its own section", () => {
     const keys = APP_NAV.map((s) => s.key);

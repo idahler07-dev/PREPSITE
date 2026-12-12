@@ -17,7 +17,6 @@ export async function SiteHeader() {
   const user = await getCurrentUser();
   const h = await getTranslations("landing.nav");
   const items = [
-    { href: "/#how", label: h("how") },
     { href: "/sat/score-calculator", label: h("calc") },
     { href: "/resources", label: t("resources") },
     { href: "/pricing", label: h("pricing") },

@@ -63,11 +63,3 @@ export function buildPath(skills: { key: string; total: number; correct: number 
   });
   return { units, current };
 }
-
-/** Horizontal offset (px from the centre line) of the i-th node: a gentle S-curve. */
-export function nodeOffset(i: number, amp = 72): number {
-  return Math.round(Math.sin((i * Math.PI) / 3.2) * amp);
-}
-
-/** 10 XP per correct answer: the same rule the lesson screen shows ("+10 XP"). */
-export const XP_PER_CORRECT = 10;
