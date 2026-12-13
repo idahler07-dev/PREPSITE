@@ -6,7 +6,8 @@ import { scoreForFit } from "@/server/admissions/score";
 import { parseFilters } from "@/lib/admissions/search";
 import { ADMISSIONS_LIMITS } from "@/config/admissions";
 import { Link } from "@/i18n/navigation";
-import { ChevronDown } from "lucide-react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import { AutoSubmitForm, CompareForm } from "@/components/admissions/search-controls";
 import { Container, PageHeader, Panel } from "@/components/layout/page-header";
 import { EmptyState } from "@/components/layout/empty-state";
 import { Pagination } from "@/components/admin/pagination";
@@ -56,51 +57,72 @@ export default async function CollegeSearchPage({ searchParams }: { searchParams
     </div>
   );
 
+  const chips: { key: string; label: string }[] = [];
+  const chipLabel = (name: string, value: string) => {
+    switch (name) {
+      case "region": return t(`region.${value}` as "region.WEST");
+      case "size": return t(`size.${value}` as "size.SMALL");
+      case "control": return t(`controlFilter.${value}` as "controlFilter.PUBLIC");
+      case "admit": return t(`admit.${value}` as "admit.UNDER15");
+      case "policy": return a(`policy.${value}` as "policy.REQUIRED");
+      case "aid": return t(`aid.${value}` as "aid.ANY");
+      case "cost": return t(`costBand.${value}` as "costBand.UNDER30");
+      case "satMin": return t("chip.satMin", { n: value });
+      case "satMax": return t("chip.satMax", { n: value });
+      default: return value;
+    }
+  };
+  for (const name of ["q", "region", "state", "size", "control", "admit", "policy", "aid", "cost", "satMin", "satMax", "major"] as const) {
+    const v = f[name];
+    if (v != null && v !== "") chips.push({ key: name, label: chipLabel(name, String(v)) });
+  }
+  const without = (key: string) => {
+    const q = new URLSearchParams();
+    for (const [k, v] of Object.entries(params)) if (k !== key && k !== "page" && typeof v === "string" && v) q.set(k, v);
+    const s = q.toString();
+    return s ? `/colleges?${s}` : "/colleges";
+  };
+
   return (
-    <Container size="wide">
+    <Container>
       <PageHeader
         title={t("title")}
         description={t("description")}
         actions={
           user ? (
-            <>
-              <Button asChild variant="outline">
-                <Link href="/colleges/discover">{t("discover")}</Link>
-              </Button>
-              <Button asChild variant="secondary">
-                <Link href="/colleges/list">{t("myList", { n: onList.size })}</Link>
-              </Button>
-            </>
+            <Button asChild variant="ghost">
+              <Link href="/colleges/discover">{t("discover")}</Link>
+            </Button>
           ) : null
         }
       />
-      <form method="get" className="space-y-3" aria-label={t("filtersLabel")}>
-        <div className="flex flex-wrap items-end gap-3">
-          <div className="grid min-w-0 flex-1 basis-64 gap-1.5">
-            <Label htmlFor="f-q">{t("filters.q")}</Label>
-            <Input id="f-q" name="q" defaultValue={f.q ?? ""} placeholder={t("qPlaceholder")} />
+      <AutoSubmitForm className="space-y-3" label={t("filtersLabel")}>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative min-w-0 flex-1 basis-64">
+            <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input id="f-q" name="q" type="search" aria-label={t("filters.q")} defaultValue={f.q ?? ""} placeholder={t("qPlaceholder")} className="ps-9" />
           </div>
-          <div className="grid w-40 gap-1.5">
-            <Label htmlFor="f-sort">{t("filters.sort")}</Label>
-            <select id="f-sort" name="sort" defaultValue={f.sort} className={selectClass}>
-              {(["name", "fit", "acceptance", "cost"] as const).map((s) => (
-                <option key={s} value={s}>
-                  {t(`sort.${s}`)}
-                </option>
-              ))}
-            </select>
-          </div>
-          <Button type="submit">{t("apply")}</Button>
+          <label className="sr-only" htmlFor="f-sort">
+            {t("filters.sort")}
+          </label>
+          <select id="f-sort" name="sort" defaultValue={f.sort} className={selectClass}>
+            {(["name", "fit", "acceptance", "cost"] as const).map((s) => (
+              <option key={s} value={s}>
+                {t("sortBy", { by: t(`sort.${s}`) })}
+              </option>
+            ))}
+          </select>
+          <button type="submit" className="sr-only">
+            {t("apply")}
+          </button>
         </div>
-        <details open={moreOpen} className="group rounded-2xl border bg-surface">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
-            <span>
-              {t("moreFilters")}
-              {activeCount > 0 && <span className="ml-2 text-muted-foreground">({activeCount})</span>}
-            </span>
-            <ChevronDown aria-hidden className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
+        <details open={moreOpen} className="group">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
+            <SlidersHorizontal aria-hidden className="size-4" />
+            {t("moreFilters")}
+            {activeCount > 0 && <span className="text-muted-foreground">({activeCount})</span>}
           </summary>
-          <div className="grid gap-4 border-t p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-3 grid gap-4 rounded-2xl border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-4">
             {select("region", (["NORTHEAST", "MIDWEST", "SOUTH", "WEST"] as const).map((r) => [r, t(`region.${r}`)]))}
             <div className="grid gap-1.5">
               <Label htmlFor="f-state">{t("filters.state")}</Label>
@@ -124,37 +146,49 @@ export default async function CollegeSearchPage({ searchParams }: { searchParams
               <Label htmlFor="f-major">{t("filters.major")}</Label>
               <Input id="f-major" name="major" defaultValue={f.major ?? ""} />
             </div>
-            <div className="flex items-center gap-2 sm:col-span-2 lg:col-span-4">
-              <Button type="submit" variant="secondary">
-                {t("apply")}
-              </Button>
-              <Button asChild variant="ghost">
-                <Link href="/colleges">{t("clear")}</Link>
-              </Button>
-            </div>
+            <p className="text-sm text-muted-foreground sm:col-span-2 lg:col-span-4">{t("filtersHint")}</p>
           </div>
         </details>
-      </form>
+      </AutoSubmitForm>
 
       <div className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-muted-foreground">
-          <p role="status">{t("count", { n: total })}</p>
-          {!user && <p>{t("signInForFit")}</p>}
-          {user && score == null && <p>{t("noScoreForFit")}</p>}
+        <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <p role="status" className="me-1">
+            {t("count", { n: total })}
+          </p>
+          {chips.map((c) => (
+            <Link
+              key={c.key}
+              href={without(c.key)}
+              className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-foreground hover:bg-surface-2/70"
+              aria-label={t("removeFilter", { filter: c.label })}
+            >
+              {c.label}
+              <X aria-hidden className="size-3" />
+            </Link>
+          ))}
+          {chips.length > 1 && (
+            <Link href="/colleges" className="text-xs font-medium hover:text-foreground hover:underline">
+              {t("clear")}
+            </Link>
+          )}
         </div>
+        {!user && <p className="text-sm text-muted-foreground">{t("signInForFit")}</p>}
+        {user && score == null && <p className="text-sm text-muted-foreground">{t("noScoreForFit")}</p>}
         {rows.length === 0 ? (
           <EmptyState title={t("emptyTitle")} body={t("emptyBody")} />
         ) : (
-          <form method="get" action="/colleges/compare" className="space-y-4">
+          <CompareForm max={ADMISSIONS_LIMITS.compareMax}>
             <Panel as="ul" list>
               {rows.map((c) => (
-                <li key={c.id} className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+                <li key={c.id} className="grid gap-3 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-6">
                   <div className="min-w-0 space-y-3">
                     <div className="space-y-0.5">
-                      <h2 className="text-base font-semibold">
+                      <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-semibold">
                         <Link href={`/colleges/${c.slug}`} className="hover:underline">
                           {c.name}
                         </Link>
+                        {user && <FitBadge fit={c.fit} />}
                       </h2>
                       <p className="text-sm text-muted-foreground">
                         {[c.city, c.state].filter(Boolean).join(", ")} · {a(`control.${c.control ?? "UNKNOWN"}`)} · {a(`policy.${c.testPolicy}`)}
@@ -162,23 +196,17 @@ export default async function CollegeSearchPage({ searchParams }: { searchParams
                     </div>
                     <CollegeFacts c={c} />
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-                    {user && <FitBadge fit={c.fit} />}
+                  <div className="flex items-center gap-3 lg:flex-col lg:items-end">
+                    <ListButton collegeId={c.id} onList={onList.has(c.id)} signedIn={!!user} next={`/colleges/${c.slug}`} />
                     <label className="flex items-center gap-1.5 text-sm text-muted-foreground">
                       <input type="checkbox" name="c" value={c.slug} className="size-4" />
                       {t("compare")}
                     </label>
-                    <ListButton collegeId={c.id} onList={onList.has(c.id)} signedIn={!!user} next={`/colleges/${c.slug}`} />
                   </div>
                 </li>
               ))}
             </Panel>
-            <div className="sticky bottom-20 flex justify-end lg:bottom-4">
-              <Button type="submit" variant="secondary" className="shadow-sm">
-                {t("compareSelected", { max: ADMISSIONS_LIMITS.compareMax })}
-              </Button>
-            </div>
-          </form>
+          </CompareForm>
         )}
         <Pagination page={f.page} pages={pages} total={total} pageSize={PAGE_SIZE} />
       </div>

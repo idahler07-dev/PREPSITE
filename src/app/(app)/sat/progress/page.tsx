@@ -49,11 +49,18 @@ export default async function AnalyticsPage() {
       title={t("title")}
       description={t("description")}
       actions={
-        <Button asChild>
-          <Link href="/sat/practice">
-            <Play aria-hidden /> {t("practice")}
-          </Link>
-        </Button>
+        s.graded > 0 ? (
+          <>
+            <Button asChild variant="ghost">
+              <Link href="/sat/progress/history">{t("history")}</Link>
+            </Button>
+            <Button asChild>
+              <Link href="/sat/practice">
+                <Play aria-hidden /> {t("practice")}
+              </Link>
+            </Button>
+          </>
+        ) : null
       }
     />
   );
@@ -64,7 +71,6 @@ export default async function AnalyticsPage() {
         {header}
         <EmptyState
           pose="think"
-          title={t("title")}
           body={t("empty")}
           action={
             <Button asChild>

@@ -8,6 +8,7 @@ import { Container, PageHeader } from "@/components/layout/page-header";
 import { EmptyState } from "@/components/layout/empty-state";
 import { Button } from "@/components/ui/button";
 import { ListEditor, PasteList, type ListRow } from "@/components/admissions/list-editor";
+import { AddDialog } from "@/components/layout/add-dialog";
 
 export async function generateMetadata() {
   const t = await getTranslations("adm.list");
@@ -42,7 +43,6 @@ export default async function CollegeListPage() {
   }));
   const counts = { REACH: 0, MATCH: 0, SAFETY: 0 };
   for (const e of entries) if (e.fit) counts[e.fit]++;
-  const compare = entries.slice(0, 4).map((e) => `c=${encodeURIComponent(e.college.slug)}`).join("&");
 
   return (
     <Container>
@@ -51,27 +51,17 @@ export default async function CollegeListPage() {
         description={t("description", { n: entries.length, limit })}
         actions={
           <>
-            <Button asChild variant="outline">
-              <Link href="/colleges">{t("find")}</Link>
-            </Button>
             {entries.length >= 2 && (
-              <>
-                <Button asChild variant="outline">
-                  <Link href="/colleges/rank">{t("rank")}</Link>
-                </Button>
-                <Button asChild variant="outline">
-                  <Link href={`/colleges/compare?${compare}`}>{t("compare")}</Link>
-                </Button>
-              </>
+              <Button asChild variant="ghost">
+                <Link href="/colleges/rank">{t("rank")}</Link>
+              </Button>
             )}
+            <AddDialog label={t("add")} title={t("paste.title")} description={t("paste.label")}>
+              <PasteList />
+            </AddDialog>
           </>
         }
       />
-      <div className="space-y-1 rounded-2xl border bg-surface p-5">
-        <p className="font-semibold">{t(`hint.${hint}`)}</p>
-        <p className="text-sm text-muted-foreground">{t("counts", counts)}</p>
-        {score == null && <p className="text-sm text-muted-foreground">{t("noScore")}</p>}
-      </div>
       {rows.length === 0 ? (
         <EmptyState
           title={t("emptyTitle")}
@@ -83,9 +73,14 @@ export default async function CollegeListPage() {
           }
         />
       ) : (
-        <ListEditor rows={rows} />
+        <>
+          <p className="text-sm text-muted-foreground">
+            <span className="font-medium text-foreground">{t(`hint.${hint}`)}</span> {t("counts", counts)}
+            {score == null && <> · {t("noScore")}</>}
+          </p>
+          <ListEditor rows={rows} />
+        </>
       )}
-      <PasteList />
     </Container>
   );
 }

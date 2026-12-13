@@ -1,7 +1,7 @@
 import "server-only";
 import siteConfig from "@site";
 import { db } from "@/lib/db";
-import { computeStreak, dayInZone, startOfDayInZone } from "@/lib/stats/streak";
+import { dayInZone, startOfDayInZone } from "@/lib/stats/streak";
 import { audit } from "@/server/audit";
 import { notify } from "./index";
 
@@ -10,7 +10,7 @@ const recipientSelect = { id: true, email: true, telegramId: true, locale: true,
 
 /**
  * Evening: students who practised in the last two weeks but not today get a
- * reminder — "keep your streak" if they have one, otherwise a gentle nudge.
+ * gentle study reminder (streaks are not part of the site any more).
  */
 export async function sendEveningReminders(now = new Date()) {
   const tz = siteConfig.defaultTimeZone;
@@ -25,13 +25,9 @@ export async function sendEveningReminders(now = new Date()) {
   let sent = 0;
   for (const [userId, dates] of byUser) {
     if (dates.some((d) => d >= startToday)) continue; // already practised today
-    const streak = computeStreak(dates.map((d) => dayInZone(d, tz)), today);
     const user = await db.user.findUnique({ where: { id: userId }, select: recipientSelect });
     if (!user) continue;
-    const ok =
-      streak >= 2
-        ? await notify(user, "streak", today, (t) => ({ subject: t("streak.subject", { count: streak }), body: t("streak.body", { count: streak }), path: "/sat/practice", cta: t("streak.cta") }))
-        : await notify(user, "study", today, (t) => ({ subject: t("study.subject"), body: t("study.body"), path: "/sat/plan", cta: t("study.cta") }));
+    const ok = await notify(user, "study", today, (t) => ({ subject: t("study.subject"), body: t("study.body"), path: "/sat/plan", cta: t("study.cta") }));
     if (ok) sent++;
   }
   await audit(null, "jobs.evening-reminders", "Job", today, { sent });

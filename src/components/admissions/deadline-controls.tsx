@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createDeadline, removeDeadline, toggleDeadline } from "@/server/actions/admissions";
 import { selectClass, useAction } from "./use-action";
+import { useCloseDialog } from "@/components/layout/add-dialog";
 
 export function AddDeadline({ colleges }: { colleges: { id: string; name: string }[] }) {
   const t = useTranslations("adm.deadlines.add");
@@ -15,12 +16,13 @@ export function AddDeadline({ colleges }: { colleges: { id: string; name: string
   const [title, setTitle] = useState("");
   const [dueOn, setDueOn] = useState("");
   const [collegeId, setCollegeId] = useState("");
+  const close = useCloseDialog();
   return (
     <form
-      className="grid gap-3 rounded-2xl border bg-surface p-5 sm:grid-cols-4"
+      className="grid gap-4 sm:grid-cols-2"
       onSubmit={(e) => {
         e.preventDefault();
-        run(() => createDeadline({ title, dueOn, collegeId: collegeId || null }), { success: t("added"), onOk: () => (setTitle(""), setDueOn("")) });
+        run(() => createDeadline({ title, dueOn, collegeId: collegeId || null }), { success: t("added"), onOk: () => (setTitle(""), setDueOn(""), close()) });
       }}
     >
       <div className="grid gap-1.5 sm:col-span-2">
@@ -42,7 +44,7 @@ export function AddDeadline({ colleges }: { colleges: { id: string; name: string
           ))}
         </select>
       </div>
-      <div className="sm:col-span-4">
+      <div className="sm:col-span-2">
         <Button type="submit" disabled={pending}>
           {t("submit")}
         </Button>

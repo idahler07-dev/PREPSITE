@@ -24,7 +24,7 @@ async function coachInput(userId: string, now: Date) {
   const [user, responses, due, usage] = await Promise.all([
     db.user.findUniqueOrThrow({
       where: { id: userId },
-      select: { testDate: true, targetScore: true, locale: true, name: true },
+      select: { testDate: true, targetScore: true, locale: true, name: true, createdAt: true },
     }),
     db.response.findMany({
       where: {
@@ -77,6 +77,7 @@ async function coachInput(userId: string, now: Date) {
     user,
     input: {
       activeDays,
+      startDay: dayInZone(user.createdAt, siteConfig.defaultTimeZone),
       today: dayInZone(now, siteConfig.defaultTimeZone),
       testDate: user.testDate ? user.testDate.toISOString().slice(0, 10) : null,
       skills: [...bySkill.values()],

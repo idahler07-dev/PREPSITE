@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { signIn, uniqueEmail } from "./helpers";
 
-test("plan, mistake notebook and notification settings", async ({ page }) => {
+test("plan, review and notification settings", async ({ page }) => {
   await signIn(page, uniqueEmail("learner"));
   await page.getByRole("button", { name: "Skip for now" }).click();
 
@@ -14,14 +14,14 @@ test("plan, mistake notebook and notification settings", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Study plan" })).toBeVisible();
 
   await page.goto("/sat/review");
-  await expect(page.getByRole("heading", { name: "Mistake notebook" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Review", exact: true })).toBeVisible();
 
-  await page.goto("/settings");
+  await page.goto("/settings/preferences");
   const box = page.getByRole("switch", { name: "Study reminders — Email" });
-  await expect(box).not.toBeChecked();
-  await box.check();
+  await expect(box).toBeChecked();
+  await box.uncheck();
   await page.reload();
-  await expect(page.getByRole("switch", { name: "Study reminders — Email" })).toBeChecked();
+  await expect(page.getByRole("switch", { name: "Study reminders — Email" })).not.toBeChecked();
 });
 
 test("a student who already took a practice test enters the score with the rulers", async ({ page }) => {

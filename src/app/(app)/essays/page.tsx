@@ -4,7 +4,8 @@ import { requireUser } from "@/server/auth/session";
 import { listEssays, missingPrompts } from "@/server/admissions/essays";
 import { wordCount } from "@/lib/admissions/essay";
 import { Link } from "@/i18n/navigation";
-import { Container, PageHeader } from "@/components/layout/page-header";
+import { Container, PageHeader, Panel, Section } from "@/components/layout/page-header";
+import { AddDialog } from "@/components/layout/add-dialog";
 import { EmptyState } from "@/components/layout/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,15 +33,20 @@ export default async function EssaysPage() {
         title={t("title")}
         description={t("description")}
         actions={
-          <Button asChild variant="outline">
-            <Link href="/essays/brainstorm">{t("brainstorm")}</Link>
-          </Button>
+          <>
+            <Button asChild variant="ghost">
+              <Link href="/essays/brainstorm">{t("brainstorm")}</Link>
+            </Button>
+            <AddDialog label={t("newShort")} title={t("newTitle")}>
+              <NewEssayForm colleges={list.map((l) => l.college)} />
+            </AddDialog>
+          </>
         }
       />
       {essays.length === 0 ? (
         <EmptyState body={t("empty")} />
       ) : (
-        <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
+        <Panel as="ul" list>
           {essays.map((e) => {
             const words = wordCount(e.content);
             const review = e.reviews[0]?.state;
@@ -63,14 +69,11 @@ export default async function EssaysPage() {
               </li>
             );
           })}
-        </ul>
+        </Panel>
       )}
       {missing.length > 0 && (
-        <section aria-labelledby="missing" className="space-y-4">
-          <h2 id="missing" className="text-lg font-semibold tracking-tight">
-            {t("missing")}
-          </h2>
-          <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
+        <Section id="missing" title={t("missing")}>
+          <Panel as="ul" list>
             {missing.map((p) => (
               <li key={p.id} className="flex flex-wrap items-start justify-between gap-3 px-4 py-4 text-sm">
                 <div className="min-w-0 flex-1">
@@ -81,15 +84,9 @@ export default async function EssaysPage() {
                 <StartEssayButton promptId={p.id} label={t("start")} />
               </li>
             ))}
-          </ul>
-        </section>
+          </Panel>
+        </Section>
       )}
-      <section aria-labelledby="new" className="space-y-3">
-        <h2 id="new" className="text-lg font-semibold tracking-tight">
-          {t("newTitle")}
-        </h2>
-        <NewEssayForm colleges={list.map((l) => l.college)} />
-      </section>
     </Container>
   );
 }

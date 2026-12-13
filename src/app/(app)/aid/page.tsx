@@ -3,7 +3,8 @@ import { requireUser } from "@/server/auth/session";
 import { getAid } from "@/server/admissions/aid";
 import { affordability } from "@/lib/admissions/aid";
 import { Link } from "@/i18n/navigation";
-import { Container, PageHeader } from "@/components/layout/page-header";
+import { Container, PageHeader, Panel, Section } from "@/components/layout/page-header";
+import { AddDialog } from "@/components/layout/add-dialog";
 import { Badge } from "@/components/ui/badge";
 import { AidFormRow, AidProfileForm } from "@/components/admissions/aid-forms";
 
@@ -20,21 +21,31 @@ export default async function AidPage() {
   const format = await getFormatter();
   const { profile, forms, entries } = await getAid(user.id);
   const usd = (n: number) => format.number(n, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  const profileValue = profile
+    ? { incomeBand: profile.incomeBand, savingsBand: profile.savingsBand, currency: profile.currency, payer: profile.payer, canPayUsd: profile.canPayUsd, needsAid: profile.needsAid }
+    : null;
   return (
     <Container>
       <PageHeader title={t("title")} description={t("description")} />
-      <section aria-labelledby="profile" className="space-y-4">
-        <h2 id="profile" className="text-lg font-semibold tracking-tight">
-          {t("profileTitle")}
-        </h2>
-        <AidProfileForm
-          value={profile ? { incomeBand: profile.incomeBand, savingsBand: profile.savingsBand, currency: profile.currency, payer: profile.payer, canPayUsd: profile.canPayUsd, needsAid: profile.needsAid } : null}
-        />
-      </section>
-      <section aria-labelledby="colleges" className="space-y-4">
-        <h2 id="colleges" className="text-lg font-semibold tracking-tight">
-          {t("collegesTitle")}
-        </h2>
+      <Panel className="flex flex-wrap items-center justify-between gap-4 p-5">
+        <div className="min-w-0 space-y-0.5">
+          <p className="text-sm text-muted-foreground">{t("profileTitle")}</p>
+          <p className="text-lg font-semibold">
+            {profile?.canPayUsd != null ? t("canPayValue", { amount: usd(profile.canPayUsd) }) : t("noBudget")}
+          </p>
+          {profile?.needsAid && <p className="text-sm text-muted-foreground">{t("profile.needsAid")}</p>}
+        </div>
+        <AddDialog
+          label={profile ? t("editBudget") : t("addBudget")}
+          title={t("profileTitle")}
+          description={t("profile.private")}
+          variant={profile ? "outline" : "default"}
+          icon={!profile}
+        >
+          <AidProfileForm value={profileValue} />
+        </AddDialog>
+      </Panel>
+      <Section id="colleges" title={t("collegesTitle")} description={entries.length > 0 ? t("netHint") : undefined}>
         {entries.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             {t("noColleges")}{" "}
@@ -43,7 +54,7 @@ export default async function AidPage() {
             </Link>
           </p>
         ) : (
-          <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
+          <Panel as="ul" list>
             {entries.map((e) => {
               const cost = e.netCost ?? e.college.costOfAttendance;
               const fit = affordability(cost, profile?.canPayUsd);
@@ -66,20 +77,16 @@ export default async function AidPage() {
                 </li>
               );
             })}
-          </ul>
+          </Panel>
         )}
-        <p className="text-sm text-muted-foreground">{t("netHint")}</p>
-      </section>
-      <section aria-labelledby="forms" className="space-y-3">
-        <h2 id="forms" className="text-lg font-semibold tracking-tight">
-          {t("formsTitle")}
-        </h2>
-        <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
+      </Section>
+      <Section id="forms" title={t("formsTitle")}>
+        <Panel as="ul" list>
           {forms.map((f) => (
             <AidFormRow key={f.kind} kind={f.kind} state={f.state} dueOn={f.dueOn ? f.dueOn.toISOString().slice(0, 10) : null} label={a(`aidForms.${f.kind as "ISFAA"}`)} />
           ))}
-        </ul>
-      </section>
+        </Panel>
+      </Section>
     </Container>
   );
 }

@@ -64,11 +64,16 @@ export default async function PracticePage({ searchParams }: { searchParams: Pro
         title={t("title")}
         description={t("intro")}
         actions={
-          <Button asChild variant="outline">
-            <Link href={section === "MATH" ? "/sat/practice/custom?section=MATH" : "/sat/practice/custom?section=RW"}>
-              <SlidersHorizontal aria-hidden /> {t("custom")}
-            </Link>
-          </Button>
+          <>
+            <Button asChild variant="ghost">
+              <Link href="/sat/question-bank">{t("bank")}</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href={section === "MATH" ? "/sat/practice/custom?section=MATH" : "/sat/practice/custom?section=RW"}>
+                <SlidersHorizontal aria-hidden /> {t("custom")}
+              </Link>
+            </Button>
+          </>
         }
       />
 

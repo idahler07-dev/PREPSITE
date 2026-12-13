@@ -33,7 +33,7 @@ export default async function QuestionBankPage({
   ]);
   return (
     <Container>
-      <PageHeader title={t("title")} />
+      <PageHeader back={{ href: "/sat/practice", label: t("back") }} title={t("title")} />
       <BankView filters={filters} page={page} counts={counts} />
     </Container>
   );

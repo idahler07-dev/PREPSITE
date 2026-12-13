@@ -110,12 +110,12 @@ describe("notifications", () => {
     rmSync(OUTBOX, { recursive: true, force: true });
   });
 
-  it("sends evening streak reminders once, only to those who allow them", async () => {
+  it("sends evening study reminders once, only to those who allow them", async () => {
     const DAY = 86_400_000;
     const now = new Date("2026-11-05T14:00:00Z"); // 19:00 in Tashkent
     const keen = await makeUser();
     const quiet = await makeUser();
-    await db.user.update({ where: { id: quiet.id }, data: { notificationPrefs: { email: { streak: false, study: false } } } });
+    await db.user.update({ where: { id: quiet.id }, data: { notificationPrefs: { email: { study: false } } } });
     for (const u of [keen, quiet])
       for (const d of [1, 2]) await db.attempt.create({ data: { userId: u.id, kind: "DRILL", config: {}, startedAt: new Date(now.getTime() - d * DAY) } });
     expect(await sendEveningReminders(now)).toBe(1);

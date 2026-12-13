@@ -1,15 +1,21 @@
 /**
- * The signed-in app's navigation, in one place. The sidebar, the phone tab bar
- * and menu, the tabs inside a page and the command palette are all built from
- * this list, so a page is added or moved here once.
+ * The signed-in app's navigation, in one place. The sidebar, the phone tab bar,
+ * the tabs inside a page, the account menu and the command palette are all
+ * built from this list, so a page is added or moved here once.
  *
  * Structure (two levels, never three). Admissions is the main goal, so it comes first:
- *   Home (the admissions dashboard)
- *   Admissions: Colleges, My list, Deadlines, Essays, Applications, Financial aid
- *   SAT prep:   Overview, Study plan, Practice, Practice tests, Review, Question bank, Progress
- *   AI counselor
- *   Account (sidebar foot): Settings, Plan and billing, then role-only pages
- * A page's own sub-pages show as tabs under the top bar (e.g. Progress: Overview, History).
+ *   Home          the admissions dashboard
+ *   Colleges      Search, My list, Compare
+ *   Applications  Overview, Deadlines, Essays, Financial aid
+ *   SAT           Overview, Study plan, Practice, Tests, Review, Progress
+ *   AI counselor  only when the AI is switched on
+ * The same five items are the sidebar on desktop and the bottom tabs on phones.
+ * Account pages (Settings and its tabs, Plan and payments, role-only pages) live
+ * in the avatar menu, not the sidebar.
+ *
+ * Pages reached from inside another page (Discover, Rank, Brainstorm, Question
+ * bank, Diagnostic, History) are listed as a tab's `match`, so the right tab
+ * stays lit there.
  *
  * Labels are keys in messages/en.json under "nav".
  */
@@ -40,6 +46,8 @@ export type NavIcon =
   | "aid"
   | "counselor"
   | "settings"
+  | "goal"
+  | "notifications"
   | "billing"
   | "reviews"
   | "admin";
@@ -58,122 +66,99 @@ export interface NavItemDef extends NavLinkDef {
   tabs?: NavLinkDef[];
   /** Only for these roles. */
   role?: "owner" | "reviewer";
+  /** Only when the AI is switched on. */
+  needsAi?: boolean;
+  /** Shorter label for the phone tab bar. */
+  short?: NavLabel;
 }
 
 export interface NavSectionDef {
-  key: "main" | "sat" | "admissions" | "assistant" | "account";
-  /** Heading shown above the group; none for the ungrouped top and AI items. */
-  label?: NavLabel;
+  /** main: the sidebar and phone tabs. account: the avatar menu. */
+  key: "main" | "account";
   items: NavItemDef[];
 }
 
 export const APP_NAV: NavSectionDef[] = [
   {
     key: "main",
-    items: [{ key: "home", href: "/home", label: "home", match: ["/onboarding"] }],
-  },
-  {
-    key: "admissions",
-    label: "admissions",
     items: [
+      { key: "home", href: "/home", label: "home", match: ["/onboarding"] },
       {
         key: "colleges",
         href: "/colleges",
         label: "colleges",
         tabs: [
-          { key: "colleges", href: "/colleges", label: "collegeSearch" },
-          { key: "discover", href: "/colleges/discover", label: "discover" },
+          { key: "colleges", href: "/colleges", label: "collegeSearch", match: ["/colleges/discover"] },
+          { key: "list", href: "/colleges/list", label: "myList", match: ["/colleges/rank"] },
           { key: "compare", href: "/colleges/compare", label: "compare" },
         ],
       },
       {
-        key: "list",
-        href: "/colleges/list",
-        label: "myList",
+        key: "applications",
+        href: "/applications",
+        label: "applications",
+        short: "apply",
         tabs: [
-          { key: "list", href: "/colleges/list", label: "myList" },
-          { key: "rank", href: "/colleges/rank", label: "rank" },
+          { key: "applications", href: "/applications", label: "overview" },
+          { key: "deadlines", href: "/deadlines", label: "deadlines" },
+          { key: "essays", href: "/essays", label: "essays", match: ["/essays/brainstorm"] },
+          { key: "aid", href: "/aid", label: "aid" },
         ],
       },
-      { key: "deadlines", href: "/deadlines", label: "deadlines" },
       {
-        key: "essays",
-        href: "/essays",
-        label: "essays",
+        key: "sat",
+        href: "/sat",
+        label: "sat",
         tabs: [
-          { key: "essays", href: "/essays", label: "myEssays" },
-          { key: "brainstorm", href: "/essays/brainstorm", label: "brainstorm" },
+          { key: "sat", href: "/sat", label: "overview" },
+          { key: "plan", href: "/sat/plan", label: "studyPlan" },
+          { key: "practice", href: "/sat/practice", label: "practice", match: ["/sat/question-bank", "/attempts"] },
+          { key: "tests", href: "/sat/tests", label: "tests", match: ["/sat/diagnostic"] },
+          { key: "review", href: "/sat/review", label: "review" },
+          { key: "progress", href: "/sat/progress", label: "progress" },
         ],
       },
-      { key: "applications", href: "/applications", label: "applications" },
-      { key: "aid", href: "/aid", label: "aid" },
+      { key: "counselor", href: "/counselor", label: "counselor", short: "ai", needsAi: true },
     ],
-  },
-  {
-    key: "sat",
-    label: "satPrep",
-    items: [
-      { key: "sat", href: "/sat", label: "overview" },
-      { key: "plan", href: "/sat/plan", label: "studyPlan" },
-      { key: "practice", href: "/sat/practice", label: "practice", match: ["/attempts"] },
-      {
-        key: "tests",
-        href: "/sat/tests",
-        label: "practiceTests",
-        tabs: [
-          { key: "tests", href: "/sat/tests", label: "fullTests" },
-          { key: "diagnostic", href: "/sat/diagnostic", label: "diagnostic" },
-        ],
-      },
-      { key: "review", href: "/sat/review", label: "review" },
-      { key: "bank", href: "/sat/question-bank", label: "questionBank" },
-      {
-        key: "progress",
-        href: "/sat/progress",
-        label: "progress",
-        tabs: [
-          { key: "progress", href: "/sat/progress", label: "overview" },
-          { key: "history", href: "/sat/progress/history", label: "history" },
-        ],
-      },
-    ],
-  },
-  {
-    key: "assistant",
-    items: [{ key: "counselor", href: "/counselor", label: "counselor" }],
   },
   {
     key: "account",
-    label: "account",
     items: [
-      { key: "settings", href: "/settings", label: "settings" },
-      { key: "billing", href: "/settings/billing", label: "billing" },
+      {
+        key: "settings",
+        href: "/settings",
+        label: "settings",
+        tabs: [
+          { key: "settings", href: "/settings", label: "profile" },
+          { key: "goal", href: "/settings/sat", label: "satGoal" },
+          { key: "notifications", href: "/settings/preferences", label: "preferences" },
+          { key: "billing", href: "/settings/billing", label: "billing" },
+        ],
+      },
       { key: "reviews", href: "/reviews", label: "reviews", role: "reviewer" },
       { key: "admin", href: "/manage", label: "manage", role: "owner" },
     ],
   },
 ];
 
-/** Phones: five tabs at the bottom. Each one is active for the pages of its section. */
-export const PHONE_TABS: (NavLinkDef & { section?: NavSectionDef["key"] })[] = [
-  { key: "home", href: "/home", label: "home", match: ["/onboarding"] },
-  { key: "colleges", href: "/colleges", label: "colleges", match: ["/deadlines", "/applications", "/aid"] },
-  { key: "essays", href: "/essays", label: "essays" },
-  { key: "sat", href: "/sat", label: "sat", section: "sat" },
-  { key: "counselor", href: "/counselor", label: "ai" },
-];
+export interface NavAccess {
+  owner: boolean;
+  reviewer: boolean;
+  /** Is the AI switched on (an Anthropic key is set)? */
+  ai: boolean;
+}
 
-/** The sections a user sees: role-only items removed, empty sections dropped. */
-export function navForRoles(roles: { owner: boolean; reviewer: boolean }): NavSectionDef[] {
+/** The items a user sees: role-only items and the AI counselor (when it is off) removed, empty sections dropped. */
+export function navFor(access: NavAccess): NavSectionDef[] {
   return APP_NAV.map((s) => ({
     ...s,
-    items: s.items.filter((i) => !i.role || (i.role === "owner" ? roles.owner : roles.reviewer)),
+    items: s.items.filter((i) => (!i.role || (i.role === "owner" ? access.owner : access.reviewer)) && (!i.needsAi || access.ai)),
   })).filter((s) => s.items.length > 0);
 }
 
-/** Every path that belongs to a section, for "is this section active" checks. */
-export function sectionPaths(section: NavSectionDef): string[] {
-  return section.items.flatMap((i) => [i.href, ...(i.match ?? []), ...(i.tabs ?? []).flatMap((t) => [t.href, ...(t.match ?? [])])]);
+/** Every path that belongs to an item: its own, its matches and its tabs'. */
+export function itemPaths(item: NavItemDef): string[] {
+  return [item.href, ...(item.match ?? []), ...(item.tabs ?? []).flatMap((t) => [t.href, ...(t.match ?? [])])];
 }
 
 /** Old addresses (before SAT pages moved under /sat) and where they live now. Used by next.config redirects. */

@@ -18,7 +18,7 @@ test("public pages", async ({ page }) => {
 test("student pages", async ({ page }) => {
   await signIn(page, uniqueEmail("a11y"));
   await page.getByRole("button", { name: "Skip for now" }).click();
-  for (const url of ["/home", "/sat", "/sat/practice", "/sat/practice/custom", "/sat/tests", "/sat/plan", "/sat/review", "/settings/billing", "/settings"]) await check(page, url);
+  for (const url of ["/home", "/sat", "/sat/practice", "/sat/practice/custom", "/sat/tests", "/sat/plan", "/sat/review", "/settings/billing", "/settings", "/settings/sat", "/settings/preferences", "/colleges", "/colleges/list", "/applications", "/deadlines", "/essays", "/aid"]) await check(page, url);
   await page.goto("/sat/practice/custom");
   await page.getByRole("button", { name: "10 math questions" }).click();
   await page.waitForURL(/\/test\//);

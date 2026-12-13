@@ -23,7 +23,7 @@ export default async function DiagnosticPage() {
   const correct = last ? last.answers.filter((a) => a.correct).length : 0;
   return (
     <Container size="narrow">
-      <PageHeader title={t("title")} description={t("description", { n: DIAGNOSTIC_SIZE })} />
+      <PageHeader back={{ href: "/sat/tests", label: t("back") }} title={t("title")} description={t("description", { n: DIAGNOSTIC_SIZE })} />
       {open ? (
         <Button asChild size="lg">
           <Link href={`/test/${open.id}`}>{t("continue")}</Link>

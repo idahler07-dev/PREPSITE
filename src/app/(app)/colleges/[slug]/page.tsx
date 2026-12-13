@@ -12,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { Container, Facts, PageHeader, Panel, Section, Split } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 import { ListButton, ReportMistake, StartEssayButton } from "@/components/admissions/college-buttons";
 import { FitBadge } from "@/components/admissions/college-facts";
 
@@ -49,6 +50,15 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
     { label: t("intlAid"), value: a(`intlAid.${c.intlAid}`) },
   ];
 
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const sections: [string, string][] = [
+    ["deadlines", t("deadlines")],
+    ["requirements", t("requirements")],
+    ["prompts", t("prompts")],
+    ...(c.majors.length > 0 || c.aidNote ? ([["about", t("about")]] as [string, string][]) : []),
+    ["sources", t("sources")],
+  ];
+
   const aside = (
     <>
       <Panel className="space-y-5 p-5">
@@ -76,11 +86,15 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
       <PageHeader
         back={{ href: "/colleges", label: t("back") }}
         eyebrow={[c.city, c.state].filter(Boolean).join(", ")}
-        title={c.name}
+        title={
+          <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+            {c.name}
+            {user && <FitBadge fit={fit} />}
+          </span>
+        }
         description={`${a(`control.${c.control ?? "UNKNOWN"}`)} · ${a(`policy.${c.testPolicy}`)}`}
         actions={
           <>
-            {user && <FitBadge fit={fit} />}
             {entry && (
               <Button asChild variant="outline">
                 <Link href={`/applications/${c.slug}`}>{t("tracker")}</Link>
@@ -97,7 +111,19 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
         </div>
       )}
 
-      <Split aside={aside}>
+      <nav aria-label={t("sectionsLabel")} className="sticky top-14 z-10 -mx-4 overflow-x-auto border-b bg-background/95 px-4 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
+        <ul className="flex gap-1 text-sm font-medium whitespace-nowrap">
+          {sections.map(([id, label]) => (
+            <li key={id}>
+              <a href={`#${id}`} className="inline-block border-b-2 border-transparent px-2.5 py-3 text-muted-foreground hover:border-border hover:text-foreground">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <Split aside={aside} className="!mt-6 lg:!mt-8">
         <div className="space-y-10">
           <Section id="deadlines" title={t("deadlines")}>
             {c.rounds.length === 0 ? (
@@ -106,13 +132,17 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
               <Panel as="ul" list className="text-sm">
                 {c.rounds.map((r) => {
                   const close = r.deadline ? closingInstant(r.deadline.toISOString().slice(0, 10), c.timeZone) : null;
+                  const past = !!r.deadline && r.deadline.toISOString().slice(0, 10) < todayIso;
                   return (
-                    <li key={r.id} className="space-y-1 px-4 py-4">
+                    <li key={r.id} className={cn("space-y-1 px-4 py-4", past && "text-muted-foreground")}>
                       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                         <p className="font-semibold">
                           {a(`rounds.${r.kind}`)} · {t("cycle", { year: r.cycleYear })}
                         </p>
-                        <p className="font-medium">{r.deadline ? t("due", { date: day(r.deadline) }) : t("noFixedDate")}</p>
+                        <p className="flex items-center gap-2 font-medium">
+                          {past && <Badge variant="outline">{t("passed")}</Badge>}
+                          <span className={past ? "line-through" : undefined}>{r.deadline ? t("due", { date: day(r.deadline) }) : t("noFixedDate")}</span>
+                        </p>
                       </div>
                       {r.deadline && close && (
                         <p className="text-muted-foreground">

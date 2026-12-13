@@ -122,34 +122,41 @@ export async function TaskList({ tasks: all }: { tasks: PlanTask[] }) {
   );
 }
 
+/**
+ * The week as one list of days, top to bottom (like a planner), each day's
+ * sessions as rows. Days before the student joined and after the test are left
+ * out; past days are dimmed; today is marked.
+ */
 export async function WeekView({
   plan,
   today,
+  startDay,
 }: {
   plan: WeeklyPlan;
   today: string;
+  /** The day the student joined: earlier days are not shown. */
+  startDay?: string;
 }) {
   const format = await getFormatter();
+  const t = await getTranslations("coach");
+  const days = plan.days.filter((d) => d.tasks.length > 0 && (!startDay || d.date >= startDay));
   return (
-    <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-      {plan.days.map((d) => (
-        <li
-          key={d.date}
-          className={cn(
-            "space-y-2 rounded-lg border p-3",
-            d.date === today && "border-primary bg-primary-soft/40",
-          )}
-        >
-          <h3 className="text-sm font-semibold">
-            {format.dateTime(new Date(`${d.date}T12:00:00Z`), {
-              weekday: "long",
-              day: "numeric",
-              month: "short",
-            })}
-          </h3>
-          <TaskList tasks={d.tasks} />
-        </li>
-      ))}
+    <ol className="space-y-6">
+      {days.map((d) => {
+        const isToday = d.date === today;
+        const past = d.date < today;
+        return (
+          <li key={d.date} className={cn("space-y-2", past && "opacity-60")} aria-current={isToday ? "date" : undefined}>
+            <h3 className="flex items-center gap-2 text-sm font-semibold">
+              <span className={cn(!isToday && "text-muted-foreground")}>
+                {format.dateTime(new Date(`${d.date}T12:00:00Z`), { weekday: "long", day: "numeric", month: "short" })}
+              </span>
+              {isToday && <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">{t("todayBadge")}</span>}
+            </h3>
+            <TaskList tasks={d.tasks} />
+          </li>
+        );
+      })}
     </ol>
   );
 }

@@ -110,7 +110,10 @@
     "myEssays": "My essays",
     "brainstorm": "Brainstorm",
     "sat": "SAT",
-    "ai": "AI"
+    "ai": "AI",
+    "apply": "Apply",
+    "satGoal": "SAT goal",
+    "preferences": "Preferences"
   },
   "footer": {
     "disclaimer": "SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.",
@@ -163,7 +166,7 @@
         "a": "Yes. The real SAT is in English, and so is Satify: questions, explanations, study plans and messages."
       },
       "device": {
-        "q": "Can I practise on my phone?",
+        "q": "Can I practice on my phone?",
         "a": "Yes. The real test is taken on a laptop or tablet, so try to do full timed practice on one of those."
       },
       "mistake": {
@@ -244,11 +247,11 @@
     "changeEmail": "Change email",
     "demoEmailNote": "Emails aren’t delivered on the demo site. Use the demo buttons above.",
     "perks": {
-      "title": "Get ready for the SAT, step by step",
-      "tests": "Full-length adaptive practice tests with estimated scores",
-      "explanations": "Step-by-step explanations for every question",
-      "plan": "A study plan that adapts to your weak spots",
-      "progress": "Mistake notebook, vocabulary cards and progress tracking",
+      "title": "Plan your way to a US college",
+      "tests": "A college list that fits your score and budget",
+      "explanations": "Every deadline, essay and aid form in one place",
+      "plan": "SAT prep with adaptive practice tests and a study plan",
+      "progress": "Each application tracked step by step until you submit",
       "free": "Free to start, no card needed"
     }
   },
@@ -353,7 +356,7 @@
     },
     "showAllSkills": "Show all {count} skills",
     "showFewerSkills": "Show fewer",
-    "weekDone": "{day}: practised",
+    "weekDone": "{day}: practiced",
     "weekToday": "{day}: today",
     "weekMissed": "{day}: no practice",
     "weekFuture": "{day}",
@@ -420,7 +423,8 @@
     "custom": "Custom drill",
     "customTitle": "Custom drill",
     "customIntro": "Choose skills, difficulty, timing and how many questions.",
-    "practiceDomainNamed": "Practice domain: {name}"
+    "practiceDomainNamed": "Practice domain: {name}",
+    "bank": "Question bank"
   },
   "test": {
     "drillTitle": "Practice drill",
@@ -708,7 +712,7 @@
   },
   "history": {
     "title": "Practice history",
-    "empty": "You haven’t practised yet.",
+    "empty": "You haven’t practiced yet.",
     "columns": {
       "date": "Date",
       "type": "Type",
@@ -735,7 +739,8 @@
     "resume": "Resume",
     "view": "View results",
     "accuracyLabel": "{percent}% correct",
-    "description": "Every drill and practice test you’ve taken. Open one to see the questions again."
+    "description": "Every drill and practice test you’ve taken. Open one to see the questions again.",
+    "back": "Progress"
   },
   "settings": {
     "title": "Settings",
@@ -746,7 +751,7 @@
     "notConnected": "Not connected",
     "preferences": "Preferences",
     "theme": "Theme",
-    "goal": "Goal",
+    "goal": "Test date and scores",
     "saved": "Settings saved",
     "data": "Your data",
     "exportTitle": "Download your data",
@@ -769,11 +774,7 @@
       "kinds": {
         "study": {
           "label": "Study reminders",
-          "help": "In the evening if you haven't practised that day."
-        },
-        "streak": {
-          "label": "Streak reminders",
-          "help": "When your practice streak is about to end."
+          "help": "In the evening if you haven't practiced that day."
         },
         "newTests": {
           "label": "New practice tests",
@@ -793,11 +794,14 @@
         }
       },
       "telegramHint": "Telegram messages need a sign-in with Telegram.",
-      "bellOff": "Remind me to practise",
+      "bellOff": "Remind me to practice",
       "bellOn": "Study reminders on",
       "error": "Could not save. Please try again."
     },
-    "admissions": "Applications and parent report"
+    "admissions": "Applications and parent report",
+    "account": "Account",
+    "satGoal": "SAT goal",
+    "satGoalHelp": "Your test date and target score shape your study plan."
   },
   "errors": {
     "notFoundTitle": "We can’t find that page",
@@ -1530,8 +1534,7 @@
     "bothSections": "Full test",
     "generate": "Generate and start",
     "generatedTitle": "My practice test",
-    "published": "Practice tests",
-    "none": "No practice tests have been published yet.",
+    "published": "Ready-made tests",
     "startFull": "Start full test",
     "startSection": "Start {section}",
     "moreOptions": "More ways to take this test",
@@ -1551,7 +1554,10 @@
     },
     "publishedCount": "{count, plural, =0 {None yet} one {# test} other {# tests}}",
     "generateShort": "A new test from questions you haven't seen, with the real test's mix.",
-    "seeAll": "See all"
+    "seeAll": "See all",
+    "diagnosticTitle": "Diagnostic test",
+    "diagnosticBody": "About 25 minutes across every skill. Start here to get your first score range.",
+    "diagnosticCta": "Take the diagnostic"
   },
   "tutor": {
     "title": "Ask the owl",
@@ -1625,7 +1631,7 @@
     },
     "telegram": {
       "paid": "✅ Payment received. Thank you for choosing {name}!",
-      "renew": "⏰ Your premium ends in {days, plural, one {# day} other {# days}} ({date}). Renew to keep practising without limits:"
+      "renew": "⏰ Your premium ends in {days, plural, one {# day} other {# days}} ({date}). Renew to keep practicing without limits:"
     },
     "providers": {
       "mock": "Test payment (no real money)",
@@ -1755,15 +1761,15 @@
     }
   },
   "review": {
-    "title": "Mistake notebook",
+    "title": "Review",
     "subtitle": "Questions you missed or marked come back until you get them right.",
     "dueTitle": "{count, plural, =0 {Nothing to review today} one {# question to review} other {# questions to review}}",
-    "dueHelp": "{total, plural, =0 {Your notebook is empty.} one {# question in your notebook.} other {# questions in your notebook.}}",
+    "dueHelp": "{total, plural, =0 {Nothing saved yet.} one {# question saved.} other {# questions saved.}}",
     "start": "Start review",
     "bookmarksTitle": "{count, plural, =0 {No bookmarks} one {# bookmark} other {# bookmarks}}",
     "bookmarksHelp": "Questions you saved to look at again.",
-    "practiceBookmarks": "Practise bookmarks",
-    "notebook": "In your notebook",
+    "practiceBookmarks": "Practice bookmarks",
+    "notebook": "Saved for review",
     "empty": "No questions yet. Wrong answers in drills and tests are added automatically.",
     "reasons": {
       "WRONG": "answered wrong",
@@ -1781,8 +1787,6 @@
     "noteUnsaved": "Not saved yet — click outside the box to save",
     "emptyCta": "Start a drill",
     "hero": {
-      "due": "due today",
-      "dueLabel": "{count, plural, one {question is} other {questions are}} ready for another try.",
       "caught": "All caught up",
       "caughtBody": "Nothing to review today. Wrong answers come back here on a schedule."
     },
@@ -1806,10 +1810,8 @@
   },
   "coach": {
     "title": "Study plan",
-    "subtitle": "Your plan for this week: about {minutes} minutes a day.",
+    "subtitle": "About {minutes} minutes a day. Add your test date and the plan counts down to it.",
     "subtitleDays": "{days, plural, one {# day} other {# days}} to your test. About {minutes} minutes a day this week.",
-    "focus": "Focus this week",
-    "noTestDate": "Add your test date to get a plan that counts down to it.",
     "setTestDate": "Set test date",
     "howItWorks": "The plan is built from your test date, your accuracy by skill and your mistake notebook. It updates after every practice test.",
     "refresh": "Update plan",
@@ -1830,18 +1832,14 @@
     "reviewDue": "{count, plural, =0 {Mistake notebook} one {# question to review} other {# questions to review}}",
     "vocabDue": "{count, plural, =0 {Vocabulary cards} one {# word card} other {# word cards}}",
     "missed": "missed",
-    "carried": "moved from a missed day"
+    "carried": "moved from a missed day",
+    "todayBadge": "Today"
   },
   "notifications": {
     "footer": "{name}. Change which messages you get: {settings}",
-    "streak": {
-      "subject": "Keep your {count}-day streak going",
-      "body": "You've practised {count} days in a row. A few questions today keeps the streak alive.",
-      "cta": "Practise now"
-    },
     "study": {
       "subject": "A few minutes of SAT practice?",
-      "body": "You haven't practised today. Your study plan has today's tasks ready.",
+      "body": "You haven't practiced today. Your study plan has today's tasks ready.",
       "cta": "Open today's plan"
     },
     "newTest": {
@@ -1909,7 +1907,7 @@
     "tabBar": "Main sections"
   },
   "analytics": {
-    "title": "Analytics",
+    "title": "Progress",
     "description": "Where you stand in every skill, and how your practice is trending.",
     "practice": "Start a drill",
     "skills": "Skill map",
@@ -1944,11 +1942,12 @@
     "stats": {
       "answered": "Answered",
       "accuracy": "Accuracy"
-    }
+    },
+    "history": "Past sessions"
   },
   "bank": {
     "title": "Question bank",
-    "description": "Every published question, with your results. Filter, then practise.",
+    "description": "Every published question, with your results. Filter, then practice.",
     "sections": {
       "RW": "Reading and Writing",
       "MATH": "Math"
@@ -1981,12 +1980,13 @@
       "title": "Nothing matches",
       "body": "Try another skill or difficulty, or clear the filters."
     },
-    "open": "Practise {id}",
+    "open": "Practice {id}",
     "pageOf": "Page {page} of {pages}",
     "previous": "Previous",
     "next": "Next",
     "flagged": "Flagged",
-    "spr": "Typed answer"
+    "spr": "Typed answer",
+    "back": "Practice"
   },
   "landing": {
     "nav": {
@@ -2017,7 +2017,7 @@
     "total": "Total",
     "sectionRange": "200–800",
     "note": "Estimate only — not an official College Board score.",
-    "cta": "Practise to raise it",
+    "cta": "Practice to raise it",
     "share": "Share my score",
     "shared": "Image saved",
     "target": "Target score",
@@ -2060,7 +2060,7 @@
       "body": "Take a short practice test, or add a score you already have.",
       "test": "Take a practice test",
       "have": "I have a score",
-      "skip": "Skip and start practising"
+      "skip": "Skip and start practicing"
     },
     "past": {
       "title": "How did it go?",
@@ -2223,8 +2223,7 @@
     "search": {
       "title": "Find colleges",
       "description": "Search US colleges by place, cost, SAT range and aid.",
-      "discover": "Discover one at a time",
-      "myList": "My list ({n})",
+      "discover": "Discover by score",
       "filtersLabel": "Search filters",
       "any": "Any",
       "qPlaceholder": "Name or city",
@@ -2282,15 +2281,22 @@
         "cost": "Lowest cost first"
       },
       "apply": "Search",
-      "clear": "Clear",
+      "clear": "Clear all",
       "signInForFit": "Sign in to see which colleges are a reach, match or safety for you.",
       "noScoreForFit": "Add a practice test or official score to see fit.",
       "count": "{n, plural, =0 {No colleges} one {# college} other {# colleges}}",
       "emptyTitle": "No colleges match",
       "emptyBody": "Try fewer filters.",
       "compare": "Compare",
-      "compareSelected": "Compare selected (up to {max})",
-      "moreFilters": "More filters"
+      "moreFilters": "Filters",
+      "sortBy": "Sort: {by}",
+      "selected": "{n} of {max} picked",
+      "removeFilter": "Remove filter {filter}",
+      "filtersHint": "Lists change as you pick. For typed boxes, press Enter.",
+      "chip": {
+        "satMin": "SAT from {n}",
+        "satMax": "SAT up to {n}"
+      }
     },
     "college": {
       "tracker": "Application tracker",
@@ -2345,14 +2351,14 @@
       },
       "noFixedDate": "No fixed deadline (rolling).",
       "back": "All colleges",
-      "about": "About"
+      "about": "About",
+      "sectionsLabel": "On this page",
+      "passed": "Passed"
     },
     "list": {
       "title": "My college list",
       "description": "{n} of {limit} colleges on your plan.",
-      "find": "Find colleges",
       "rank": "Rank by pairs",
-      "compare": "Compare top 4",
       "hint": {
         "empty": "Your list is empty.",
         "needSafety": "Add at least one safety college.",
@@ -2363,7 +2369,7 @@
       "counts": "{REACH} reach · {MATCH} match · {SAFETY} safety",
       "noScore": "Fit uses your latest official score or estimate. Add one to see it.",
       "emptyTitle": "No colleges yet",
-      "emptyBody": "Discover colleges near your score, search, or paste a list below.",
+      "emptyBody": "Find colleges near your score, or add a list you already have.",
       "discover": "Discover colleges",
       "steps": "{done} of {total} steps",
       "up": "Move {name} up",
@@ -2380,13 +2386,22 @@
       "aidOffered": "Aid offered (USD per year)",
       "netCost": "Net cost (USD per year)",
       "paste": {
-        "label": "Paste a list of colleges, one per line",
+        "label": "Paste college names, one per line.",
         "placeholder": "Boston University\nUniversity of Michigan",
         "submit": "Add these",
         "added": "{n, plural, =0 {Nothing added.} one {Added # college.} other {Added # colleges.}}",
         "notFound": "Not found: {names}",
-        "limitHit": "Your list is full, so some were not added."
-      }
+        "limitHit": "Your list is full, so some were not added.",
+        "title": "Add colleges"
+      },
+      "add": "Add colleges",
+      "college": "College",
+      "progress": "Steps",
+      "edit": "Edit",
+      "editName": "Edit {name}",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "removeShort": "Remove"
     },
     "compare": {
       "title": "Compare colleges",
@@ -2417,7 +2432,8 @@
       "left": "{n, plural, one {# college left} other {# colleges left}}",
       "doneTitle": "You've seen them all",
       "doneBody": "Every college has been added or skipped.",
-      "toList": "Open my list"
+      "toList": "Open my list",
+      "back": "Search"
     },
     "rank": {
       "title": "Rank your list",
@@ -2428,7 +2444,8 @@
       "cantDecide": "Can't decide",
       "stopAndSave": "Stop and save order",
       "save": "Save this order",
-      "saved": "List order saved."
+      "saved": "List order saved.",
+      "back": "My list"
     },
     "deadlines": {
       "title": "Deadlines",
@@ -2436,7 +2453,7 @@
       "satTest": "SAT test day",
       "satRegister": "SAT registration closes",
       "aid": "Aid forms due",
-      "ics": "Add to my calendar (.ics)",
+      "ics": "Add to calendar",
       "showPast": "Show past",
       "hidePast": "Hide past",
       "empty": "No deadlines yet. Add colleges to your list or add your own.",
@@ -2458,14 +2475,15 @@
         "college": "College",
         "noCollege": "No college",
         "submit": "Add deadline",
-        "added": "Deadline added."
+        "added": "Deadline added.",
+        "short": "Add"
       }
     },
     "essays": {
       "title": "Essays",
       "description": "Your personal statement and supplements, with feedback that never writes for you.",
       "brainstorm": "Find your stories",
-      "empty": "No essays yet. Start one below or from a college's prompt.",
+      "empty": "No essays yet. Press New essay, or start from a college prompt below.",
       "kind": {
         "PERSONAL": "Personal statement",
         "SUPPLEMENT": "Supplement",
@@ -2500,7 +2518,8 @@
         "college": "College (optional)",
         "noCollege": "No college",
         "submit": "Create essay"
-      }
+      },
+      "newShort": "New essay"
     },
     "essay": {
       "metaTitle": "Essay",
@@ -2593,7 +2612,7 @@
       "netCost": "net cost {cost} a year",
       "sticker": "sticker cost {cost} a year",
       "offered": "aid offered {aid}",
-      "netHint": "Use each college's net price calculator and enter the result on your list as net cost.",
+      "netHint": "Enter each college's net price on My list to compare it here.",
       "formsTitle": "Aid forms",
       "forms": {
         "state": "Progress on {form}",
@@ -2629,7 +2648,11 @@
           "SELF": "Me",
           "MIXED": "A mix"
         }
-      }
+      },
+      "canPayValue": "Up to {amount} a year",
+      "noBudget": "Not added yet",
+      "editBudget": "Edit budget",
+      "addBudget": "Add budget"
     },
     "tracker": {
       "title": "Applications",
@@ -2675,9 +2698,12 @@
         },
         "stateOf": "Progress with {name}",
         "remove": "Remove {name}",
-        "askedOn": "asked {date}"
+        "askedOn": "asked {date}",
+        "none": "No recommenders yet.",
+        "addShort": "Add"
       },
-      "roundLine": "{round} ({year}): {date}"
+      "roundLine": "{round} ({year}): {date}",
+      "stepsCount": "{done} of {total} steps"
     },
     "reviews": {
       "title": "Essay reviews",
@@ -2877,7 +2903,44 @@
       "next": "Next deadlines",
       "noDeadlines": "No deadlines yet. Add colleges to your list to see their dates.",
       "allDeadlines": "All deadlines",
-      "inDays": "{n, plural, =0 {today} one {in # day} other {in # days}}"
+      "inDays": "{n, plural, =0 {today} one {in # day} other {in # days}}",
+      "nextStep": "Next step",
+      "detail": {
+        "profile": "Add your grade and country",
+        "profileDone": "Grade and country added",
+        "sat": "Current score {score}",
+        "noSat": "No score yet",
+        "list": "{n, plural, =0 {No colleges yet} one {# college} other {# colleges}}",
+        "essays": "{total, plural, =0 {No essays yet} other {{done} of {total} finished}}",
+        "apply": "{n} of {total} submitted"
+      },
+      "now": {
+        "PROFILE": {
+          "title": "Finish your profile",
+          "body": "Your grade and country shape your deadlines and college fit.",
+          "cta": "Open profile"
+        },
+        "SAT": {
+          "title": "Raise your SAT score",
+          "body": "Practice until your score reaches your target.",
+          "cta": "Go to SAT prep"
+        },
+        "LIST": {
+          "title": "Build your college list",
+          "body": "Aim for about 6 to 10 colleges, mixing reach, match and safety.",
+          "cta": "Find colleges"
+        },
+        "ESSAYS": {
+          "title": "Write your first essay",
+          "body": "Start with the personal statement. Most colleges ask for it.",
+          "cta": "Start an essay"
+        },
+        "APPLY": {
+          "title": "Submit your applications",
+          "body": "Track each college until every step is done.",
+          "cta": "Open applications"
+        }
+      }
     },
     "deletion": {
       "banner": "Your account is set to be deleted on {date}. Until then you can keep it.",
@@ -2887,31 +2950,11 @@
     "home": {
       "title": "Home",
       "heading": "Your college applications",
-      "list": {
-        "title": "College list",
-        "value": "{n, plural, =0 {No colleges yet} one {# college} other {# colleges}}",
-        "open": "Open my list",
-        "start": "Find colleges"
-      },
-      "essays": {
-        "title": "Essays",
-        "value": "{total, plural, =0 {No essays yet} other {{done} of {total} finished}}",
-        "open": "Open essays",
-        "start": "Start an essay"
-      },
-      "apps": {
-        "title": "Applications",
-        "value": "{n} of {total} submitted",
-        "open": "Track applications"
-      },
       "sat": {
-        "title": "SAT prep",
-        "value": "Current score {score}",
-        "none": "No score yet",
         "open": "Go to SAT prep"
       },
-      "find": "Find colleges",
-      "summary": "Your applications at a glance"
+      "greeting": "Hi, {name}",
+      "notApplying": "You told us you're not applying to US colleges yet, so Home starts with SAT prep."
     }
   },
   "diagnostic": {
@@ -2931,6 +2974,7 @@
     "noWeak": "You got every question right. Try a full practice test next.",
     "weakRow": "{skill}: {correct} of {total} right",
     "review": "Review answers",
-    "plan": "Open your study plan"
+    "plan": "Open your study plan",
+    "back": "Practice tests"
   }
 }

@@ -22,11 +22,11 @@ export function ListButton({ collegeId, onList, signedIn, next }: { collegeId: s
     );
   }
   return onList ? (
-    <Button size="sm" variant="secondary" disabled={pending} onClick={() => run(() => removeCollege(collegeId))} aria-pressed>
+    <Button size="sm" variant="ghost" className="text-primary" disabled={pending} onClick={() => run(() => removeCollege(collegeId))} aria-pressed>
       <Check className="size-4" aria-hidden /> {t("added")}
     </Button>
   ) : (
-    <Button size="sm" disabled={pending} onClick={() => run(() => addCollege(collegeId))}>
+    <Button size="sm" variant="outline" disabled={pending} onClick={() => run(() => addCollege(collegeId))}>
       <Plus className="size-4" aria-hidden /> {t("add")}
     </Button>
   );

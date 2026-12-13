@@ -43,6 +43,8 @@ export interface CoachInput {
   canTakeTest: boolean;
   /** Days (YYYY-MM-DD) the student answered at least one question; earlier study days without practice count as missed. */
   activeDays?: string[];
+  /** The day the student joined (YYYY-MM-DD): days before it get no tasks and are never marked missed. */
+  startDay?: string;
   /** Keep these focus skills instead of re-picking them (free plans keep the week's focus). */
   focusSkills?: string[];
 }
@@ -113,6 +115,10 @@ export function buildWeeklyPlan(input: CoachInput): WeeklyPlan {
     const tasks: PlanTask[] = [];
     const untilTest = input.testDate ? diffDays(date, input.testDate) : null;
     const past = diffDays(input.today, date) < 0;
+    if (input.startDay && date < input.startDay) {
+      days.push({ date, tasks: [] }); // before the student joined
+      continue;
+    }
     if (untilTest !== null && untilTest < 0) {
       days.push({ date, tasks: [] }); // after the test
       continue;
