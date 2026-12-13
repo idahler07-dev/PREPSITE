@@ -2,8 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { Dialog } from "radix-ui";
+import { m, useReducedMotion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { LiquidGroup } from "@/components/motion/liquid-group";
 import type { NavIcon } from "@/config/navigation";
@@ -12,7 +11,6 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { activeItemHref, pathMatches } from "@/lib/nav";
 import { Logo } from "@/components/layout/logo";
 import { MenuBars } from "@/components/ui/menu-bars";
-import { fade, spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /** Kept for the old collapse cookie (no longer used by the sidebar). */
