@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { DeletionBanner } from "@/components/account/deletion-banner";
 import { getCurrentUser, isOwner, isReviewer } from "@/server/auth/session";
-import { AppShell, PAGE_COLUMN, ShellMenuButton, type ShellItem } from "@/components/layout/app-shell";
+import { AppShell, PAGE_COLUMN, type ShellItem } from "@/components/layout/app-shell";
 import { navFor, type NavItemDef } from "@/config/navigation";
 import { aiAvailable } from "@/server/ai/client";
 import { Logo } from "@/components/layout/logo";
@@ -57,7 +57,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   ) : null;
 
   const topBar = (
-    <header className="glass sticky top-0 z-30 border-b">
+    <header className="glass border-b">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
@@ -65,8 +65,8 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         {c("skipToContent")}
       </a>
       <div className={`flex h-14 items-center gap-2 ${PAGE_COLUMN}`}>
-        <div className="flex items-center gap-1 lg:hidden">
-          <ShellMenuButton />
+        {/* ps-10 leaves room for the shell's ☰ button on phones and tablets. */}
+        <div className="flex items-center ps-10 lg:hidden">
           <Logo href="/home" compact className="sm:hidden" />
           <Logo href="/home" className="hidden sm:inline-flex" />
         </div>

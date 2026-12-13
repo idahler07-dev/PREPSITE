@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { Dialog } from "radix-ui";
@@ -41,21 +41,17 @@ function itemPaths(i: ShellItem) {
 /** The one page column every app page shares, so the tabs and the page start at the same left edge. */
 export const PAGE_COLUMN = "mx-auto w-full max-w-[1080px] px-4 sm:px-6 lg:px-10";
 
-const MenuContext = createContext<{ open: boolean; setOpen: (open: boolean) => void } | null>(null);
-
 /** The ☰ button in the phone and tablet top bar; opens the sidebar as a side panel. */
-export function ShellMenuButton() {
+function MenuButton({ open, onOpen }: { open: boolean; onOpen: () => void }) {
   const t = useTranslations("shell");
-  const menu = useContext(MenuContext);
-  if (!menu) return null;
   return (
     <button
       type="button"
-      onClick={() => menu.setOpen(true)}
-      className="-ms-2 flex size-10 items-center justify-center rounded-[var(--radius-input)] text-foreground transition-colors hover:bg-surface-2 focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none lg:hidden"
+      onClick={onOpen}
+      className="-ms-2 flex size-10 items-center justify-center rounded-[var(--radius-input)] text-foreground transition-colors hover:bg-surface-2 focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
       aria-label={t("openMenu")}
       aria-haspopup="dialog"
-      aria-expanded={menu.open}
+      aria-expanded={open}
     >
       <MenuBars />
     </button>
@@ -108,7 +104,7 @@ export function AppShell({
   const activeAccount = accountItems.find((i) => i.href === activeHref) ?? null;
 
   return (
-    <MenuContext.Provider value={{ open: menuOpen, setOpen: setMenuOpen }}>
+    <>
       <div className="relative isolate flex min-h-dvh flex-col">
         <div className="flex flex-1">
           {/* Desktop sidebar */}
@@ -121,7 +117,15 @@ export function AppShell({
 
           <div className="flex min-w-0 flex-1 flex-col">
             {banner}
-            {topBar}
+            {/* The top bar comes from the layout; the ☰ button sits over its start, where the layout leaves room. */}
+            <div className="sticky top-0 z-30">
+              {topBar}
+              <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 flex h-14 items-center lg:hidden", PAGE_COLUMN)}>
+                <div className="pointer-events-auto">
+                  <MenuButton open={menuOpen} onOpen={() => setMenuOpen(true)} />
+                </div>
+              </div>
+            </div>
             {activeAccount?.tabs && <PageTabs item={activeAccount} pathname={pathname} />}
             <main id="main" className="flex flex-1 flex-col pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-0">
               {children}
@@ -204,7 +208,7 @@ export function AppShell({
           </AnimatePresence>
         </Dialog.Root>
       </div>
-    </MenuContext.Provider>
+    </>
   );
 }
 
