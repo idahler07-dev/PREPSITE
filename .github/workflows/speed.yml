@@ -1,0 +1,17 @@
+name: Speed check
+
+# Times pages on a deployed copy of the site (signs in with the demo account). Run it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Site to measure
+        default: https://prepsat-sigma.vercel.app
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/measure-speed.sh "${{ github.event.inputs.url }}" 5

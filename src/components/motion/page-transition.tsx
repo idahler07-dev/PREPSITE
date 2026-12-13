@@ -5,15 +5,15 @@ import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { fade, pageVariants } from "@/lib/motion";
 
-/** Reduced motion: opacity only, but still clear the blur and offset the server may have rendered. */
+/** Reduced motion: opacity only, but still clear the offset the server may have rendered. */
 const reducedVariants = {
   initial: { opacity: 0 },
-  enter: { opacity: 1, y: 0, filter: "blur(0px)", transition: fade },
+  enter: { opacity: 1, y: 0, transition: fade },
 };
 
 /**
- * Page transitions: each new route fades in with a 4px blur and 12px rise
- * (spring.soft); the first page load shows at once. Enter only: an exit
+ * Page transitions: each new route fades in with a 4px rise in 180ms; the
+ * first page load shows at once. Enter only: an exit
  * animation needs the old router context frozen, and a frozen context can
  * catch a route mid-stream (its loading skeleton) and never show the page.
  */
