@@ -118,7 +118,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
         </div>
       )}
 
-      <nav aria-label={t("sectionsLabel")} className="sticky top-14 z-10 overflow-x-auto border-b bg-background/95 backdrop-blur">
+      <nav aria-label={t("sectionsLabel")} className="sticky top-14 z-10 overflow-x-auto border-b bg-background/95 backdrop-blur lg:top-0">
         <ul className="-ms-2.5 flex gap-1 text-sm font-medium whitespace-nowrap">
           {sections.map(([id, label]) => (
             <li key={id}>

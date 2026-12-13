@@ -4,13 +4,14 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3",
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-semibold whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground [a&]:hover:bg-primary-hover",
+        default: "bg-primary-soft text-primary [a&]:hover:bg-primary-soft/80",
+        solid: "bg-action text-action-foreground",
         soft: "bg-primary-soft text-primary",
-        secondary: "bg-surface-2 text-foreground [a&]:hover:bg-surface-2/90",
+        secondary: "bg-surface-2 text-muted-foreground [a&]:hover:bg-surface-2/90",
         accent: "bg-accent text-accent-foreground",
         "accent-soft": "bg-accent-soft text-accent-ink",
         success: "bg-correct-soft text-correct-ink",
