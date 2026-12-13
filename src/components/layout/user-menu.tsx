@@ -42,11 +42,12 @@ export function UserMenu({
         {variant === "row" ? (
           <button
             type="button"
-            aria-label={t("account")}
             className="flex w-full items-center gap-3 rounded-lg p-2 text-start transition-colors hover:bg-surface-2 focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none data-[state=open]:bg-surface-2"
           >
             {avatar}
             <span className="min-w-0 flex-1">
+              {/* The button's name starts with "Account" and still contains the visible text. */}
+              <span className="sr-only">{t("account")}: </span>
               <span className="block truncate text-sm font-semibold">{name || email}</span>
               {name && email && <span className="block truncate text-xs text-muted-foreground">{email}</span>}
             </span>
