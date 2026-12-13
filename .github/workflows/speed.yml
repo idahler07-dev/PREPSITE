@@ -1,0 +1,20 @@
+name: Speed check
+
+# Times the live site and this branch's preview, so speed changes come with numbers.
+on:
+  push:
+    branches: ["perf/**"]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Site to measure
+        default: https://prepsat-sigma.vercel.app
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live site
+        run: scripts/measure-speed.sh "${{ github.event.inputs.url || 'https://prepsat-sigma.vercel.app' }}" 5
