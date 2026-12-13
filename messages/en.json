@@ -2136,6 +2136,13 @@
       "NONE": "No need-based aid for internationals",
       "UNKNOWN": "Aid for internationals not checked yet"
     },
+    "intlAidShort": {
+      "NEED_BLIND": "Need-blind",
+      "NEED_AWARE": "Need-aware",
+      "LIMITED": "Limited",
+      "NONE": "None",
+      "UNKNOWN": "Not checked yet"
+    },
     "rounds": {
       "EARLY_DECISION": "Early Decision",
       "EARLY_DECISION_2": "Early Decision II",
@@ -2306,6 +2313,7 @@
       "website": "Website",
       "majors": "Majors",
       "addScore": "Fit uses acceptance rate until you add an SAT score.",
+      "addScoreLink": "Add score",
       "costAid": "Cost and aid",
       "coa": "Cost of attendance per year",
       "tuition": "Tuition per year",
@@ -2357,7 +2365,7 @@
     },
     "list": {
       "title": "My college list",
-      "description": "{n} of {limit} colleges on your plan.",
+      "description": "{n} of {limit} colleges allowed on your plan.",
       "rank": "Rank by pairs",
       "hint": {
         "empty": "Your list is empty.",
@@ -2904,7 +2912,7 @@
       "next": "Next deadlines",
       "noDeadlines": "No deadlines yet. Add colleges to your list to see their dates.",
       "allDeadlines": "All deadlines",
-      "inDays": "{n, plural, =0 {today} one {in # day} other {in # days}}",
+      "inDays": "{n, plural, =0 {Today} one {Tomorrow} other {In # days}}",
       "nextStep": "Next step",
       "detail": {
         "profile": "Add your grade and country",

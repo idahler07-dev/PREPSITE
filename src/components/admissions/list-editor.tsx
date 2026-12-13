@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { toast } from "sonner";
 import { useCloseDialog } from "@/components/layout/add-dialog";
 import { Link } from "@/i18n/navigation";
 import { APPLICATION_STATUSES } from "@/lib/admissions/tracker";
@@ -221,7 +222,17 @@ export function PasteList() {
       className="space-y-3"
       onSubmit={(e) => {
         e.preventDefault();
-        run(() => pasteCollegeList(text), { onOk: (r) => (setResult(r), setText(""), r.notFound.length === 0 && !r.limitHit && close()) });
+        run(() => pasteCollegeList(text), {
+          onOk: (r) => {
+            setResult(r);
+            setText("");
+            // Everything was added: close the dialog and confirm with a toast, since the dialog's own note goes with it.
+            if (r.notFound.length === 0 && !r.limitHit) {
+              toast.success(t("added", { n: r.added.length }));
+              close();
+            }
+          },
+        });
       }}
     >
       <Label htmlFor="paste" className="sr-only">{t("label")}</Label>

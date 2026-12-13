@@ -73,8 +73,8 @@ export default async function DeadlinesPage({ searchParams }: { searchParams: Pr
                   const days = daysBetween(today, it.date);
                   const close = it.timeZone && (it.kind === "ROUND" || it.kind === "AID") ? closingInstant(it.date, it.timeZone) : null;
                   return (
-                    <li key={it.key} className={cn("flex flex-wrap items-center justify-between gap-3 px-4 py-3", u === "past" && "opacity-60")}>
-                      <div className="min-w-0">
+                    <li key={it.key} className={cn("flex items-center justify-between gap-3 px-4 py-3", u === "past" && "opacity-60")}>
+                      <div className="min-w-0 flex-1">
                         <p className={it.done ? "font-semibold text-muted-foreground line-through" : "font-semibold"}>
                           {it.collegeSlug ? (
                             <Link href={`/colleges/${it.collegeSlug}`} className="hover:underline">
@@ -93,7 +93,7 @@ export default async function DeadlinesPage({ searchParams }: { searchParams: Pr
                             : ""}
                         </p>
                       </div>
-                      <span className="flex items-center gap-2">
+                      <span className="flex shrink-0 items-center gap-2">
                         {!it.done && (
                           <Badge variant={u === "soon" ? "destructive" : u === "past" ? "outline" : "secondary"}>
                             {u === "past" ? t("passed") : t("inDays", { n: days })}

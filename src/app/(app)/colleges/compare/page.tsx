@@ -35,7 +35,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
     [t("testPolicy"), (c) => a(`policy.${c.testPolicy}`)],
     [a("common.cost"), (c) => usd(c.costOfAttendance)],
     [t("tuition"), (c) => usd(c.tuitionOutOfState)],
-    [t("intlAid"), (c) => a(`intlAid.${c.intlAid}`)],
+    [t("intlAid"), (c) => a(`intlAidShort.${c.intlAid}`)],
     [t("css"), (c) => (c.cssProfile ? t("yes") : t("no"))],
     [a("common.size"), (c) => (c.undergradSize != null ? format.number(c.undergradSize) : "—")],
     [

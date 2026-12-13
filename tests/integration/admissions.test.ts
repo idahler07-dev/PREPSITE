@@ -67,6 +67,8 @@ describe("deadlines", () => {
     expect(items.filter((i) => i.kind === "ROUND")).toHaveLength(2);
     expect(items.some((i) => i.kind === "AID")).toBe(true);
     expect(items.some((i) => i.kind === "SAT_TEST" && i.date === "2027-03-06")).toBe(true);
+    // Only the next SAT date shows, not the whole calendar.
+    expect(items.filter((i) => i.kind === "SAT_TEST")).toHaveLength(1);
     // Picking a round hides the other one.
     const entry = (await colleges.getList(u.id, null))[0]!;
     await colleges.updateEntry(u.id, entry.id, { round: "REGULAR" });

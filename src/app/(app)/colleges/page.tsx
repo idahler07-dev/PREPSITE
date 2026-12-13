@@ -176,7 +176,7 @@ export default async function CollegeSearchPage({ searchParams }: { searchParams
           {user && score == null && (
             <span className="ms-auto text-xs">
               {t("noScoreForFit")}{" "}
-              <Link href="/sat" className="font-medium text-foreground hover:underline">
+              <Link href="/settings/sat" className="font-medium text-foreground hover:underline">
                 {t("addScore")}
               </Link>
             </span>
@@ -188,7 +188,7 @@ export default async function CollegeSearchPage({ searchParams }: { searchParams
           <CompareForm max={ADMISSIONS_LIMITS.compareMax}>
             <Panel as="ul" list>
               {rows.map((c) => (
-                <li key={c.id} className="grid gap-3 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-6">
+                <li key={c.id} className="grid gap-3 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_10rem] lg:items-center lg:gap-6">
                   <div className="min-w-0 space-y-3">
                     <div className="space-y-0.5">
                       <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-semibold">

@@ -47,7 +47,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
     { label: t("coa"), value: usd(c.costOfAttendance) },
     { label: a("common.size"), value: c.undergradSize != null ? format.number(c.undergradSize) : a("common.notListed") },
     { label: t("tuition"), value: usd(c.tuitionOutOfState) },
-    { label: t("intlAid"), value: a(`intlAid.${c.intlAid}`) },
+    { label: t("intlAid"), value: a(`intlAidShort.${c.intlAid}`) },
   ];
 
   const todayIso = new Date().toISOString().slice(0, 10);
@@ -77,7 +77,14 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
           )}
         </div>
       </Panel>
-      {user && score == null && <p className="px-1 text-sm text-muted-foreground">{t("addScore")}</p>}
+      {user && score == null && (
+        <p className="px-1 text-sm text-muted-foreground">
+          {t("addScore")}{" "}
+          <Link href="/settings/sat" className="font-medium text-foreground hover:underline">
+            {t("addScoreLink")}
+          </Link>
+        </p>
+      )}
     </>
   );
 
@@ -112,7 +119,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
       )}
 
       <nav aria-label={t("sectionsLabel")} className="sticky top-14 z-10 overflow-x-auto border-b bg-background/95 backdrop-blur">
-        <ul className="flex gap-1 text-sm font-medium whitespace-nowrap">
+        <ul className="-ms-2.5 flex gap-1 text-sm font-medium whitespace-nowrap">
           {sections.map(([id, label]) => (
             <li key={id}>
               <a href={`#${id}`} className="inline-block border-b-2 border-transparent px-2.5 py-3 text-muted-foreground hover:border-border hover:text-foreground">

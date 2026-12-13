@@ -43,7 +43,7 @@ export function ReportMistake({ collegeId }: { collegeId: string }) {
   const [message, setMessage] = useState("");
   if (!open)
     return (
-      <Button variant="link" size="sm" onClick={() => setOpen(true)}>
+      <Button variant="link" size="sm" className="h-auto px-0" onClick={() => setOpen(true)}>
         {t("open")}
       </Button>
     );
