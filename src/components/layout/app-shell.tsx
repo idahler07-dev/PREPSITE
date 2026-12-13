@@ -161,48 +161,6 @@ export function AppShell({
           </LiquidGroup>
         </nav>
 
-        {/* Phones and tablets: the same sidebar from ☰ */}
-        <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
-          <AnimatePresence>
-            {menuOpen && (
-              <Dialog.Portal forceMount>
-                <Dialog.Overlay asChild forceMount>
-                  <m.div className="fixed inset-0 z-50 bg-overlay backdrop-blur-[2px] lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} />
-                </Dialog.Overlay>
-                <Dialog.Content asChild forceMount aria-describedby={undefined}>
-                  <m.div
-                    className="fixed inset-y-0 start-0 z-50 flex w-[min(18rem,84vw)] flex-col border-e bg-surface pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-lg outline-none lg:hidden"
-                    initial={reduce ? { opacity: 0 } : { x: "-100%" }}
-                    animate={reduce ? { opacity: 1 } : { x: 0 }}
-                    exit={reduce ? { opacity: 0 } : { x: "-100%" }}
-                    transition={reduce ? fade : spring.soft}
-                    drag={reduce ? false : "x"}
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={{ left: 0.5, right: 0 }}
-                    onDragEnd={(_, info) => {
-                      if (info.offset.x < -80 || info.velocity.x < -500) setMenuOpen(false);
-                    }}
-                  >
-                    <div className="flex h-14 items-center justify-between px-4">
-                      <Logo href="/home" />
-                      <Dialog.Title className="sr-only">{t("menu")}</Dialog.Title>
-                      <Dialog.Close asChild>
-                        <button
-                          type="button"
-                          className="-me-2 flex size-10 items-center justify-center rounded-[var(--radius-input)] text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
-                          aria-label={t("closeMenu")}
-                        >
-                          <MenuBars open />
-                        </button>
-                      </Dialog.Close>
-                    </div>
-                    <SideNav items={items} activeHref={activeHref} pathname={pathname} label={t("menu")} className="flex-1 px-3 py-2" onNavigate={() => setMenuOpen(false)} />
-                  </m.div>
-                </Dialog.Content>
-              </Dialog.Portal>
-            )}
-          </AnimatePresence>
-        </Dialog.Root>
       </div>
     </MenuContext.Provider>
   );
