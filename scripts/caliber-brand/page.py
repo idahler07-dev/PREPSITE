@@ -1,8 +1,8 @@
 # Preview page for the brand kit (published as a claude.ai artifact). Usage: python3 page.py OUT.html
 import sys, json, os
 sys.path.insert(0, os.path.dirname(__file__))
-import logo as L, tart as T, palette as P, mark2 as M
-INK, CYAN, CORAL, BRIGHT = L.INK, L.CYAN, L.CORAL, '#22B8DA'
+import cal_mark as CM, tart as T, palette as P
+INK, CYAN, CORAL, BRIGHT, WHITE = CM.INK, CM.CYAN, CM.CORAL, CM.BRIGHT, CM.WHITE
 n = iter(range(10**6))
 def tutor(m, size, vb='0 0 160 160', live=True):
     i = f'p{next(n)}'; inner = (T.glass_back() + T.eyes(m) + T.glass_front()).replace('%ID%', i)
@@ -18,27 +18,36 @@ core = ''.join(sw(*c) for c in P.CORE)
 def ramp(lbl, sc): return f'<div class="ramp"><span>{lbl}</span>' + ''.join(f'<i style="background:{h}" title="{k} {h}"><em style="color:{"#fff" if P.contrast("#ffffff",h)>P.contrast(INK,h) else INK}">{k}</em></i>' for k, h in sc) + '</div>'
 ramps = ramp('Cyan', P.CYAN) + ramp('Coral', P.CORAL) + ramp('Neutral', P.NEUTRAL) + ramp('Status', [(a, b) for a, b, _ in P.STATUS])
 pairs = ''.join(f'<li><span class="pp" style="background:{b};color:{a}">Aa</span><span>{t}</span><b>{P.contrast(a,b):.1f}:1</b></li>' for a, b, t in P.PAIRS)
-_unused = lambda s: f'<svg width="{s}" height="{s}" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="{CYAN}"/><g transform="translate({62-56.08*1.3:.2f} {56-81.2*1.3:.2f}) scale(1.3)"><path d="{L.C}" fill="#fff"/></g></svg>'
-alts = ''.join(f'<figure>{M.lockup(40, body=CYAN, tip=c)}<figcaption>{n}</figcaption></figure>' for c, n in [(CORAL, 'Coral (locked)'), ('#FFB627', 'Marigold'), ('#FF8A2B', 'Tangerine')])
 MOODS = [('calm','Calm'),('happy','Happy'),('thinking','Thinking'),('wow','Wow'),('focused','Focused'),('oops','Oops'),('love','Love it'),('up','Looks up'),('down','Looks down')]
 EYES = {m: T.eyes(m) for m, _ in MOODS}
 GB, GF = T.glass_back(), T.glass_front()
 moods = ''.join(f'<figure>{tutor(m, 84, live=False)}<figcaption>{l}</figcaption></figure>' for m, l in MOODS)
 buttons = ''.join(f'<button type="button" data-m="{m}"{" aria-pressed=true" if m=="calm" else ""}>{l}</button>' for m, l in MOODS[:7])
 avs = ''.join(f'<figure>{tutor("calm", s, "24 24 112 112", live=False)}<figcaption>{s}px</figcaption></figure>' for s in (96, 64, 40, 28, 20))
-def icon(size, bg, body, tip, pad=.16, r=.225):
-    k = 120*(1-2*pad)/92
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="{120*r:.1f}" fill="{bg}"/>'
-            f'<g transform="translate({60-60*k:.2f} {60-60*k:.2f}) scale({k:.4f})">{M.mark_inner(body, tip)}</g></svg>')
+# ---------- v25 mark: Cal ----------
+uid = lambda: f'q{next(n)}'
+LK = CM.lockup_layout()
+def lock(h, mark_inner, word=INK, dot=CORAL):
+    return f'<svg viewBox="0 0 {LK["w"]} {LK["h"]}" height="{h}" width="{h * LK["w"] / LK["h"]:.0f}" role="img" aria-label="Caliber">{CM.lockup(mark_inner, word, dot)}</svg>'
+x0, y0, x1, y1 = CM.bounds(); MW, MH = x1 - x0 + 4, y1 - y0 + 4
+def mk(h, inner): return f'<svg viewBox="{x0 - 2:g} {y0 - 2:g} {MW:.2f} {MH:g}" height="{h}" width="{h * MW / MH:.0f}" aria-hidden="true">{inner}</svg>'
+def appicon(size, dark=False, r=27):
+    p = uid()
+    return (f'<svg viewBox="0 0 120 120" width="{size}" height="{size}" aria-hidden="true"><defs><clipPath id="{p}r"><rect width="120" height="120" rx="{r}"/></clipPath></defs>'
+            f'<g clip-path="url(#{p}r)">{CM.mark_lit(p, dark)}</g></svg>')
+def roundmask(size):
+    p = uid()
+    return (f'<svg viewBox="0 0 120 120" width="{size}" height="{size}" aria-hidden="true"><defs><clipPath id="{p}m"><circle cx="60" cy="60" r="60"/></clipPath></defs>'
+            f'<g clip-path="url(#{p}m)">{CM.maskable(p)}</g></svg>')
+def fav(size): return f'<svg viewBox="0 0 120 120" width="{size}" height="{size}" aria-hidden="true"><rect width="120" height="120" rx="22" fill="{CYAN}"/>{CM.mark_flat(WHITE, INK, "fav")}</svg>'
+def og(width): return f'<svg viewBox="0 0 1200 630" width="{width}" height="{width * 630 / 1200:.0f}" style="max-width:100%;height:auto;border-radius:14px" role="img" aria-label="Social card">{CM.og_card(uid())}</svg>'
+def on_cyan(): p = uid(); return CM.no_tile(CM.mark_lit(p), p)
 icons = ''.join(f'<figure>{x}<figcaption>{c}</figcaption></figure>' for x, c in [
-    (icon(112, INK, BRIGHT, CORAL), 'App icon (main)'), (icon(112, CYAN, '#fff', INK), 'App icon, cyan'),
-    (icon(112, '#fff', CYAN, CORAL), 'On white'), (icon(48, INK, BRIGHT, CORAL, .1, .26), '48px'),
-    (icon(32, INK, BRIGHT, CORAL, .1, .26), '32px'), (icon(16, INK, BRIGHT, CORAL, .1, .26), '16px')])
-capzoom = f'<svg viewBox="160 14 50 32" width="200" height="128" aria-hidden="true">{M.word_inner()}</svg>'
-bigmark = M.mark(150)
+    (appicon(112), 'App icon'), (appicon(112, True), 'Dark mode'), (roundmask(112), 'Android, round mask'),
+    (fav(48), '48px'), (fav(32), '32px'), (fav(16), '16px')])
 html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Caliber brand kit</title>
-<meta name="claude:search" content="A brand kit page for Caliber, a college admissions and SAT prep brand. It shows the locked cyan and coral palette, the recoloured graduation-cap logo, app icons and favicons, and the glass tutor mascot with moods, a loader and avatar sizes. Tap a mood to see the tutor change.">
+<meta name="claude:search" content="A brand kit page for Caliber, a college admissions and SAT prep brand. It shows the locked cyan and coral palette, the Cal logo (a bold C with two ink eyes), app icons, favicons and the social card, and the glass tutor mascot with moods, a loader and avatar sizes. Tap a mood to see the tutor change.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{{color-scheme:light}}
@@ -83,15 +92,17 @@ code{{font-size:14px;background:#F4F8FA;padding:2px 6px;border-radius:6px;overfl
 @media(max-width:640px){{.hero,.stage{{grid-template-columns:1fr;justify-items:center;text-align:center}}.ramp{{grid-template-columns:56px repeat(8,minmax(0,1fr))}}}}
 @media(prefers-reduced-motion:reduce){{.fl,.pop,.blk{{animation:none}}}}
 </style></head><body><main>
-<header class="hero"><div><div class="lock">{M.lockup(52)}</div><h1>Caliber brand kit</h1><p>Palette locked around the tutor's cyan, with coral as the one warm accent. The mark is now the tutor's C with a coral tip, and the graduation cap moved up to dot the i. The tutor is real site pieces: moods, a loader, avatars and icons.</p></div>{loader(200)}</header>
-<section><h2>Palette</h2><p class="sub">Four core colours. Cyan is the brand, ink carries text, coral is saved for warm moments: the tassel, the i-dot, upgrade buttons and wins.</p>
+<header class="hero"><div><div class="lock">{lock(52, CM.mark_site(uid()))}</div><h1>Caliber brand kit</h1><p>Palette locked around the tutor's cyan, with coral as the one warm accent. The mark is Cal: a bold C whose eyes glance up and out, toward where you're heading. The tutor is real site pieces: moods, a loader, avatars and icons.</p></div>{loader(200)}</header>
+<section><h2>Palette</h2><p class="sub">Four core colours. Cyan is the brand, ink carries text, coral is saved for warm moments: the i-dot, upgrade buttons and wins.</p>
 <div class="core">{core}</div>{ramps}
 <ul class="pairs">{pairs}</ul></section>
-<section><h2>Logo</h2><p class="sub">One idea runs through everything: the tutor's eyes melt into a C. The mark is that C, with a coral tip for the next point you're about to earn. The graduation cap is the dot over the i, so the name itself says where you're headed.</p>
-<div class="anat"><figure>{bigmark}<figcaption>The C. Same opening as the tutor's loader. Coral tip = progress.</figcaption></figure><figure>{capzoom}<figcaption>The cap dots the i, tassel in coral.</figcaption></figure></div>
-<div class="logos"><div class="tile">{M.lockup(56)}</div><div class="tile" style="background:{INK}">{M.lockup(56, body=BRIGHT, tip=CORAL, ink='#fff')}</div><div class="tile" style="background:{CYAN}">{M.lockup(56, body='#fff', tip=INK, ink='#fff')}</div><div class="tile">{M.lockup(56, body=INK, tip=INK, ink=INK)}</div></div>
-<p class="sub" style="margin-top:18px">Warm accent options if coral doesn't feel right. One word swaps it everywhere.</p><div class="row">{alts}</div></section>
-<section><h2>App icon and favicon</h2><p class="sub">Ink tile, bright cyan C, coral tip. It stays clear down to 16px.</p><div class="row">{icons}</div></section>
+<section><h2>Logo</h2><p class="sub">Cal is the mark: a bold C with a thick back and lighter arms, like a real letter, and two ink eyes that glance up and out of the opening, toward where you're heading. The wordmark is lowercase Outfit ExtraBold. Coral lives only on the dot of the i.</p>
+<div class="anat"><figure>{mk(150, CM.mark_site(uid()))}<figcaption>On white: cyan C, ink eyes with a shine.</figcaption></figure><figure>{appicon(150)}<figcaption>App icon: one soft light from the top, so the C lifts off the tile.</figcaption></figure></div>
+<div class="logos"><div class="tile">{lock(56, CM.mark_site(uid()))}</div><div class="tile" style="background:{INK}">{lock(56, CM.mark_flat(WHITE), WHITE, CORAL)}</div><div class="tile" style="background:{CYAN}">{lock(56, on_cyan(), WHITE, WHITE)}</div><div class="tile">{lock(56, CM.mark_flat(INK), INK, INK)}</div></div>
+<p class="sub" style="margin-top:18px">In the site: <code>&lt;CaliberLogo /&gt;</code> and <code>&lt;CaliberMark /&gt;</code>, each with <code>tone="light" | "dark" | "mono"</code>.</p></section>
+<section><h2>App icon, favicon and social card</h2><p class="sub">The app icon keeps its depth down to 48px. At 16 and 32px the favicon uses a bolder flat cut so the eyes stay readable.</p><div class="row">{icons}</div>
+<div style="margin-top:22px">{og(560)}</div>
+<p class="sub" style="margin-top:14px">Files in <code>public/brand/caliber/</code>: favicon.ico and favicon.svg, apple-touch-icon.png, icon-192 and icon-512 (plus maskable), og-image.png, app icons at 1024, and logo and mark SVGs in light, dark and one colour. iOS (light, dark, tinted) and Android (adaptive layers, monochrome, Play Store) sets are in the project files.</p></section>
 <section><h2>Tutor moods</h2><p class="sub">Tap a mood. In the site this is <code>&lt;Tutor mood="happy" /&gt;</code>: it floats, blinks, and the eyes pop into each new mood.</p>
 <div class="stage"><svg id="live" viewBox="0 0 160 160" width="180" height="180" style="overflow:visible;color:{INK}" aria-hidden="true"></svg><div><div class="btns" id="mb">{buttons}</div></div></div>
 <div class="grid9" style="margin-top:16px">{moods}</div></section>
@@ -111,5 +122,11 @@ document.getElementById("mb").addEventListener("click",e=>{{const b=e.target.clo
 for(const x of document.querySelectorAll("#mb button"))x.setAttribute("aria-pressed",x===b);show(b.dataset.m);}});
 show("calm");
 }}</script></body></html>'''
+# each inline icon repeats the C; reference one shared copy instead (keeps the page light on phones)
+for key, cut in (('calC', 'main'), ('calF', 'fav')):
+    html = html.replace(f'<path d="{CM.C_D(cut)}" fill="', f'<use href="#{key}" fill="')
+sprite = (f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="calC" d="{CM.C_D()}" fill-rule="evenodd"/>'
+          f'<path id="calF" d="{CM.C_D("fav")}" fill-rule="evenodd"/></defs></svg>')
+html = html.replace('<body><main>', '<body>' + sprite + '<main>', 1)
 open(sys.argv[1], 'w').write(html)
 print(len(html))

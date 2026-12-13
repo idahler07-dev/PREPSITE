@@ -1,4 +1,4 @@
-# Caliber palette (locked Dec 12 2026): cyan from the glass tutor + one warm accent (coral, from the cap tassel).
+# Caliber palette (locked Dec 12 2026): cyan from the glass tutor + one warm accent (coral, the i-dot).
 def lum(h):
     h = h.lstrip('#'); c = [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]
     c = [x/12.92 if x <= .03928 else ((x+.055)/1.055)**2.4 for x in c]; return .2126*c[0]+.7152*c[1]+.0722*c[2]
@@ -6,9 +6,9 @@ def contrast(a, b):
     x, y = sorted([lum(a), lum(b)]); return (y+.05)/(x+.05)
 # name, hex, role
 CORE = [
-    ('Ink', '#0A2742', 'Text, the cap, the tutor\'s eyes'),
-    ('Caliber cyan', '#0596BC', 'Brand colour: the C, the tutor glass, charts'),
-    ('Coral', '#FF6A45', 'The one warm accent: tassel, i-dot, upgrade and "you did it" moments'),
+    ('Ink', '#0A2742', 'Text, and the eyes of Cal and the tutor'),
+    ('Caliber cyan', '#0596BC', 'Brand colour: Cal, the app icon, the tutor glass, charts'),
+    ('Coral', '#FF6A45', 'The one warm accent: the i-dot, upgrade and "you did it" moments'),
     ('Paper', '#FFFFFF', 'Page background'),
 ]
 CYAN = [('50', '#EFFBFE'), ('100', '#D9F7FD'), ('300', '#86E1F3'), ('400', '#22B8DA'), ('500', '#0596BC'), ('600', '#047C9E'), ('700', '#036C8C'), ('900', '#0A2742')]
