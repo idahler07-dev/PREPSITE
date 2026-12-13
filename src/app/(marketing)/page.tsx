@@ -31,7 +31,7 @@ export default async function HomePage() {
       <section className="mx-auto grid w-full max-w-[1160px] items-center gap-10 px-4 pt-10 pb-14 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:px-10 lg:pt-24 lg:pb-24">
         <div>
           <p className="text-sm font-semibold text-primary">{t("eyebrow")}</p>
-          <h1 className="mt-3 font-display text-[2.125rem] leading-[1.08] font-extrabold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[3.5rem]">{t("title")}</h1>
+          <h1 className="mt-3 font-display text-[2.125rem] leading-[1.08] font-bold tracking-[-0.03em] text-balance sm:text-5xl lg:text-[3.5rem]">{t("title")}</h1>
           <p className="mt-4 max-w-[34rem] text-[17px] leading-relaxed text-muted-foreground lg:mt-5 lg:text-lg">{t("sub")}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:mt-9">
             <Button asChild size="lg" className="w-full sm:w-auto">

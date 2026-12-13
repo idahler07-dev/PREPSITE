@@ -74,7 +74,7 @@ export function PageHeader({
         {description && <p className="max-w-[65ch] text-[15px] text-muted-foreground lg:text-base">{description}</p>}
       </div>
       {/* Phones: actions take the full width under the title. Desktop: they sit on the right. */}
-      {actions && <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto max-sm:[&>*]:flex-1">{actions}</div>}
+      {actions && <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto max-sm:[&>[data-variant=default]]:flex-1 max-sm:[&>[data-variant=outline]]:flex-1 max-sm:[&>[data-variant=secondary]]:flex-1 max-sm:[&>[data-variant=ghost]]:-ms-3">{actions}</div>}
     </header>
   );
 }
