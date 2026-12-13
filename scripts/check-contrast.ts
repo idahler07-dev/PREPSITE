@@ -65,6 +65,8 @@ const PAIRS: [string, string[], number, string][] = [
   ["danger-ink", [...SURFACES, "danger-soft"], TEXT, "errors, wrong answers"],
   ["primary-foreground", ["primary", "primary-hover"], TEXT, "primary button label"],
   ["accent-foreground", ["accent"], TEXT, "accent (upgrade) button label"],
+  ["action-foreground", ["action", "action-hover"], TEXT, "main (ink) button label"],
+  ["action", ["background", "surface"], UI, "main (ink) button against the page"],
   ["on-fill", ["warning-fill", "correct", "accent"], TEXT, "text on bright fills: flag chip, mint badge, coral CTA"],
   ["success-foreground", ["success"], TEXT, "success badge label"],
   ["destructive-foreground", ["destructive"], TEXT, "destructive button label"],

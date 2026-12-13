@@ -4,35 +4,37 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 /**
- * Buttons. Primary is chunky: a darker 4px bottom edge, and the face presses
- * down 2px onto it. Secondary/outline are a quiet bordered surface. Accent
- * (amber) is for streak/XP moments only.
+ * Buttons (Caliber). Default is ink: the one main action on a screen, with a
+ * 2px darker edge that flattens on press. Brand is cyan for "start" actions
+ * like practice. Secondary/outline are white with a hairline. Accent (coral)
+ * is for upgrades and wins only.
  */
 const press =
-  "motion-safe:active:translate-y-[2px] transition-[transform,background-color,border-color,color,box-shadow,filter] duration-150 ease-out"
+  "motion-safe:active:translate-y-px transition-[transform,background-color,border-color,color,box-shadow] duration-150 ease-out"
 
 const buttonVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center gap-2 rounded-lg font-display text-sm font-bold whitespace-nowrap outline-none select-none focus-visible:ring-[3px] focus-visible:ring-ring/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "relative inline-flex shrink-0 items-center justify-center gap-2 rounded-lg font-sans text-sm font-semibold whitespace-nowrap outline-none select-none focus-visible:ring-[3px] focus-visible:ring-ring/35 focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: `${press} bg-primary text-primary-foreground shadow-[0_4px_0_var(--primary-edge)] hover:brightness-[1.06] active:shadow-[0_2px_0_var(--primary-edge)]`,
-        secondary: `${press} border border-border bg-surface text-foreground shadow-[0_3px_0_var(--border)] hover:bg-surface-2 active:shadow-[0_1px_0_var(--border)]`,
-        outline: `${press} border border-border bg-surface text-foreground shadow-[0_3px_0_var(--border)] hover:bg-surface-2 active:shadow-[0_1px_0_var(--border)]`,
-        ghost: "transition-colors text-foreground hover:bg-surface-2",
-        accent: `${press} bg-accent text-accent-foreground shadow-[0_4px_0_color-mix(in_oklab,var(--accent),black_22%)] hover:brightness-105 active:shadow-[0_2px_0_color-mix(in_oklab,var(--accent),black_22%)]`,
-        destructive: `${press} bg-destructive text-destructive-foreground shadow-[0_4px_0_color-mix(in_oklab,var(--destructive),black_25%)] hover:brightness-110 active:shadow-[0_2px_0_color-mix(in_oklab,var(--destructive),black_25%)] focus-visible:ring-destructive/40`,
-        link: "h-auto px-0 font-sans font-semibold text-primary underline-offset-4 hover:underline",
+        default: `${press} bg-action text-action-foreground shadow-[0_2px_0_var(--action-edge)] hover:bg-action-hover active:shadow-none`,
+        brand: `${press} bg-primary text-primary-foreground shadow-[0_2px_0_var(--primary-edge)] hover:bg-primary-hover active:shadow-none`,
+        secondary: `${press} border border-border bg-surface text-foreground shadow-xs hover:border-input/60 hover:bg-surface-2`,
+        outline: `${press} border border-border bg-surface text-foreground shadow-xs hover:border-input/60 hover:bg-surface-2`,
+        ghost: "transition-colors text-muted-foreground hover:bg-surface-2 hover:text-foreground",
+        accent: `${press} bg-accent text-accent-foreground shadow-[0_2px_0_var(--accent-ink)] hover:brightness-105 active:shadow-none`,
+        destructive: `${press} bg-destructive text-destructive-foreground shadow-[0_2px_0_color-mix(in_oklab,var(--destructive),black_25%)] hover:brightness-110 active:shadow-none focus-visible:ring-destructive/40`,
+        link: "h-auto px-0 font-semibold text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-11 px-5 has-[>svg]:px-4",
+        default: "h-10 px-4 has-[>svg]:px-3.5",
         xs: "h-7 gap-1 rounded-md px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-9 gap-1.5 rounded-md px-3.5 has-[>svg]:px-3",
-        lg: "h-13 px-7 text-base has-[>svg]:px-6",
-        icon: "size-11",
+        sm: "h-9 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5",
+        lg: "h-12 px-6 text-[0.9375rem] has-[>svg]:px-5",
+        icon: "size-10",
         "icon-xs": "size-7 rounded-md [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-9 rounded-md",
-        "icon-lg": "size-13",
+        "icon-lg": "size-12",
       },
     },
     defaultVariants: {

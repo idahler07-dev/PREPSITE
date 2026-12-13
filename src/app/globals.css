@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design tokens: the Satify palette (see DESIGN.md).
+ * Design tokens: the Caliber palette (see DESIGN.md).
  * Every component uses these variables; no hardcoded colors.
  * `pnpm check:contrast` verifies every text/control pair is WCAG AA in both themes.
  * Coral, mint, amber and red are too light for text on light surfaces, so
@@ -16,52 +16,60 @@
 /* .light lets a panel show the light theme inside dark mode (e.g. /admin/design). */
 :root,
 .light {
-  /* Radii: 12 inputs, 16 buttons, 24 cards, 32 hero. */
-  --radius: 16px;
-  --radius-large: 24px;
-  --radius-input: 12px;
-  --radius-hero: 32px;
+  /* Radii: 10 buttons and inputs, 14 cards and panels, 20 hero panels. */
+  --radius: 10px;
+  --radius-large: 14px;
+  --radius-input: 10px;
+  --radius-hero: 20px;
 
-  --background: #f7f8fa;
-  --section-tint: #eef1f6;
-  --foreground: #0f172a;
+  --background: #f6f9fb;
+  --section-tint: #eef4f7;
+  --foreground: #0a2742;
   --surface: #ffffff;
-  --surface-2: #f1f4f9;
+  --surface-2: #eef4f7;
   --muted: var(--surface-2);
-  --muted-foreground: #5b6b82;
-  --border: #e5e7eb;
-  --input: #7b8598;
+  --muted-foreground: #4e6478;
+  --border: #dce8ee;
+  --input: #7590a2;
 
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-edge: #1d4ed8;
+  --primary: #036c8c;
+  --primary-hover: #025a75;
+  --primary-edge: #024d64;
   --primary-foreground: #ffffff;
-  --primary-soft: #eaf1fe;
+  --primary-soft: #e3f6fb;
+  /* Ink: the one main button per screen. */
+  --action: #0a2742;
+  --action-hover: #143a5c;
+  --action-edge: #020d18;
+  --action-foreground: #ffffff;
+  /* Brand cyan for graphics (Cal, progress, the logo). */
+  --brand: #0596bc;
+  --brand-bright: #22b8da;
   --ring: var(--primary);
 
-  /* Amber: streaks and XP only. */
-  --accent: #f59e0b;
-  --accent-foreground: #0f172a;
-  --accent-soft: #fef3c7;
-  --accent-ink: #a34a06;
+  /* Coral: upgrades and wins only. */
+  --accent: #ff6a45;
+  --accent-foreground: #0a2742;
+  --accent-soft: #ffece6;
+  --accent-ink: #c43e1c;
 
   /* Marked for review. */
-  --review: #7c3aed;
-  --review-soft: #ede9fe;
-  --highlight: #7c3aed;
+  --review: #8f5a00;
+  --review-soft: #fff4dc;
+  --highlight: #0596bc;
 
-  --correct: #16a34a;
-  --correct-soft: #dcfce7;
-  --correct-ink: #147a3b;
-  --correct-edge: #15803d;
-  --warning-fill: #f59e0b;
-  --warning-soft: #fef3c7;
-  --warning-ink: #a34a06;
-  --danger: #dc2626;
-  --danger-soft: #fee2e2;
-  --danger-ink: #b91c1c;
-  --danger-edge: #b91c1c;
-  --on-fill: #0f172a;
+  --correct: #16a36a;
+  --correct-soft: #e3f7ee;
+  --correct-ink: #0e7a4f;
+  --correct-edge: #0e7a4f;
+  --warning-fill: #f2a20c;
+  --warning-soft: #fff4dc;
+  --warning-ink: #8f5a00;
+  --danger: #e5484d;
+  --danger-soft: #fdecec;
+  --danger-ink: #c8191f;
+  --danger-edge: #b3161b;
+  --on-fill: #0a2742;
 
   /* shadcn names, mapped onto the palette. */
   --secondary: var(--surface-2);
@@ -85,17 +93,17 @@
   --wrong-ink: var(--danger-ink);
   --highlight-yellow: #fdeaa0;
   --hl-yellow: #fdeaa0;
-  --hl-blue: #cfe0ff;
+  --hl-blue: #c9f0f9;
   --hl-pink: #fcd5e4;
-  --hl-text: #0f172a;
+  --hl-text: #0a2742;
 
   /* Soft layered shadows: a hairline plus a wide, faint one. */
-  --elev-sm: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 12px -6px rgb(15 23 42 / 0.06);
-  --elev-md: 0 1px 2px rgb(15 23 42 / 0.05), 0 12px 28px -12px rgb(15 23 42 / 0.12);
-  --elev-lg: 0 2px 4px rgb(15 23 42 / 0.05), 0 28px 60px -20px rgb(15 23 42 / 0.2);
-  --glass: rgb(247 248 250 / 0.78);
-  --overlay: rgb(15 23 42 / 0.36);
-  --dot-color: rgb(15 23 42 / 0.07);
+  --elev-sm: 0 1px 2px rgb(10 39 66 / 0.06);
+  --elev-md: 0 1px 2px rgb(10 39 66 / 0.05), 0 8px 24px -8px rgb(10 39 66 / 0.14);
+  --elev-lg: 0 2px 4px rgb(10 39 66 / 0.06), 0 24px 56px -16px rgb(10 39 66 / 0.24);
+  --glass: rgb(246 249 251 / 0.82);
+  --overlay: rgb(6 24 42 / 0.45);
+  --dot-color: rgb(10 39 66 / 0.06);
   --mesh-opacity: 0.5;
 
   /* Cards are solid now; the names stay so older components keep working. */
@@ -103,56 +111,62 @@
   --glass-bottom: var(--surface);
   --glass-hi: rgb(255 255 255 / 0);
   --glass-edge: var(--border);
-  --glass-shadow: var(--elev-sm);
+  --glass-shadow: none;
   --ambient-a: transparent;
   --ambient-b: transparent;
   --ambient-c: transparent;
 
-  --chart-correct: #16a34a;
-  --chart-incorrect: #dc2626;
+  --chart-correct: #16a36a;
+  --chart-incorrect: #e5484d;
 
 }
 
 .dark {
-  --background: #0e1117;
-  --section-tint: #12161e;
-  --foreground: #e8ecf2;
-  --surface: #171c26;
-  --surface-2: #1e2431;
-  --muted-foreground: #94a0b4;
-  --border: #262d3a;
-  --input: #6b7588;
+  --background: #06182a;
+  --section-tint: #0a1f34;
+  --foreground: #eaf4f8;
+  --surface: #0b2136;
+  --surface-2: #12304a;
+  --muted-foreground: #9db4c6;
+  --border: #1b3b57;
+  --input: #5f7f98;
 
-  --primary: #5b8cff;
-  --primary-hover: #7aa2ff;
-  --primary-edge: #3d6fe8;
-  --primary-foreground: #0b1020;
-  --primary-soft: #1a2540;
+  --primary: #22b8da;
+  --primary-hover: #5bd0ea;
+  --primary-edge: #0596bc;
+  --primary-foreground: #06182a;
+  --primary-soft: #0d3247;
+  --action: #eaf4f8;
+  --action-hover: #ffffff;
+  --action-edge: #7f97a8;
+  --action-foreground: #06182a;
+  --brand: #22b8da;
+  --brand-bright: #5bd0ea;
 
-  --accent: #fbbf24;
-  --accent-foreground: #0b1020;
-  --accent-soft: #2e2512;
-  --accent-ink: #fbbf24;
+  --accent: #ff8466;
+  --accent-foreground: #06182a;
+  --accent-soft: #3a1d16;
+  --accent-ink: #ff9a80;
 
-  --review: #a78bfa;
-  --review-soft: #241d3d;
-  --highlight: #a78bfa;
+  --review: #ffc145;
+  --review-soft: #33270f;
+  --highlight: #22b8da;
 
-  --correct: #4ade80;
-  --correct-soft: #10291b;
-  --correct-ink: #4ade80;
-  --correct-edge: #22a95a;
-  --warning-fill: #fbbf24;
-  --warning-soft: #2e2512;
-  --warning-ink: #fbbf24;
-  --danger: #f87171;
-  --danger-soft: #331718;
-  --danger-ink: #f87171;
-  --danger-edge: #d94c4c;
-  --on-fill: #0b1020;
+  --correct: #3dd69a;
+  --correct-soft: #0e3326;
+  --correct-ink: #4be0a5;
+  --correct-edge: #16a36a;
+  --warning-fill: #ffc145;
+  --warning-soft: #33270f;
+  --warning-ink: #ffc145;
+  --danger: #ff6b70;
+  --danger-soft: #3a1619;
+  --danger-ink: #ff8589;
+  --danger-edge: #e5484d;
+  --on-fill: #06182a;
 
-  --success-foreground: #0b1020;
-  --destructive-foreground: #0b1020;
+  --success-foreground: #06182a;
+  --destructive-foreground: #06182a;
   --highlight-yellow: #5c4c14;
   --hl-yellow: #f2d675;
   --hl-blue: #b7cbff;
@@ -163,9 +177,9 @@
   --elev-sm: inset 0 1px 0 rgb(255 255 255 / 0.04);
   --elev-md: inset 0 1px 0 rgb(255 255 255 / 0.05);
   --elev-lg: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 24px 56px -20px rgb(0 0 0 / 0.55);
-  --glass: rgb(14 17 23 / 0.78);
-  --overlay: rgb(5 7 12 / 0.6);
-  --dot-color: rgb(232 236 242 / 0.06);
+  --glass: rgb(6 24 42 / 0.82);
+  --overlay: rgb(2 10 18 / 0.65);
+  --dot-color: rgb(234 244 248 / 0.06);
   --mesh-opacity: 0.35;
   --glass-top: var(--surface);
   --glass-bottom: var(--surface);
@@ -175,39 +189,39 @@
   --ambient-a: transparent;
   --ambient-b: transparent;
   --ambient-c: transparent;
-  --chart-correct: #3fbf6f;
-  --chart-incorrect: #ef6b6b;
+  --chart-correct: #3dd69a;
+  --chart-incorrect: #ff6b70;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  /* No monospace anywhere: numbers use Inter with tabular figures. */
-  --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* No monospace anywhere: numbers use Plus Jakarta Sans with tabular figures. */
+  --font-mono: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
   /* Type scale (rem): hero / section / h2 / h3 / lead / body / small / label. */
-  --text-hero: 4rem;
+  --text-hero: 3.25rem;
   --text-hero--line-height: 1.05;
   --text-hero--letter-spacing: -0.03em;
-  --text-section: 3rem;
+  --text-section: 2.25rem;
   --text-section--line-height: 1.08;
   --text-section--letter-spacing: -0.03em;
-  --text-h1: 2.5rem;
-  --text-h1--line-height: 1.1;
-  --text-h1--letter-spacing: -0.03em;
-  --text-h2: 2rem;
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.03em;
-  --text-h3: 1.375rem;
-  --text-h3--line-height: 1.2;
-  --text-h3--letter-spacing: -0.02em;
-  --text-lead: 1.125rem;
+  --text-h1: 1.75rem;
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: 1.375rem;
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: 1.0625rem;
   --text-lead--line-height: 1.6;
-  --text-body: 1rem;
-  --text-body--line-height: 1.6;
-  --text-small: 0.875rem;
-  --text-small--line-height: 1.6;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.55;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.5;
   --text-label: 0.75rem;
   --text-label--line-height: 1.4;
 
@@ -228,6 +242,11 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-foreground: var(--action-foreground);
+  --color-brand: var(--brand);
+  --color-brand-bright: var(--brand-bright);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -271,7 +290,7 @@
   --radius-sm: 8px;
   --radius-md: var(--radius-input);
   --radius-lg: var(--radius);
-  --radius-xl: 20px;
+  --radius-xl: 16px;
   --radius-2xl: var(--radius-large);
   --radius-3xl: var(--radius-hero);
 
@@ -315,9 +334,8 @@
   h3 {
     text-wrap: balance;
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.02em;
-    word-spacing: 0.06em;
   }
   h4,
   h5 {

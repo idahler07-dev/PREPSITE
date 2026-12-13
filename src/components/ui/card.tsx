@@ -1,7 +1,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-/** Cards: 24px radius, solid surface, hairline border and a soft layered shadow (none in dark). `interactive` lifts on hover. */
+/** Panels: white, 14px radius, hairline border, no shadow. `interactive` gets a darker border and a lift on hover. */
 function Card({ className, interactive = false, ...props }: React.ComponentProps<"div"> & { interactive?: boolean }) {
   return (
     <div
@@ -9,8 +9,8 @@ function Card({ className, interactive = false, ...props }: React.ComponentProps
       data-interactive={interactive || undefined}
       className={cn(
         interactive &&
-          "transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary/40 hover:shadow-lg motion-safe:hover:-translate-y-1",
-        "glass-card flex flex-col gap-5 rounded-2xl py-5 text-card-foreground lg:gap-6 lg:py-8",
+          "transition-[transform,box-shadow,border-color] duration-200 ease-out hover:border-input/50 hover:shadow-md motion-safe:hover:-translate-y-0.5",
+        "flex flex-col gap-4 rounded-2xl border border-border bg-card py-5 text-card-foreground lg:gap-5 lg:py-6",
         className
       )}
       {...props}
@@ -23,7 +23,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-header"
       className={cn(
-        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-5 lg:px-8 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
+        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-5 lg:px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-5",
         className
       )}
       {...props}
@@ -36,7 +36,7 @@ function CardTitle({ className, as: Tag = "h2", ...props }: React.ComponentProps
   return (
     <Tag
       data-slot="card-title"
-      className={cn("leading-none font-semibold", className)}
+      className={cn("text-base leading-tight font-semibold tracking-tight", className)}
       {...props}
     />
   )
@@ -69,7 +69,7 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-content"
-      className={cn("px-5 lg:px-8", className)}
+      className={cn("px-5 lg:px-6", className)}
       {...props}
     />
   )
@@ -79,7 +79,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
-      className={cn("flex items-center px-5 lg:px-8 [.border-t]:pt-6", className)}
+      className={cn("flex items-center px-5 lg:px-6 [.border-t]:pt-5", className)}
       {...props}
     />
   )

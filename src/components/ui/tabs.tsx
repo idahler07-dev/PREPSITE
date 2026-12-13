@@ -43,7 +43,7 @@ function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimi
     <TabsPrimitive.List
       data-slot="tabs-list"
       className={cn(
-        "inline-flex w-fit items-center justify-center gap-1 rounded-full bg-surface-2 p-1 text-muted-foreground group-data-[orientation=vertical]/tabs:flex-col",
+        "inline-flex w-fit items-center justify-center gap-0.5 rounded-[10px] bg-surface-2 p-[3px] text-muted-foreground group-data-[orientation=vertical]/tabs:flex-col",
         className
       )}
       {...props}
@@ -59,7 +59,7 @@ function TabsTrigger({ className, children, value, ...props }: React.ComponentPr
       data-slot="tabs-trigger"
       value={value}
       className={cn(
-        "relative inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 text-sm font-medium whitespace-nowrap transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-[7px] px-3 text-sm font-medium whitespace-nowrap transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -67,7 +67,7 @@ function TabsTrigger({ className, children, value, ...props }: React.ComponentPr
       {active && (
         <m.span
           layoutId={`tab-pill-${ctx.id}`}
-          className="absolute inset-0 rounded-full bg-surface shadow-sm dark:border dark:border-border"
+          className="absolute inset-0 rounded-[7px] bg-surface shadow-[0_1px_2px_rgb(10_39_66/0.08),0_0_0_1px_var(--border)]"
           transition={spring.snappy}
           aria-hidden
         />
