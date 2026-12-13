@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { STEP_STATES } from "@/lib/admissions/tracker";
 import { changeRecommender, createRecommender, removeRecommender, updateStep } from "@/server/actions/admissions";
 import { selectClass, useAction } from "./use-action";
+import { useCloseDialog } from "@/components/layout/add-dialog";
 
 export function StepRow({ entryId, kind, state, note }: { entryId: string; kind: string; state: string; note: string | null }) {
   const t = useTranslations("adm");
@@ -41,12 +42,8 @@ const REC_STATES = ["NOT_ASKED", "ASKED", "AGREED", "SUBMITTED"] as const;
 export function Recommenders({ rows }: { rows: { id: string; name: string; role: string; subject: string | null; state: (typeof REC_STATES)[number]; askedOn: string | null }[] }) {
   const t = useTranslations("adm.tracker.recs");
   const { pending, run } = useAction();
-  const [name, setName] = useState("");
-  const [role, setRole] = useState<(typeof ROLES)[number]>("TEACHER");
-  const [subject, setSubject] = useState("");
+  if (rows.length === 0) return <p className="text-sm text-muted-foreground">{t("none")}</p>;
   return (
-    <div className="space-y-3">
-      {rows.length > 0 && (
         <ul className="divide-y overflow-hidden rounded-2xl border bg-surface">
           {rows.map((r) => (
             <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
@@ -70,12 +67,23 @@ export function Recommenders({ rows }: { rows: { id: string; name: string; role:
             </li>
           ))}
         </ul>
-      )}
+  );
+}
+
+/** The add-a-recommender form, shown in the "+ Add" dialog. */
+export function RecommenderForm() {
+  const t = useTranslations("adm.tracker.recs");
+  const { pending, run } = useAction();
+  const close = useCloseDialog();
+  const [name, setName] = useState("");
+  const [role, setRole] = useState<(typeof ROLES)[number]>("TEACHER");
+  const [subject, setSubject] = useState("");
+  return (
       <form
-        className="grid gap-3 rounded-2xl border bg-surface p-5 sm:grid-cols-4"
+        className="grid gap-4"
         onSubmit={(e) => {
           e.preventDefault();
-          run(() => createRecommender({ name, role, subject: subject || null }), { onOk: () => (setName(""), setSubject("")) });
+          run(() => createRecommender({ name, role, subject: subject || null }), { onOk: () => (setName(""), setSubject(""), close()) });
         }}
       >
         <div className="grid gap-1.5">
@@ -96,12 +104,9 @@ export function Recommenders({ rows }: { rows: { id: string; name: string; role:
           <Label htmlFor="rec-subject">{t("subject")}</Label>
           <Input id="rec-subject" value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={80} />
         </div>
-        <div className="flex items-end">
-          <Button type="submit" disabled={pending}>
-            {t("add")}
-          </Button>
-        </div>
+        <Button type="submit" disabled={pending} className="justify-self-start">
+          {t("add")}
+        </Button>
       </form>
-    </div>
   );
 }

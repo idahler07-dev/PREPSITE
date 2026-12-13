@@ -5,6 +5,7 @@ import { env } from "@/lib/env";
 import { z } from "zod";
 import { AuthError } from "next-auth";
 import { db } from "@/lib/db";
+import { redirect } from "next/navigation";
 import { signIn } from "@/lib/auth";
 import { clientIp } from "@/server/http";
 import { rateLimit } from "@/server/rate-limit";
@@ -89,5 +90,10 @@ export async function signInAsDemo() {
   if (!env().DEMO_MODE) return;
   const ip = await clientIp();
   if (!(await rateLimit(`demo-login:ip:${ip}`, 30, 3600)).ok) return;
-  await signIn("demo", { redirectTo: "/home" });
+  // Sign in without letting Auth.js build an absolute address: when AUTH_URL points at
+  // another host (for example one deployment's own address), its redirect would land
+  // there, where this session cookie does not exist. A relative redirect stays on the
+  // address the student is using.
+  await signIn("demo", { redirect: false });
+  redirect("/api/post-login");
 }

@@ -3,86 +3,52 @@ import { Download } from "lucide-react";
 import { requireUser } from "@/server/auth/session";
 import { Container, PageHeader } from "@/components/layout/page-header";
 import { CardDescription } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { GoalForm } from "@/components/account/goal-form";
 import { NameForm } from "@/components/account/name-form";
 import { DeleteAccount } from "@/components/account/delete-account";
-import { NotificationSettings } from "@/components/account/notification-settings";
-import { resolvePrefs } from "@/config/notifications";
-import { db } from "@/lib/db";
-import { ThemeSegmented } from "@/components/layout/theme-toggle";
+import { SettingsGroup } from "@/components/account/settings-group";
 import { AdmissionsProfileForm } from "@/components/admissions/profile-form";
 import { profileValue } from "@/lib/admissions/profile";
 
 export async function generateMetadata() {
   const t = await getTranslations("settings");
-  return { title: t("title") };
+  return { title: t("profile") };
 }
 
-/** Settings pattern: the group's name on the left, its fields in one panel on the right; stacked on phones. */
-function SettingsGroup({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
-  return (
-    <section className="grid gap-3 border-t pt-8 first-of-type:border-t-0 first-of-type:pt-0 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
-      <h2 className="text-base font-semibold tracking-tight">{title}</h2>
-      <div className={cn("rounded-2xl border bg-surface p-5 sm:p-6", className)}>{children}</div>
-    </section>
-  );
-}
-
+/** Settings, first tab: who you are, your admissions profile, and your data. The other tabs are SAT goal, Preferences and Plan and payments. */
 export default async function SettingsPage() {
   const user = await requireUser("/settings");
   const t = await getTranslations("settings");
-  const prefs = await db.user.findUnique({ where: { id: user.id }, select: { notificationPrefs: true, telegramId: true } });
   return (
     <Container>
-      <PageHeader title={t("title")} />
-      <SettingsGroup title={t("profile")} className="space-y-4">
-          <NameForm name={user.name ?? ""} />
-          <dl className="grid gap-2 text-sm sm:grid-cols-3">
-            <dt className="font-medium">{t("email")}</dt>
-            <dd className="text-muted-foreground sm:col-span-2">{user.email ?? t("notConnected")}</dd>
-            <dt className="font-medium">{t("telegram")}</dt>
-            <dd className="text-muted-foreground sm:col-span-2">{user.telegramUsername ? `@${user.telegramUsername}` : t("notConnected")}</dd>
-          </dl>
+      <PageHeader title={t("profile")} />
+      <SettingsGroup title={t("account")} className="space-y-4">
+        <NameForm name={user.name ?? ""} />
+        <dl className="grid gap-2 text-sm sm:grid-cols-3">
+          <dt className="font-medium">{t("email")}</dt>
+          <dd className="text-muted-foreground sm:col-span-2">{user.email ?? t("notConnected")}</dd>
+          <dt className="font-medium">{t("telegram")}</dt>
+          <dd className="text-muted-foreground sm:col-span-2">{user.telegramUsername ? `@${user.telegramUsername}` : t("notConnected")}</dd>
+        </dl>
       </SettingsGroup>
       <SettingsGroup title={t("admissions")}>
-          <AdmissionsProfileForm mode="settings" value={profileValue(user)} />
-      </SettingsGroup>
-      <SettingsGroup title={t("preferences")}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-sm font-semibold">{t("theme")}</span>
-            <ThemeSegmented signedIn />
-          </div>
-      </SettingsGroup>
-      <SettingsGroup title={t("notifications.title")}>
-          <NotificationSettings initial={resolvePrefs(prefs?.notificationPrefs)} hasEmail={!!user.email} hasTelegram={!!user.telegramUsername || !!prefs?.telegramId} />
-      </SettingsGroup>
-      <SettingsGroup title={t("goal")}>
-          <GoalForm
-            mode="settings"
-            defaults={{
-              testDate: user.testDate?.toISOString().slice(0, 10) ?? "",
-              targetScore: user.targetScore?.toString() ?? "",
-              currentScore: user.currentScore?.toString() ?? "",
-            }}
-          />
+        <AdmissionsProfileForm mode="settings" value={profileValue(user)} />
       </SettingsGroup>
       <SettingsGroup title={t("data")} className="space-y-6">
-          <div className="space-y-2">
-            <h3 className="font-medium">{t("exportTitle")}</h3>
-            <CardDescription>{t("exportBody")}</CardDescription>
-            <Button asChild variant="outline">
-              <a href="/api/me/export" download>
-                <Download aria-hidden /> {t("exportButton")}
-              </a>
-            </Button>
-          </div>
-          <div className="space-y-2 border-t pt-6">
-            <h3 className="font-medium text-destructive">{t("deleteTitle")}</h3>
-            <CardDescription>{t("deleteBody")}</CardDescription>
-            <DeleteAccount />
-          </div>
+        <div className="space-y-2">
+          <h3 className="font-medium">{t("exportTitle")}</h3>
+          <CardDescription>{t("exportBody")}</CardDescription>
+          <Button asChild variant="outline">
+            <a href="/api/me/export" download>
+              <Download aria-hidden /> {t("exportButton")}
+            </a>
+          </Button>
+        </div>
+        <div className="space-y-2 border-t pt-6">
+          <h3 className="font-medium text-destructive">{t("deleteTitle")}</h3>
+          <CardDescription>{t("deleteBody")}</CardDescription>
+          <DeleteAccount />
+        </div>
       </SettingsGroup>
     </Container>
   );

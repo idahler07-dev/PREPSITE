@@ -16,11 +16,12 @@ export type DeadlineLabels = {
 /**
  * Every deadline that matters to the student: their own items, the rounds of
  * colleges on their list (the round they picked, or every round when none is
- * picked), aid deadlines, and SAT dates.
+ * picked), aid deadlines, and one SAT date (their test date, or the next one).
  */
 export async function deadlineItems(userId: string, labels: DeadlineLabels, opts: { includePast?: boolean; today?: string } = {}): Promise<DeadlineItem[]> {
   const today = opts.today ?? isoDay(new Date());
-  const [own, entries] = await Promise.all([
+  const [user, own, entries] = await Promise.all([
+    db.user.findUnique({ where: { id: userId }, select: { testDate: true } }),
     db.deadline.findMany({ where: { userId }, include: { college: { select: { name: true, slug: true, timeZone: true } } } }),
     db.collegeListEntry.findMany({
       where: { userId, status: { in: ["CONSIDERING", "APPLYING"] } },
@@ -47,9 +48,12 @@ export async function deadlineItems(userId: string, labels: DeadlineLabels, opts
         items.push({ key: `aid-${r.id}`, kind: "AID", date: isoDay(r.aidDeadline), title: `${labels.aid} (${labels.round(r.kind)})`, collegeName: e.college.name, collegeSlug: e.college.slug, timeZone: e.college.timeZone });
     }
   }
-  for (const s of SAT_DATES) {
-    items.push({ key: `sat-${s.test}`, kind: "SAT_TEST", date: s.test, title: labels.satTest });
-    items.push({ key: `satreg-${s.test}`, kind: "SAT_REGISTER", date: s.register, title: labels.satRegister });
+  // One SAT date, not the whole calendar: the student's own test date, or the next one.
+  const picked = user?.testDate ? isoDay(user.testDate) : null;
+  const sat = SAT_DATES.find((s) => s.test === picked && s.test >= today) ?? SAT_DATES.find((s) => s.test >= today);
+  if (sat) {
+    items.push({ key: `sat-${sat.test}`, kind: "SAT_TEST", date: sat.test, title: labels.satTest });
+    items.push({ key: `satreg-${sat.test}`, kind: "SAT_REGISTER", date: sat.register, title: labels.satRegister });
   }
   return sortDeadlines(items, today, opts.includePast);
 }

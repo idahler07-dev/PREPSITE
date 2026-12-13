@@ -5,7 +5,7 @@ import { Command } from "cmdk";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { BookOpen, CreditCard, LayoutDashboard, Monitor, Moon, Search, Sun, Target, Zap } from "lucide-react";
-import { navForRoles } from "@/config/navigation";
+import { navFor } from "@/config/navigation";
 import { NAV_ICONS } from "@/components/layout/nav-icons";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useRouter } from "@/i18n/navigation";
@@ -46,15 +46,22 @@ export function CommandPalette({ signedIn, openOnMount = false }: { signedIn: bo
     fn();
   };
 
-  // Signed in: every app page, grouped like the sidebar (role-only pages left out).
-  const sections = navForRoles({ owner: false, reviewer: false }).map((sec) => ({
-    key: sec.key,
-    heading: sec.label ? nav(sec.label) : t("pages"),
-    pages: sec.items.flatMap((i) => [
-      { href: i.href, label: nav(i.label), icon: NAV_ICONS[i.key] },
-      ...(i.tabs ?? []).filter((tab) => tab.href !== i.href).map((tab) => ({ href: tab.href, label: nav(tab.label), icon: NAV_ICONS[tab.key] })),
-    ]),
-  }));
+  // Signed in: every app page, one group per menu item (role-only pages and the AI counselor left out).
+  const items = navFor({ owner: false, reviewer: false, ai: false }).flatMap((sec) => sec.items);
+  const sections = [
+    {
+      key: "pages",
+      heading: t("pages"),
+      pages: items.filter((i) => !i.tabs).map((i) => ({ href: i.href, label: nav(i.label), icon: NAV_ICONS[i.key] })),
+    },
+    ...items
+      .filter((i) => i.tabs)
+      .map((i) => ({
+        key: i.href,
+        heading: nav(i.label),
+        pages: (i.tabs ?? []).map((tab) => ({ href: tab.href, label: nav(tab.label), icon: NAV_ICONS[tab.key] })),
+      })),
+  ];
   const publicPages = [
     { href: "/", label: nav("home"), icon: LayoutDashboard },
     { href: "/pricing", label: nav("pricing"), icon: CreditCard },

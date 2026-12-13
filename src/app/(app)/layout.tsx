@@ -2,12 +2,13 @@ import type { ReactNode } from "react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { DeletionBanner } from "@/components/account/deletion-banner";
 import { getCurrentUser, isOwner, isReviewer } from "@/server/auth/session";
-import { AppShell, ShellMenuButton, type ShellPhoneTab, type ShellSection } from "@/components/layout/app-shell";
-import { navForRoles, PHONE_TABS } from "@/config/navigation";
+import { AppShell, PAGE_COLUMN, type ShellItem } from "@/components/layout/app-shell";
+import { navFor, type NavItemDef } from "@/config/navigation";
+import { aiAvailable } from "@/server/ai/client";
 import { Logo } from "@/components/layout/logo";
 import { CommandPaletteButton } from "@/components/layout/command-palette-button";
 import { CommandPaletteHost } from "@/components/layout/command-palette-host";
-import { ThemeOrb, ThemeSync } from "@/components/layout/theme-toggle";
+import { ThemeSync } from "@/components/layout/theme-toggle";
 import { UserMenu } from "@/components/layout/user-menu";
 import { PageTransition } from "@/components/motion/page-transition";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -15,7 +16,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { CookieNotice } from "@/components/layout/cookie-notice";
 import { DemoBanner, showDemoBanner } from "@/components/layout/demo-banner";
 
-/** Signed-in app pages: a grouped sidebar (desktop) or five bottom tabs and a ☰ menu (phones), and a slim top bar with search, theme and the account menu. */
+/** Signed-in app pages: a short sidebar (desktop) or the same items as bottom tabs (phones), and a slim top bar with search and the account menu. */
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const user = await getCurrentUser();
   const demo = showDemoBanner() ? <DemoBanner /> : null;
@@ -37,18 +38,17 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
 
   const t = await getTranslations("nav");
   // One list drives every menu (src/config/navigation.ts); here it gets its labels.
-  const sections: ShellSection[] = navForRoles({ owner: isOwner(user), reviewer: isReviewer(user) }).map((s) => ({
-    key: s.key,
-    label: s.label ? t(s.label) : undefined,
-    items: s.items.map((i) => ({
-      key: i.key,
-      href: i.href,
-      label: t(i.label),
-      match: i.match,
-      tabs: i.tabs?.map((tab) => ({ ...tab, label: t(tab.label) })),
-    })),
-  }));
-  const phoneTabs: ShellPhoneTab[] = PHONE_TABS.map((p) => ({ ...p, label: t(p.label) }));
+  const nav = navFor({ owner: isOwner(user), reviewer: isReviewer(user), ai: aiAvailable() });
+  const label = (i: NavItemDef): ShellItem => ({
+    key: i.key,
+    href: i.href,
+    label: t(i.label),
+    short: i.short ? t(i.short) : undefined,
+    match: i.match,
+    tabs: i.tabs?.map((tab) => ({ ...tab, label: t(tab.label) })),
+  });
+  const items = (nav.find((s) => s.key === "main")?.items ?? []).map(label);
+  const accountItems = (nav.find((s) => s.key === "account")?.items ?? []).map(label);
 
   const c = await getTranslations("common");
   const format = await getFormatter();
@@ -64,26 +64,22 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       >
         {c("skipToContent")}
       </a>
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-2 px-4 sm:px-6 lg:px-10">
-        <div className="flex items-center gap-1 lg:hidden">
-          <ShellMenuButton />
+      <div className={`flex h-14 items-center gap-2 ${PAGE_COLUMN}`}>
+        <div className="flex items-center lg:hidden">
           <Logo href="/home" compact className="sm:hidden" />
           <Logo href="/home" className="hidden sm:inline-flex" />
         </div>
         <div className="ms-auto flex items-center gap-1 sm:gap-2">
           <CommandPaletteButton className="hidden md:inline-flex" />
-          <span className="hidden sm:inline-flex">
-            <ThemeOrb signedIn />
-          </span>
           <ThemeSync theme={user.theme} />
-          <UserMenu name={user.name} email={user.email} isOwner={isOwner(user)} />
+          <UserMenu name={user.name} email={user.email} isOwner={isOwner(user)} isReviewer={isReviewer(user)} />
         </div>
       </div>
     </header>
   );
 
   return (
-    <AppShell sections={sections} phoneTabs={phoneTabs} topBar={topBar} banner={deletion ?? demo}>
+    <AppShell items={items} accountItems={accountItems} topBar={topBar} banner={deletion ?? demo}>
       <PageTransition>{children}</PageTransition>
       <CommandPaletteHost signedIn />
     </AppShell>

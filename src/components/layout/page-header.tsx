@@ -8,9 +8,10 @@ import { cn } from "@/lib/utils";
  *
  * Every page is built from the same few parts so widths, spacing and headings
  * line up everywhere:
- * - Container: the page column. Pick a width by what the page holds:
- *   narrow (720px) for forms, settings, editors and reading; default (1080px)
- *   for lists and most pages; wide (1280px) for dashboards, search and tables.
+ * - Container: the page column. Every page shares one 1080px column, so the
+ *   page tabs and every page start at the same left edge. `narrow` keeps the
+ *   blocks inside to 720px (forms, settings, editors, reading) without moving
+ *   that edge; `wide` is kept as a name for list and dashboard pages.
  * - PageHeader: one title, at most one short line of description, actions on the right.
  * - Section: a titled block inside a page; sections sit 32px (phones) / 40px apart.
  * - Split: the main column plus a side column that stays in view on large screens.
@@ -23,16 +24,16 @@ import { cn } from "@/lib/utils";
 
 export type ContainerSize = "narrow" | "default" | "wide";
 
-const WIDTHS: Record<ContainerSize, string> = {
-  narrow: "max-w-[720px]",
-  default: "max-w-[1080px]",
-  wide: "max-w-[1280px]",
-};
+const NARROW = "[&>*]:max-w-[720px]";
 
-/** The page column: one width per page type, the same side padding everywhere, blocks spaced 32/40px apart. */
+/** The page column: one width and one left edge for every page, the same side padding everywhere, blocks spaced 32/40px apart. */
 export function Container({ children, className, size = "default" }: { children: ReactNode; className?: string; size?: ContainerSize }) {
   return (
-    <div data-layout="page" data-size={size} className={cn("mx-auto w-full space-y-8 px-4 pt-6 pb-16 sm:px-6 lg:space-y-10 lg:px-10 lg:pt-10", WIDTHS[size], className)}>
+    <div
+      data-layout="page"
+      data-size={size}
+      className={cn("mx-auto w-full max-w-[1080px] space-y-8 px-4 pt-6 pb-16 sm:px-6 lg:space-y-10 lg:px-10 lg:pt-10", size === "narrow" && NARROW, className)}
+    >
       {children}
     </div>
   );
@@ -62,7 +63,7 @@ export function PageHeader({
         {back && (
           <Link
             href={back.href}
-            className="-ms-1 mb-1 inline-flex items-center gap-1 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
+            className="-ms-1 mb-3 flex w-fit items-center gap-1 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
           >
             <ChevronLeft aria-hidden className="size-4" />
             {back.label}
@@ -95,7 +96,7 @@ export function Section({
 }) {
   const headingId = `${id}-title`;
   return (
-    <section id={id} aria-labelledby={headingId} className={cn("scroll-mt-24 space-y-4", className)}>
+    <section id={id} aria-labelledby={headingId} className={cn("scroll-mt-32 space-y-4", className)}>
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <div className="min-w-0 space-y-1">
           <h2 id={headingId} className="text-lg font-semibold tracking-tight">
@@ -115,7 +116,7 @@ export function Split({ children, aside, asideFirst = false, className }: { chil
   return (
     <div className={cn("grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10", className)}>
       <div className={cn("min-w-0 space-y-8 lg:space-y-10", asideFirst && "order-2 lg:order-1")}>{children}</div>
-      <aside className={cn("min-w-0 space-y-4 lg:sticky lg:top-24 lg:self-start", asideFirst && "order-1 lg:order-2")}>{aside}</aside>
+      <aside className={cn("min-w-0 space-y-4 lg:sticky lg:top-32 lg:self-start", asideFirst && "order-1 lg:order-2")}>{aside}</aside>
     </div>
   );
 }

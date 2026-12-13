@@ -97,6 +97,14 @@ describe("missed days roll forward", () => {
     );
   });
 
+  it("never marks days before the student joined as missed", () => {
+    const p = buildWeeklyPlan({ ...wed, activeDays: [], startDay: "2026-11-04" });
+    const before = p.days.filter((d) => d.date < "2026-11-04");
+    expect(before.every((d) => d.tasks.length === 0)).toBe(true);
+    expect(p.days.flatMap((d) => d.tasks).some((t) => t.missed || t.carried)).toBe(false);
+    expect(p.carryOver).toBeUndefined();
+  });
+
   it("never adds more than half a day's minutes to one day", () => {
     const p = buildWeeklyPlan({ ...base, today: "2026-11-06", activeDays: [] });
     for (const d of p.days) {

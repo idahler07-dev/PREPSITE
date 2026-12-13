@@ -37,15 +37,18 @@ export function StartReviewButton({
   source,
   disabled,
   label,
+  variant = "default",
 }: {
   source: "due" | "bookmarks";
   disabled: boolean;
   label: string;
+  variant?: "default" | "outline";
 }) {
   const [pending, start] = useTransition();
   const fail = useLimitToast();
   return (
     <Button
+      variant={variant}
       disabled={disabled || pending}
       onClick={() =>
         start(async () => {

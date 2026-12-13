@@ -65,13 +65,21 @@ export default async function MocksPage() {
         </Panel>
       )}
 
+      <Panel className="flex flex-wrap items-center justify-between gap-4 p-5">
+        <div className="min-w-0">
+          <p className="font-semibold">{t("diagnosticTitle")}</p>
+          <p className="text-sm text-muted-foreground">{t("diagnosticBody")}</p>
+        </div>
+        <Button asChild variant={done.length > 0 ? "outline" : "default"}>
+          <Link href="/sat/diagnostic">{t("diagnosticCta")}</Link>
+        </Button>
+      </Panel>
+
+      {mocks.length > 0 && (
       <section aria-labelledby="published-tests">
         <Panel className="overflow-hidden">
           <PanelHeader id="published-tests" title={t("published")} meta={t("publishedCount", { count: mocks.length })} />
-          {mocks.length === 0 ? (
-            <p className="px-5 py-4 text-muted-foreground">{t("none")}</p>
-          ) : (
-            <ul className="divide-y divide-border">
+          <ul className="divide-y divide-border">
               {mocks.map((m) => {
                 const last = lastFor(m.id);
                 return (
@@ -95,15 +103,15 @@ export default async function MocksPage() {
                 );
               })}
             </ul>
-          )}
         </Panel>
       </section>
+      )}
 
       <section aria-labelledby="generate-test">
         <Panel className="overflow-hidden">
           <PanelHeader id="generate-test" title={t("generateTitle")} meta={t("generateShort")} />
           <div className="px-5 py-5">
-            <GenerateMockForm />
+            <GenerateMockForm quiet={done.length === 0} />
           </div>
         </Panel>
       </section>

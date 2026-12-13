@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { APP_NAV, MOVED_PATHS, navForRoles, PHONE_TABS, sectionPaths } from "@/config/navigation";
+import { APP_NAV, itemPaths, MOVED_PATHS, navFor } from "@/config/navigation";
 import { activeItemHref } from "@/lib/nav";
 
 const tabs = [
@@ -34,31 +34,36 @@ function pageExists(href: string) {
 }
 
 describe("app navigation", () => {
-  const links = APP_NAV.flatMap((s) => s.items.flatMap((i) => [i, ...(i.tabs ?? [])]));
+  const items = APP_NAV.flatMap((s) => s.items);
+  const links = items.flatMap((i) => [i, ...(i.tabs ?? [])]);
+  const main = APP_NAV.find((s) => s.key === "main")!.items;
 
   it("links only to pages that exist", () => {
-    for (const l of [...links, ...PHONE_TABS]) expect(pageExists(l.href), l.href).toBe(true);
+    for (const l of links) expect(pageExists(l.href), l.href).toBe(true);
   });
   it("gives every item its own address", () => {
-    const hrefs = APP_NAV.flatMap((s) => s.items.map((i) => i.href));
+    const hrefs = items.map((i) => i.href);
     expect(new Set(hrefs).size).toBe(hrefs.length);
   });
   it("starts each item's tabs with the item's own page", () => {
-    for (const i of APP_NAV.flatMap((s) => s.items)) if (i.tabs) expect(i.tabs[0]?.href, i.href).toBe(i.href);
+    for (const i of items) if (i.tabs) expect(i.tabs[0]?.href, i.href).toBe(i.href);
+  });
+  it("keeps the menu short: five main items, admissions first, SAT after", () => {
+    expect(main.map((i) => i.href)).toEqual(["/home", "/colleges", "/applications", "/sat", "/counselor"]);
+    for (const i of items) expect((i.tabs ?? []).length, i.href).toBeLessThanOrEqual(6);
   });
   it("puts every SAT page under /sat", () => {
-    const sat = APP_NAV.find((s) => s.key === "sat")!;
-    for (const p of sectionPaths(sat).filter((p) => p !== "/attempts")) expect(p === "/sat" || p.startsWith("/sat/"), p).toBe(true);
+    const sat = main.find((i) => i.href === "/sat")!;
+    for (const p of itemPaths(sat).filter((p) => p !== "/attempts")) expect(p === "/sat" || p.startsWith("/sat/"), p).toBe(true);
   });
-  it("hides role-only pages from other students", () => {
-    const hrefs = navForRoles({ owner: false, reviewer: false }).flatMap((s) => s.items.map((i) => i.href));
-    expect(hrefs).not.toContain("/manage");
-    expect(hrefs).not.toContain("/reviews");
-    const owner = navForRoles({ owner: true, reviewer: false }).flatMap((s) => s.items.map((i) => i.href));
-    expect(owner).toContain("/manage");
-  });
-  it("has five phone tabs", () => {
-    expect(PHONE_TABS).toHaveLength(5);
+  it("hides role-only pages from other students, and the AI counselor when the AI is off", () => {
+    const hrefs = (a: Parameters<typeof navFor>[0]) => navFor(a).flatMap((s) => s.items.map((i) => i.href));
+    const student = hrefs({ owner: false, reviewer: false, ai: false });
+    expect(student).not.toContain("/manage");
+    expect(student).not.toContain("/reviews");
+    expect(student).not.toContain("/counselor");
+    expect(hrefs({ owner: true, reviewer: false, ai: true })).toContain("/manage");
+    expect(hrefs({ owner: false, reviewer: false, ai: true })).toContain("/counselor");
   });
   it("redirects every old address to a page that exists, and no old address still has a page", () => {
     for (const m of MOVED_PATHS) {
@@ -66,19 +71,24 @@ describe("app navigation", () => {
       expect(pageExists(m.from), m.from).toBe(false);
     }
   });
-  it("picks the most specific item for nested pages", () => {
-    const items = APP_NAV.flatMap((s) => s.items).map((i) => ({ href: i.href, match: [...(i.match ?? []), ...(i.tabs ?? []).map((t) => t.href)] }));
-    expect(activeItemHref("/sat/progress/history", items)).toBe("/sat/progress");
-    expect(activeItemHref("/sat/diagnostic", items)).toBe("/sat/tests");
-    expect(activeItemHref("/colleges/rank", items)).toBe("/colleges/list");
-    expect(activeItemHref("/colleges/sample-lakeshore-college", items)).toBe("/colleges");
-    expect(activeItemHref("/settings/billing", items)).toBe("/settings/billing");
-    expect(activeItemHref("/attempts/abc", items)).toBe("/sat/practice");
-    expect(activeItemHref("/sat", items)).toBe("/sat");
+  it("picks the right item for nested pages", () => {
+    const all = items.map((i) => ({ href: i.href, match: itemPaths(i) }));
+    expect(activeItemHref("/sat/progress/history", all)).toBe("/sat");
+    expect(activeItemHref("/sat/diagnostic", all)).toBe("/sat");
+    expect(activeItemHref("/colleges/rank", all)).toBe("/colleges");
+    expect(activeItemHref("/colleges/sample-lakeshore-college", all)).toBe("/colleges");
+    expect(activeItemHref("/deadlines", all)).toBe("/applications");
+    expect(activeItemHref("/essays/brainstorm", all)).toBe("/applications");
+    expect(activeItemHref("/settings/billing", all)).toBe("/settings");
+    expect(activeItemHref("/attempts/abc", all)).toBe("/sat");
   });
-  it("puts admissions first, then SAT prep as its own section", () => {
-    const keys = APP_NAV.map((s) => s.key);
-    expect(keys.slice(0, 3)).toEqual(["main", "admissions", "sat"]);
-    expect(PHONE_TABS.map((t) => t.href)).toEqual(["/home", "/colleges", "/essays", "/sat", "/counselor"]);
+  it("lights the right tab inside an item", () => {
+    const tabsOf = (href: string) => items.find((i) => i.href === href)!.tabs!;
+    expect(activeItemHref("/sat/question-bank", tabsOf("/sat"))).toBe("/sat/practice");
+    expect(activeItemHref("/sat/diagnostic", tabsOf("/sat"))).toBe("/sat/tests");
+    expect(activeItemHref("/sat/progress/history", tabsOf("/sat"))).toBe("/sat/progress");
+    expect(activeItemHref("/colleges/rank", tabsOf("/colleges"))).toBe("/colleges/list");
+    expect(activeItemHref("/colleges/discover", tabsOf("/colleges"))).toBe("/colleges");
+    expect(activeItemHref("/essays/brainstorm", tabsOf("/applications"))).toBe("/essays");
   });
 });

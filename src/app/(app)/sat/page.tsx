@@ -53,7 +53,7 @@ export default async function SatOverviewPage({ searchParams }: { searchParams: 
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-3">
         <ScoreEntry today={todayUtc} trigger={<Button>{t("past.log")}</Button>} />
-        <Link href="/settings" className="text-sm font-semibold text-primary hover:underline">
+        <Link href="/settings/sat" className="text-sm font-semibold text-primary hover:underline">
           {t("past.newDate")}
         </Link>
       </div>
@@ -72,7 +72,7 @@ export default async function SatOverviewPage({ searchParams }: { searchParams: 
           </div>
           <div className="flex flex-col gap-3">
             <Button asChild size="lg">
-              <Link href="/sat/tests">{t("newUser.test")}</Link>
+              <Link href="/sat/diagnostic">{t("newUser.test")}</Link>
             </Button>
             <ScoreEntry today={todayUtc} trigger={<Button size="lg" variant="outline">{t("newUser.have")}</Button>} />
             <Link href="/sat?start=1" className="text-sm font-semibold text-muted-foreground hover:text-foreground">
@@ -123,7 +123,7 @@ export default async function SatOverviewPage({ searchParams }: { searchParams: 
                 days != null && days >= 0 && user.testDate ? (
                   t("daysLeft", { days, date: format.dateTime(user.testDate, { dateStyle: "medium" }) })
                 ) : (
-                  <Link href="/settings" className="text-primary hover:underline">
+                  <Link href="/settings/sat" className="text-primary hover:underline">
                     {t("setDate")}
                   </Link>
                 ),

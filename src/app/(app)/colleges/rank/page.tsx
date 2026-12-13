@@ -23,7 +23,7 @@ export default async function RankPage() {
   });
   return (
     <Container size="narrow">
-      <PageHeader title={t("title")} description={t("description", { max: MAX })} />
+      <PageHeader back={{ href: "/colleges/list", label: t("back") }} title={t("title")} description={t("description", { max: MAX })} />
       {entries.length < 2 ? <EmptyState body={t("needTwo")} /> : <RankPairs entries={entries.map((e) => ({ id: e.id, name: e.college.name }))} />}
     </Container>
   );

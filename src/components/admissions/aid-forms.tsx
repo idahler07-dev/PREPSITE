@@ -9,6 +9,7 @@ import { INCOME_BANDS, PAYERS, SAVINGS_BANDS } from "@/lib/admissions/aid";
 import { STEP_STATES } from "@/lib/admissions/tracker";
 import { saveAid, updateAidForm } from "@/server/actions/admissions";
 import { selectClass, useAction } from "./use-action";
+import { useCloseDialog } from "@/components/layout/add-dialog";
 
 export interface AidProfileValue {
   incomeBand: string | null;
@@ -22,7 +23,8 @@ export interface AidProfileValue {
 export function AidProfileForm({ value }: { value: AidProfileValue | null }) {
   const t = useTranslations("adm.aid.profile");
   const { pending, run } = useAction();
-  const [v, setV] = useState<AidProfileValue>(value ?? { incomeBand: null, savingsBand: null, currency: "USD", payer: null, canPayUsd: null, needsAid: true });
+  const close = useCloseDialog();
+  const [v, setV] = useState<AidProfileValue>(value ?? { incomeBand: null, savingsBand: null, currency: "USD", payer: null, canPayUsd: null, needsAid: false });
   const sel = (key: "incomeBand" | "savingsBand" | "payer", options: readonly string[]) => (
     <div className="grid gap-1.5">
       <Label htmlFor={`aid-${key}`}>{t(key)}</Label>
@@ -38,10 +40,10 @@ export function AidProfileForm({ value }: { value: AidProfileValue | null }) {
   );
   return (
     <form
-      className="grid gap-4 rounded-2xl border bg-surface p-5 sm:grid-cols-2"
+      className="grid gap-4 sm:grid-cols-2"
       onSubmit={(e) => {
         e.preventDefault();
-        run(() => saveAid(v), { success: t("saved") });
+        run(() => saveAid(v), { success: t("saved"), onOk: close });
       }}
     >
       {sel("incomeBand", INCOME_BANDS)}

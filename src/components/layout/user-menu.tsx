@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { CreditCard, House, LogOut, Settings, Shield } from "lucide-react";
+import { CreditCard, Inbox, LogOut, Settings, Shield } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,7 +14,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { signOutAction } from "@/server/actions/auth";
 
-export function UserMenu({ name, email, isOwner }: { name: string | null; email: string | null; isOwner: boolean }) {
+/** The avatar menu: the account pages (they are not in the sidebar) and sign out. */
+export function UserMenu({ name, email, isOwner, isReviewer = false }: { name: string | null; email: string | null; isOwner: boolean; isReviewer?: boolean }) {
   const t = useTranslations("nav");
   const initial = (name || email || "?").trim().charAt(0).toUpperCase();
   return (
@@ -33,11 +34,6 @@ export function UserMenu({ name, email, isOwner }: { name: string | null; email:
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link href="/home">
-            <House aria-hidden /> {t("home")}
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
           <Link href="/settings">
             <Settings aria-hidden /> {t("settings")}
           </Link>
@@ -47,6 +43,13 @@ export function UserMenu({ name, email, isOwner }: { name: string | null; email:
             <CreditCard aria-hidden /> {t("billing")}
           </Link>
         </DropdownMenuItem>
+        {isReviewer && (
+          <DropdownMenuItem asChild>
+            <Link href="/reviews">
+              <Inbox aria-hidden /> {t("reviews")}
+            </Link>
+          </DropdownMenuItem>
+        )}
         {isOwner && (
           <DropdownMenuItem asChild>
             <Link href="/manage">

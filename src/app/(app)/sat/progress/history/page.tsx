@@ -83,7 +83,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
 
   return (
     <Container size="default">
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader back={{ href: "/sat/progress", label: t("back") }} title={t("title")} description={t("description")} />
       {rows.length === 0 ? (
         <EmptyState
           pose="point"

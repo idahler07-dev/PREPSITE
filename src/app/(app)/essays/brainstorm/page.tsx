@@ -1,7 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { requireUser } from "@/server/auth/session";
 import { listThemes } from "@/server/admissions/essays";
-import { Link } from "@/i18n/navigation";
 import { Container, PageHeader } from "@/components/layout/page-header";
 import { DeleteTheme, ThemeForm } from "@/components/admissions/essay-list";
 
@@ -20,11 +19,7 @@ export default async function BrainstormPage() {
   return (
     <Container size="narrow">
       <PageHeader
-        eyebrow={
-          <Link href="/essays" className="hover:underline">
-            {t("back")}
-          </Link>
-        }
+        back={{ href: "/essays", label: t("back") }}
         title={t("title")}
         description={t("description")}
       />

@@ -70,7 +70,8 @@ export function StartMockMenu({ mockTestId, sections }: { mockTestId: string; se
 }
 
 /** Build a new test from questions this student hasn't seen. */
-export function GenerateMockForm() {
+/** `quiet` makes the start button an outline one, for pages where another step comes first. */
+export function GenerateMockForm({ quiet = false }: { quiet?: boolean } = {}) {
   const t = useTranslations("mocks");
   const tx = useTranslations("taxonomy");
   const { pending, go } = useStart();
@@ -92,7 +93,7 @@ export function GenerateMockForm() {
           </label>
         ))}
       </fieldset>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" disabled={pending} variant={quiet ? "outline" : "default"}>
         {pending ? <Loader2 className="animate-spin" aria-hidden /> : <Sparkles aria-hidden />} {t("generate")}
       </Button>
     </form>
