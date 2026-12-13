@@ -31,7 +31,6 @@ PY
 }
 
 echo "== $BASE ($RUNS runs after one warm-up; times in ms)"
-echo "server check: $(curl -s -A "$UA" "$BASE/api/perf/db" | head -c 120 | grep "^{" || echo "n/a")"
 t api /api/auth/csrf
 t page /
 t page /login
