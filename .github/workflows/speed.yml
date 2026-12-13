@@ -13,8 +13,24 @@ on:
 jobs:
   measure:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Live site
         run: scripts/measure-speed.sh "${{ github.event.inputs.url || 'https://prepsat-sigma.vercel.app' }}" 5
+      - name: Wait for this branch's preview
+        if: github.event_name == 'push'
+        run: |
+          PREVIEW="https://prepsat-git-$(echo "${GITHUB_REF_NAME}" | tr '/' '-')-d07-bafb.vercel.app"
+          echo "PREVIEW=$PREVIEW" >> "$GITHUB_ENV"
+          for i in $(seq 1 80); do
+            sha=$(curl -s "$PREVIEW/api/perf/db" -o /dev/null -w "%{http_code}")
+            dep=$(curl -sI "$PREVIEW/" | tr -d '\r' | awk -F': ' 'tolower($1)=="x-vercel-id"{print $2}')
+            echo "try $i: $sha $dep"
+            # Wait until the deployment built from this commit is live on the branch address.
+            if curl -s "$PREVIEW/api/perf/build" | grep -q "${GITHUB_SHA}"; then break; fi
+            sleep 15
+          done
+      - name: Preview
+        if: github.event_name == 'push'
+        run: scripts/measure-speed.sh "$PREVIEW" 5

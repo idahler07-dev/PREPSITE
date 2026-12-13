@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
+  "regions": [
+    "fra1"
+  ],
   "buildCommand": "node scripts/retry.mjs 5 12 pnpm db:deploy && node scripts/retry.mjs 3 12 pnpm db:seed && pnpm build",
   "crons": [
     {

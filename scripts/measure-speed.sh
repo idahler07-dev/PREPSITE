@@ -13,7 +13,7 @@ t() { # label path [extra curl args...]  -> prints label and timings
   local out=()
   for i in $(seq 0 "$RUNS"); do
     local r
-    r=$(curl -s -o /dev/null -A "$UA" -b "$JAR" "$@" -w "%{http_code} %{time_starttransfer} %{time_total} %{size_download}" "$BASE$path")
+    r=$(curl -s -o /dev/null -A "$UA" -b "$JAR" "$@" -w "%{http_code} %{time_starttransfer} %{time_total} %{size_download} %{time_appconnect}" "$BASE$path")
     out+=("$r")
   done
   python3 - "$label" "$path" "${out[@]}" <<'PY'
@@ -22,14 +22,16 @@ label, path, *rows = sys.argv[1:]
 first = rows[0].split()
 rest = [r.split() for r in rows[1:]]
 ttfb = [float(r[1]) * 1000 for r in rest]
+wait = [(float(r[1]) - float(r[4])) * 1000 for r in rest]
 total = [float(r[2]) * 1000 for r in rest]
 codes = sorted({r[0] for r in rows})
 kb = int(rest[-1][3]) / 1024
-print(f"{label:<6} {path:<28} first {float(first[1])*1000:6.0f}ms | ttfb med {statistics.median(ttfb):6.0f} min {min(ttfb):6.0f} max {max(ttfb):6.0f} | total med {statistics.median(total):6.0f} | {kb:6.1f} KB | http {','.join(codes)}")
+print(f"{label:<6} {path:<28} first {float(first[1])*1000:6.0f}ms | ttfb med {statistics.median(ttfb):6.0f} min {min(ttfb):6.0f} max {max(ttfb):6.0f} | after TLS {statistics.median(wait):6.0f} | total med {statistics.median(total):6.0f} | {kb:6.1f} KB | http {','.join(codes)}")
 PY
 }
 
 echo "== $BASE ($RUNS runs after one warm-up; times in ms)"
+echo "server check: $(curl -s -A "$UA" "$BASE/api/perf/db" | head -c 120 | grep "^{" || echo "n/a")"
 t api /api/auth/csrf
 t page /
 t page /login
