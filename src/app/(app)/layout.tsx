@@ -16,7 +16,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { CookieNotice } from "@/components/layout/cookie-notice";
 import { DemoBanner, showDemoBanner } from "@/components/layout/demo-banner";
 
-/** Signed-in app pages: a short sidebar (desktop) or the same items as bottom tabs (phones), and a slim top bar with search and the account menu. */
+/** Signed-in app pages: a sidebar with each item's pages nested under it (desktop, and from ☰ on phones), bottom tabs on phones, and a slim top bar with search and the account menu. */
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const user = await getCurrentUser();
   const demo = showDemoBanner() ? <DemoBanner /> : null;
@@ -57,7 +57,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   ) : null;
 
   const topBar = (
-    <header className="glass sticky top-0 z-30 border-b">
+    <header className="glass border-b">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
@@ -65,7 +65,8 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         {c("skipToContent")}
       </a>
       <div className={`flex h-14 items-center gap-2 ${PAGE_COLUMN}`}>
-        <div className="flex items-center lg:hidden">
+        {/* ps-10 leaves room for the shell's ☰ button on phones and tablets. */}
+        <div className="flex items-center ps-10 lg:hidden">
           <Logo href="/home" compact className="sm:hidden" />
           <Logo href="/home" className="hidden sm:inline-flex" />
         </div>
