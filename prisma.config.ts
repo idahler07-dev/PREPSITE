@@ -8,7 +8,8 @@ export default defineConfig({
     seed: "tsx prisma/seed.ts",
   },
   datasource: {
-    // `prisma generate` does not need a database; migrate/seed do.
-    url: process.env.DATABASE_URL ?? "postgresql://unset@localhost:5432/unset",
+    // `prisma generate` does not need a database; migrate/seed do. Migrations take a lock
+    // that a pooled connection can leave behind, so they use Neon's direct address when set.
+    url: process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL ?? "postgresql://unset@localhost:5432/unset",
   },
 });
