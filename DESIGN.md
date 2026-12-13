@@ -165,7 +165,7 @@ Three concepts were drawn (Rising S, Steps, Bubble) and compared at 16/32/64/256
 
 Tokens in `src/lib/motion.ts`; use them everywhere:
 
-- `spring.soft` = visual duration 350ms, bounce 0.1: page transitions, reveals, fills, sheets.
+- `spring.soft` = visual duration 350ms, bounce 0.1: reveals, fills, sheets.
 - `spring.snappy` = 250ms, bounce 0.1: pills, sidebar, toggles, docked panels.
 - `spring.bouncy` = 400ms, bounce 0.35: **celebrations only**.
 - `ease.out` = [0.22, 1, 0.36, 1]; `fade` = 150ms (what reduced motion gets).
@@ -174,7 +174,7 @@ Tokens in `src/lib/motion.ts`; use them everywhere:
 Rules:
 
 - Animate only **transform, opacity and filter**. No layout thrashing, no layout shift. Use `layout` / `layoutId` for size changes and shared elements.
-- Page transitions: fade + 12px rise + blur 4px→0. Sections reveal once on scroll (fade, rise, scale 0.98→1, staggered).
+- Page transitions: a quick 180ms fade + 4px rise, no blur (a slow entrance makes every click feel slower). Sections reveal once on scroll (fade, rise, scale 0.98→1, staggered).
 - Hero: words rise in one by one (40ms), the emphasized word last, then its underline draws. Floating mini-cards bob on a 6s loop and drift slightly on scroll.
 - Answers: the selection fills from the click point. After "Check answer": the picked card turns green with a check that draws itself, or red with a cross that draws itself (the correct card turns green); a slim result strip springs in ("Correct · 0:42" / "Incorrect · Correct answer: B"); the neutral explanation card then expands. **No shaking, no red box.** In drills Pip pops in cheering on a correct answer.
 - Celebrations last at most 1 second, and never happen during a test. The test interface only animates selection, feedback and panels.
