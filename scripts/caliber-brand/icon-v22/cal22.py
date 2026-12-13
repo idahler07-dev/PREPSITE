@@ -1,5 +1,5 @@
 import sys, math, itertools
-sys.path.insert(0,'/home/user/PREPSITE/scripts/caliber-brand/icon-v22')
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 INK='#0A2742'; CY='#0596BC'; BR='#22B8DA'; COR='#FF6A45'; W='#FFFFFF'; PALE='#DDF5FB'; LIGHT='#F3F5F8'
 _ids=itertools.count(1)
 def nid(p='i'): return f'{p}{next(_ids)}'
