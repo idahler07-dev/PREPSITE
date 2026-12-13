@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { DeletionBanner } from "@/components/account/deletion-banner";
 import { getCurrentUser, isOwner, isReviewer } from "@/server/auth/session";
-import { AppShell, PAGE_COLUMN, ShellMenuButton, type ShellItem } from "@/components/layout/app-shell";
+import { AppShell, PAGE_COLUMN, type ShellItem } from "@/components/layout/app-shell";
 import { navFor, type NavItemDef } from "@/config/navigation";
 import { aiAvailable } from "@/server/ai/client";
 import { Logo } from "@/components/layout/logo";
@@ -66,7 +66,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       </a>
       <div className={`flex h-14 items-center gap-2 ${PAGE_COLUMN}`}>
         <div className="flex items-center gap-1 lg:hidden">
-          <ShellMenuButton />
+
           <Logo href="/home" compact className="sm:hidden" />
           <Logo href="/home" className="hidden sm:inline-flex" />
         </div>
