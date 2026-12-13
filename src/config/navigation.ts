@@ -1,6 +1,7 @@
 /**
- * The signed-in app's navigation, in one place. The sidebar, the phone tab bar,
- * the tabs inside a page, the account menu and the command palette are all
+ * The signed-in app's navigation, in one place. The sidebar (with each item's
+ * pages nested under it), the phone tab bar and ☰ menu, the account menu and
+ * its tabs, and the command palette are all
  * built from this list, so a page is added or moved here once.
  *
  * Structure (two levels, never three). Admissions is the main goal, so it comes first:
@@ -9,7 +10,8 @@
  *   Applications  Overview, Deadlines, Essays, Financial aid
  *   SAT           Overview, Study plan, Practice, Tests, Review, Progress
  *   AI counselor  only when the AI is switched on
- * The same five items are the sidebar on desktop and the bottom tabs on phones.
+ * The same items are the sidebar on desktop (and from ☰ on phones) and the bottom
+ * tabs on phones; an item's `tabs` are nested under it in the sidebar.
  * Account pages (Settings and its tabs, Plan and payments, role-only pages) live
  * in the avatar menu, not the sidebar.
  *
@@ -62,7 +64,7 @@ export interface NavLinkDef {
 }
 
 export interface NavItemDef extends NavLinkDef {
-  /** Pages inside this item, shown as tabs under the top bar. The first is the item's own page. */
+  /** Pages inside this item, nested under it in the sidebar (account pages: tabs). The first is the item's own page. */
   tabs?: NavLinkDef[];
   /** Only for these roles. */
   role?: "owner" | "reviewer";
