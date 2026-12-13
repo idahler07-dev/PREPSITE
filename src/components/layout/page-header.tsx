@@ -63,7 +63,7 @@ export function PageHeader({
         {back && (
           <Link
             href={back.href}
-            className="-ms-1 mb-1 inline-flex items-center gap-1 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
+            className="-ms-1 mb-3 flex w-fit items-center gap-1 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
           >
             <ChevronLeft aria-hidden className="size-4" />
             {back.label}

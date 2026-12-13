@@ -105,7 +105,7 @@ export default async function CollegeSearchPage({ searchParams }: { searchParams
           <label className="sr-only" htmlFor="f-sort">
             {t("filters.sort")}
           </label>
-          <select id="f-sort" name="sort" defaultValue={f.sort} className={selectClass}>
+          <select id="f-sort" name="sort" defaultValue={f.sort} className={`${selectClass} flex-1 sm:flex-none`}>
             {(["name", "fit", "acceptance", "cost"] as const).map((s) => (
               <option key={s} value={s}>
                 {t("sortBy", { by: t(`sort.${s}`) })}
@@ -172,9 +172,16 @@ export default async function CollegeSearchPage({ searchParams }: { searchParams
               {t("clear")}
             </Link>
           )}
+          {!user && <span className="ms-auto text-xs">{t("signInForFit")}</span>}
+          {user && score == null && (
+            <span className="ms-auto text-xs">
+              {t("noScoreForFit")}{" "}
+              <Link href="/sat" className="font-medium text-foreground hover:underline">
+                {t("addScore")}
+              </Link>
+            </span>
+          )}
         </div>
-        {!user && <p className="text-sm text-muted-foreground">{t("signInForFit")}</p>}
-        {user && score == null && <p className="text-sm text-muted-foreground">{t("noScoreForFit")}</p>}
         {rows.length === 0 ? (
           <EmptyState title={t("emptyTitle")} body={t("emptyBody")} />
         ) : (

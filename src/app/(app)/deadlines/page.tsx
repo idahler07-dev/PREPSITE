@@ -88,8 +88,7 @@ export default async function DeadlinesPage({ searchParams }: { searchParams: Pr
                           {day(it.date)} · {t(`kind.${it.kind}`)}
                           {close && it.timeZone
                             ? ` · ${t("closes", {
-                                time: format.dateTime(close, { timeStyle: "short", timeZone: it.timeZone }),
-                                local: format.dateTime(close, { dateStyle: "medium", timeStyle: "short", timeZone: user.timeZone ?? "UTC" }),
+                                local: format.dateTime(close, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: user.timeZone ?? "UTC" }),
                               })}`
                             : ""}
                         </p>

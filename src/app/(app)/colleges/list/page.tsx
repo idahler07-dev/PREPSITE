@@ -48,7 +48,7 @@ export default async function CollegeListPage() {
     <Container>
       <PageHeader
         title={t("title")}
-        description={t("description", { n: entries.length, limit })}
+        description={entries.length > 0 ? t("description", { n: entries.length, limit }) : undefined}
         actions={
           <>
             {entries.length >= 2 && (
@@ -56,7 +56,7 @@ export default async function CollegeListPage() {
                 <Link href="/colleges/rank">{t("rank")}</Link>
               </Button>
             )}
-            <AddDialog label={t("add")} title={t("paste.title")} description={t("paste.label")}>
+            <AddDialog label={t("add")} title={t("paste.title")} description={t("paste.label")} variant={entries.length === 0 ? "outline" : "default"}>
               <PasteList />
             </AddDialog>
           </>

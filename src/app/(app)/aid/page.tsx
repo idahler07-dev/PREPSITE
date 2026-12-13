@@ -64,9 +64,11 @@ export default async function AidPage() {
                     <Link href={`/colleges/${e.college.slug}`} className="font-semibold hover:underline">
                       {e.college.name}
                     </Link>
-                    <Badge variant={fit.kind === "covered" ? "success" : fit.kind === "gap" ? "warning" : "outline"}>
-                      {fit.kind === "gap" ? t("gap", { gap: usd(fit.gap) }) : t(`afford.${fit.kind}`)}
-                    </Badge>
+                    {fit.kind !== "unknown" && (
+                      <Badge variant={fit.kind === "covered" ? "success" : "warning"}>
+                        {fit.kind === "gap" ? t("gap", { gap: usd(fit.gap) }) : t("afford.covered")}
+                      </Badge>
+                    )}
                   </div>
                   <p className="text-muted-foreground">
                     {a(`intlAid.${e.college.intlAid}`)}

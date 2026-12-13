@@ -1,13 +1,14 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
+import { useRouter } from "@/i18n/navigation";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const CloseContext = createContext<() => void>(() => {});
 
-/** Lets a form inside an AddDialog close it after a successful save. */
+/** Lets a form inside an AddDialog close it after a successful save (the page is refreshed too). */
 export function useCloseDialog() {
   return useContext(CloseContext);
 }
@@ -33,6 +34,12 @@ export function AddDialog({
   icon?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
+  // Closing unmounts the form, which drops the form's own pending refresh, so refresh from here.
+  const close = () => {
+    setOpen(false);
+    router.refresh();
+  };
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -46,7 +53,7 @@ export function AddDialog({
           <DialogTitle>{title}</DialogTitle>
           {description ? <DialogDescription>{description}</DialogDescription> : <DialogDescription className="sr-only">{title}</DialogDescription>}
         </DialogHeader>
-        <CloseContext.Provider value={() => setOpen(false)}>{children}</CloseContext.Provider>
+        <CloseContext.Provider value={close}>{children}</CloseContext.Provider>
       </DialogContent>
     </Dialog>
   );

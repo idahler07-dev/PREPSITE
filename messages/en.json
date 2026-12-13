@@ -207,7 +207,7 @@
   },
   "auth": {
     "signInTitle": "Sign in or create an account",
-    "signInSubtitle": "New here? Your account is created automatically. Free to start, no card needed.",
+    "signInSubtitle": "New here? Your account is created automatically.",
     "emailLabel": "Email address",
     "emailPlaceholder": "you@example.com",
     "sending": "Sending…",
@@ -245,7 +245,7 @@
     "resendIn": "New code in {seconds}s",
     "resent": "A new code is on its way.",
     "changeEmail": "Change email",
-    "demoEmailNote": "Emails aren’t delivered on the demo site. Use the demo buttons above.",
+    "demoEmailNote": "Emails aren’t delivered on the demo site. Use the demo button above.",
     "perks": {
       "title": "Plan your way to a US college",
       "tests": "A college list that fits your score and budget",
@@ -794,11 +794,9 @@
         }
       },
       "telegramHint": "Telegram messages need a sign-in with Telegram.",
-      "bellOff": "Remind me to practice",
-      "bellOn": "Study reminders on",
       "error": "Could not save. Please try again."
     },
-    "admissions": "Applications and parent report",
+    "admissions": "About you",
     "account": "Account",
     "satGoal": "SAT goal",
     "satGoalHelp": "Your test date and target score shape your study plan."
@@ -1833,7 +1831,8 @@
     "vocabDue": "{count, plural, =0 {Vocabulary cards} one {# word card} other {# word cards}}",
     "missed": "missed",
     "carried": "moved from a missed day",
-    "todayBadge": "Today"
+    "todayBadge": "Today",
+    "nextWeekSoon": "Next week's plan shows up on Monday."
   },
   "notifications": {
     "footer": "{name}. Change which messages you get: {settings}",
@@ -2283,7 +2282,7 @@
       "apply": "Search",
       "clear": "Clear all",
       "signInForFit": "Sign in to see which colleges are a reach, match or safety for you.",
-      "noScoreForFit": "Add a practice test or official score to see fit.",
+      "noScoreForFit": "Fit uses acceptance rate until you add an SAT score.",
       "count": "{n, plural, =0 {No colleges} one {# college} other {# colleges}}",
       "emptyTitle": "No colleges match",
       "emptyBody": "Try fewer filters.",
@@ -2296,7 +2295,8 @@
       "chip": {
         "satMin": "SAT from {n}",
         "satMax": "SAT up to {n}"
-      }
+      },
+      "addScore": "Add score"
     },
     "college": {
       "tracker": "Application tracker",
@@ -2305,7 +2305,7 @@
       "overview": "Overview",
       "website": "Website",
       "majors": "Majors",
-      "addScore": "Add a practice test or official score to see your fit.",
+      "addScore": "Fit uses acceptance rate until you add an SAT score.",
       "costAid": "Cost and aid",
       "coa": "Cost of attendance per year",
       "tuition": "Tuition per year",
@@ -2361,13 +2361,13 @@
       "rank": "Rank by pairs",
       "hint": {
         "empty": "Your list is empty.",
-        "needSafety": "Add at least one safety college.",
-        "needMatch": "Add a match or two.",
+        "needSafety": "Most lists have at least two safety colleges.",
+        "needMatch": "Most lists have at least two match colleges.",
         "tooManyReach": "Most of your list is reach. Think about adding matches and safeties.",
         "balanced": "Your list looks balanced."
       },
       "counts": "{REACH} reach · {MATCH} match · {SAFETY} safety",
-      "noScore": "Fit uses your latest official score or estimate. Add one to see it.",
+      "noScore": "Fit uses acceptance rate until you add an SAT score.",
       "emptyTitle": "No colleges yet",
       "emptyBody": "Find colleges near your score, or add a list you already have.",
       "discover": "Discover colleges",
@@ -2457,7 +2457,7 @@
       "showPast": "Show past",
       "hidePast": "Hide past",
       "empty": "No deadlines yet. Add colleges to your list or add your own.",
-      "closes": "closes {time} college time ({local} your time)",
+      "closes": "closes {local} your time",
       "passed": "Passed",
       "inDays": "{n, plural, =0 {Today} one {Tomorrow} other {In # days}}",
       "kind": {
@@ -2483,7 +2483,7 @@
       "title": "Essays",
       "description": "Your personal statement and supplements, with feedback that never writes for you.",
       "brainstorm": "Find your stories",
-      "empty": "No essays yet. Press New essay, or start from a college prompt below.",
+      "empty": "No essays yet. Start one from a college prompt below, or press New essay.",
       "kind": {
         "PERSONAL": "Personal statement",
         "SUPPLEMENT": "Supplement",
@@ -2500,7 +2500,7 @@
       },
       "done": "Done",
       "draft": "Draft",
-      "missing": "Prompts from your list not started",
+      "missing": "Prompts to start",
       "limit": "{n} words",
       "start": "Start",
       "newTitle": "New essay",
@@ -2519,7 +2519,8 @@
         "noCollege": "No college",
         "submit": "Create essay"
       },
-      "newShort": "New essay"
+      "newShort": "New essay",
+      "emptyNoPrompts": "No essays yet. Press New essay to start one."
     },
     "essay": {
       "metaTitle": "Essay",

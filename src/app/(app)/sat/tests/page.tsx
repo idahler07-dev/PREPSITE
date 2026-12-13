@@ -111,7 +111,7 @@ export default async function MocksPage() {
         <Panel className="overflow-hidden">
           <PanelHeader id="generate-test" title={t("generateTitle")} meta={t("generateShort")} />
           <div className="px-5 py-5">
-            <GenerateMockForm />
+            <GenerateMockForm quiet={done.length === 0} />
           </div>
         </Panel>
       </section>

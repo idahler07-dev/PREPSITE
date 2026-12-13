@@ -43,6 +43,7 @@ export default async function PlanPage() {
       />
       {row.message && <Panel className="p-5 text-sm">{row.message}</Panel>}
       <WeekView plan={plan} today={today} startDay={dayInZone(user.createdAt, tz)} />
+      {!plan.days.some((d) => d.date > today) && <p className="text-sm text-muted-foreground">{t("nextWeekSoon")}</p>}
       <p className="text-xs text-muted-foreground">{t("howItWorks")}</p>
     </Container>
   );

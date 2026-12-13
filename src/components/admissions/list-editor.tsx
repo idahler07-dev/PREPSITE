@@ -225,7 +225,7 @@ export function PasteList() {
       }}
     >
       <Label htmlFor="paste" className="sr-only">{t("label")}</Label>
-      <Textarea id="paste" rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("placeholder")} maxLength={5000} />
+      <Textarea id="paste" rows={4} className="min-h-28" value={text} onChange={(e) => setText(e.target.value)} placeholder={t("placeholder")} maxLength={5000} />
       <Button type="submit" disabled={pending || !text.trim()}>
         {t("submit")}
       </Button>

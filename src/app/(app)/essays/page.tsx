@@ -44,7 +44,11 @@ export default async function EssaysPage() {
         }
       />
       {essays.length === 0 ? (
-        <EmptyState body={t("empty")} />
+        missing.length > 0 ? (
+          <p className="text-sm text-muted-foreground">{t("empty")}</p>
+        ) : (
+          <EmptyState body={t("emptyNoPrompts")} />
+        )
       ) : (
         <Panel as="ul" list>
           {essays.map((e) => {
