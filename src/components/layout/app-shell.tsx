@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { m, useReducedMotion } from "motion/react";
 import { LiquidGroup } from "@/components/motion/liquid-group";
@@ -159,10 +159,21 @@ function PageTabs({ item, pathname }: { item: ShellItem; pathname: string }) {
   const tabs = item.tabs ?? [];
   // The item's own page also owns its other sub-pages (e.g. a college's page sits under Search).
   const activeHref = activeItemHref(pathname, tabs) ?? (pathMatches(pathname, item.href) ? (tabs[0]?.href ?? null) : null);
+  // On a phone the row scrolls sideways: bring the current tab into view (e.g. Progress, the last SAT tab).
+  useEffect(() => {
+    const nav = document.getElementById("page-tabs");
+    const el = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !el) return;
+    const n = nav.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    if (r.right > n.right) nav.scrollLeft += r.right - n.right + 16;
+    else if (r.left < n.left) nav.scrollLeft -= n.left - r.left + 16;
+  }, [activeHref]);
   return (
     <div className="border-b border-border bg-background/80">
       <LiquidGroup
         as="nav"
+        id="page-tabs"
         activeKey={activeHref}
         aria-label={t("pageTabs", { page: item.label })}
         className={cn("swipe-row flex gap-1 overflow-x-auto py-2", PAGE_COLUMN)}
