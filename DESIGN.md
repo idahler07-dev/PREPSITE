@@ -1,218 +1,133 @@
-# Satify design system
+# Caliber design master prompt
 
-Satify is calm, spacious and friendly: mostly white and neutral, cobalt for actions and data, and Pip the highlighter for personality. This file is the source of truth.
+Use this prompt to design or rebuild any Caliber screen. It replaces the old Satify look completely. Nothing from the old look carries over except the page structure and features.
 
-Tagline: **Your SAT score, *planned* and proven.** (`brand.tagline` in `messages/en.json`).
+## 1. The brief
 
-## Colors
+You are designing **Caliber**, a web app that helps international high-school students get into US colleges. Admissions is the main product (college search, my list, deadlines, essays, recommenders, financial aid). SAT prep is its own section (practice, tests, review, progress). Cal, a small glass tutor, gives hints and encouragement.
 
-All colors are CSS variables in `src/app/globals.css`, mapped to Tailwind (`bg-primary`, `text-muted-foreground`, …). **Never hardcode a color** in a component. `pnpm check:contrast` (also run in CI) checks every text and control pair against WCAG AA in both themes.
+The student is 15 to 18, often studying on a phone, often in English as a second language. They are anxious about a big decision. The app must feel **calm, clear and trustworthy**, like a top product from Stripe, Linear or Notion, with one friendly character. Never cramped, never noisy, never childish.
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `background` | #FFFFFF | #08142A | page |
-| `section-tint` | #F0F6FF | #0C1A33 | alternate landing sections |
-| `surface` / `surface-2` | #FFFFFF / #EEF4FD | #0F1E3A / #162A4D | cards / wells, hovers |
-| `foreground` / `muted-foreground` | #0B1F3B / #52607A | #ECF2FF / #9FB0CF | text |
-| `border` / `input` | #DCE6F5 / #7E86A0 | #223457 / #62779F | dividers / control borders (3:1) |
-| `primary` (cobalt) | #2747F5, hover #1C36D1, soft #E8EEFF | #849AFF, hover #A0B0FF, soft #14245A | actions, links, data, selected answers |
-| `accent` (coral) | #FF6B4A, soft #FFEDE7, ink #CF2600 | #FF8A6E, soft #3A1E17 | **upgrade CTAs and Pip's accents only** |
-| `highlight` (lilac) | #B7A6FF | #9C88FF | `<hl>` underline and gradients only |
-| `correct` (mint) | #12B886, soft #E0F7EF, ink #0C7B5A | #3DD6A3, soft #0F3329 | right answers (review only) |
-| `wrong` / `danger` | #E5484D, soft #FDE8E8, ink #C8191F | #FF6B70 | wrong answers (review only), errors |
-| `flagged` (amber) | #F2A20C, ink #946307 | #FFC145 | flagged questions |
+**Three words:** calm, precise, warm.
 
-AA adjustments: in light mode, coral, mint, amber and red are too light for text on white. They're used as **fills with dark text** (`text-on-fill`) and for graphics, and each has an **-ink** shade of the same hue for text and icons. White text appears only on cobalt and the red ink. In dark mode, filled controls use dark text.
+## 2. Principles
 
-Pip has its own tokens (`--mascot-body`, `--mascot-light`, `--mascot-dark`, `--mascot-cap`, `--mascot-cap-light`, `--mascot-cap-dark`, `--mascot-accent`, `--mascot-eye`, `--mascot-ink`) so it looks the same in both themes, a touch brighter in dark.
+1. **One job per screen.** Every page has one title, one main action and one main list or panel. Everything else is secondary or behind a menu.
+2. **Space is the design.** Generous padding, a narrow reading width, few borders. If a page feels busy, remove things before restyling them.
+3. **Ink does the talking.** Text and primary buttons are deep ink. Color is rare, so when it appears it means something.
+4. **Cyan is Caliber.** The brand cyan marks progress, the current place, links and Cal. Coral appears only for upgrades and wins.
+5. **Quiet surfaces.** White panels on a pale mist page, hairline borders, almost no shadow. Depth only for things that float (menus, dialogs).
+6. **Same parts everywhere.** One button style, one card, one row, one page header. A new screen should be built from existing parts.
+7. **Plain words.** Short sentence-case labels, numbers with units, no jargon, no emoji in the interface.
+8. **Accessible by default.** WCAG AA contrast in both themes, 44px touch targets on phone, visible focus rings, reduced motion respected.
 
-### Uiverse-derived controls (`components/ui`)
+## 3. Color tokens
 
-Adapted from Uiverse.io (CSS in `globals.css`, classes `theme-switch`, `uv-switch`, `uv-bars`, `uv-trash`). Each is a real input or button underneath, so keyboard and screen readers work, and each has a no-animation version for reduced motion.
+Light theme (default):
 
-| Control | Component | Where |
+| Token | Value | Use |
 |---|---|---|
-| Day/night sky switch (clouds, stars, sun, moon) | `DayNightSwitch` via `ThemeOrb` | headers, Settings |
-| On/off pill switch | `ToggleSwitch` | sound effects, notification toggles |
-| Menu bars that fold into an arrow | `MenuBars` | ☰ in the top bar; the arrow closes the side menu |
-| Trash icon that widens into a "Delete" pill | `DeleteButton` | deleting a saved practice score |
-| Sign-in form: bordered field with an icon, dark submit, outlined social button | classes `auth-field`, `auth-submit`, `auth-social` | the sign-in page |
+| background | #F6F9FB (mist) | app canvas behind panels |
+| surface | #FFFFFF | panels, cards, inputs, sidebar |
+| surface-2 | #EEF4F7 | hovers, wells, tracks, selected rows |
+| foreground (ink) | #0A2742 | text, primary buttons, Cal's eyes |
+| muted-foreground (slate) | #4E6478 | secondary text, icons |
+| border (line) | #DCE8EE | hairlines, dividers |
+| input | #B9CCD6 | control outlines |
+| primary | #0A2742 ink | the one main button per screen |
+| brand | #0596BC cyan 500 | progress, charts, selected nav marker, Cal |
+| brand-ink | #036C8C cyan 700 | links and cyan text on white |
+| brand-soft | #E3F6FB | selected nav item, info tints |
+| accent | #FF6A45 coral | upgrade buttons, wins, the dot on the i |
+| accent-ink | #C43E1C | coral text on white |
+| correct | #16A36A, ink #0E7A4F | right answers, done |
+| wrong / danger | #E5484D, ink #C8191F | wrong answers, errors, delete |
+| flagged | #F2A20C, ink #8F5A00 | marked for review, due soon |
 
-### Landing page motion
+Dark theme: canvas #06182A, surface #0B2136, surface-2 #12304A, line #1B3B57, text #EAF4F8, slate #9DB4C6, primary button #EAF4F8 with ink text, brand #22B8DA, brand-ink #5BD0EA.
 
-- **Skills strip** (`SkillMarquee`): two endless rows of the 30 skills, Reading and Writing one way and Math the other; pauses on hover; still (and scrollable by hand) with reduced motion.
-- **App showcase** (`ContainerScroll`): a device frame that tilts back 20° and settles flat as it scrolls in, the title lifting with it. Real dashboard screenshots in `public/landing/` (desktop and phone, light and dark). No tilt with reduced motion.
-- **Rotating words** (`RotatingWords`, fancy `text-rotate`): "One place for Math / Reading and Writing / …" letter by letter in a cobalt pill; screen readers get the full list once.
-- **Liquid glass button** (`LiquidButton`): the hero's second action. **Metal button** (`MetalButton`): the final call to action only.
+Rules: components use tokens only, never raw hex. Coral never appears twice on one screen. Status colors appear only for status.
 
-### Score entry (tape-measure rulers)
+## 4. Type
 
-Students who already took a practice test enter their score on the dashboard ("I already took a practice test"). One ruler per section (Reading and Writing, Math), 200–800 in steps of 10:
+- **Plus Jakarta Sans** for all interface text and headings (500, 600, 700, 800).
+- **Source Serif 4** only for SAT reading passages, so practice feels like the real test.
+- Numbers use tabular figures.
+- Scale (desktop, phone in brackets): display 48 (36), page title 28 (24), section 18, body 15, small 13, label 12 uppercase with 0.06em tracking. Line height 1.5 for body, 1.15 for titles. Titles 700 with -0.02em tracking.
+- Text width at most 68 characters.
 
-- Drag the tape under the needle: it coasts and snaps to a tick (ticks 14px apart, a number every 100). Buttons and arrow keys work too (Shift or Page Up/Down for 50). The control is a single `role="slider"`.
-- The big number above each ruler and the total roll like an odometer as the tape moves; phones get a tiny haptic tick.
-- Saving uses the existing practice-score log, so the study plan picks it up. The estimate tile then shows the total on a 400–1600 gauge. A real mock test score takes priority when there is one.
-- Components: `ScoreRuler`, `ScoreEntry`, `ScoreGauge` in `components/learning`.
+## 5. Shape, space, depth, motion
 
-### Principles
+- Spacing on a 4px grid. Page padding 32px desktop, 16px phone. Gaps 8, 12, 16, 24, 32, 48.
+- Radius: 8 small chips, 10 buttons and inputs, 14 cards and panels, 20 large hero panels, full for pills.
+- Borders: 1px line. Panels sit on the mist canvas with a border and no shadow.
+- Shadows: xs for raised buttons, md for menus and popovers, lg for dialogs.
+- Motion: 150ms ease-out for hovers, 200ms for panels, a soft spring for Cal. Nothing loops except Cal's float and blink. Respect reduced motion.
 
-Nine design principles, applied to Satify (one rule each):
+## 6. Components
 
-- **Balance**: layouts are two-column grids with equal visual weight; the hero text is balanced by Pip and the cards, not by empty space.
-- **Contrast**: navy ink on near-white, cobalt on tint. Nothing relies on a pair that fails `pnpm check:contrast`.
-- **Emphasis**: one loud color. Cobalt marks the single action or answer that matters on a screen; everything else stays quiet.
-- **Repetition**: the same card, radius (20px / 12px), spacing scale and control sizes everywhere, so new screens feel familiar.
-- **Alignment**: one left edge per section; labels, values and actions share columns.
-- **Hierarchy**: three levels of text per screen (title, body, muted), distinguished by size and weight before color.
-- **Proportion**: large for what the student acts on (the question, the answer, the word), small for chrome and metadata.
-- **Movement**: motion shows cause and effect (a fill from the click, a card that flips, a switch that squishes) and ends within 400ms.
-- **Rhythm**: a fixed spacing scale; repeated items (choices, rows, cards) get identical gaps.
+- **Button.** 40px tall (36 small, 48 large), radius 10, 600 weight. Primary: ink fill, white text, a 2px darker bottom edge that flattens on press. Secondary: white with a line border. Ghost: text only, surface-2 on hover. Brand: cyan fill for "Start practice" style actions. Accent: coral with ink text, upgrade only. Danger: red ink text, red fill only in confirm dialogs.
+- **Input / select / textarea.** 40px, radius 10, white, input-colored border, ink focus ring with a 3px cyan glow.
+- **Panel (card).** White, line border, radius 14, 20-24px padding. Header row: title 16/600 on the left, one small action on the right.
+- **Row list.** The default way to show items: 56px rows, a leading icon or avatar, title and one muted line, value or chevron on the right, hairline between rows, surface-2 on hover.
+- **Segmented control.** Surface-2 track, white sliding pill with xs shadow.
+- **Tabs.** Text tabs with a 2px ink underline on the active one.
+- **Badge.** 22px pill, soft tint with ink-shade text, 12/600.
+- **Stat.** Label (12 uppercase slate) over a 28/700 tabular number, with an optional delta.
+- **Progress.** 6px track in surface-2, cyan fill; rings use the same colors.
+- **Empty state.** Cal (calm), one sentence, one button. No illustrations besides Cal.
+- **Dialog.** Radius 20, 24px padding, title, body, buttons on the right (full width on phone).
+- **Toast.** Ink background, white text, bottom center.
 
-## Typography
+## 7. App frame
 
-One system, three families (loaded with `next/font`, Latin + Latin Extended, `display: swap`):
+- **Desktop:** a 248px white sidebar with a line on its right. Top: Caliber logo. Sections: Home, Colleges, Applications, SAT prep, then AI counselor. A section opens to show its pages. The active page has a brand-soft background, ink text and a 3px cyan marker on the left. The account menu sits at the bottom of the sidebar (avatar, name, plan).
+- **Content:** mist canvas, max width 1080px, page header with title, one muted line and one primary action on the right.
+- **Phone:** a 56px top bar (logo, menu button), a bottom tab bar with 5 tabs (Home, Colleges, Apply, SAT, Cal), and the full menu in a side sheet.
 
-- **Geist** 400/500/600/700: everything (UI, headings, body).
-- **Instrument Serif** italic: *only* the one emphasized word in marketing headlines.
-- **Geist Mono** with tabular figures: scores, timers, stats (`font-mono`, `<time>`, `[data-numeric]`).
+### Phone and desktop are two designs
 
-| Token | Size | Line height | Tracking |
-|---|---|---|---|
-| `text-hero` | 4rem | 1.05 | -0.03em |
-| `text-section` | 3rem | 1.08 | -0.03em |
-| `text-h2` | 2rem | 1.1 | -0.03em |
-| `text-h3` | 1.375rem | 1.2 | -0.02em |
-| `text-lead` | 1.125rem | 1.6 | — |
-| `text-body` | 1rem | 1.6 | — |
-| `text-small` | 0.875rem | 1.6 | — |
-| `text-label` | 0.75rem | 1.4 | — |
+Phone and desktop each get their own layout, built for how people hold and use them. A phone screen is never a squeezed desktop page.
 
-Headlines are weight 600. Keep paragraphs to about 65 characters (`max-w-[60ch]`–`[65ch]`). Never set text smaller than 14px on phones, except labels.
+**Desktop (1024px and wider)**
+- 248px sidebar on the left, always open: logo, search (Ctrl/⌘ K), sections that expand to their pages, the account at the foot. No top bar.
+- Content sits in one column of up to 1120px; dashboards use two columns (main 2/3, side 1/3).
+- Filters sit inline above lists; tables show every useful column.
+- Hover states on rows and cards; dialogs open in the center.
+- Page header: title, one line of help text, main action on the right.
 
-### Emphasis rules
+**Phone (under 1024px)**
+- 56px top bar: ☰ menu, the section's name, search, avatar. The full sidebar opens from ☰ as a side panel.
+- Bottom bar with the main sections (Home, Colleges, Applications, SAT, AI).
+- One column, 16px side padding, cards stack.
+- Main buttons are full width and 48px tall; tap targets are at least 44px.
+- Filters and dialogs open as bottom sheets.
+- Tables turn into rows: title, one key fact, a chevron; secondary columns are hidden.
 
-Emphasis is written as tags in `en.json` and rendered with `t.rich(key, emphasis)` (`src/components/motion/emphasis-tags.tsx`):
+Code: `src/components/layout/app-shell.tsx` (frame), `src/components/layout/page-header.tsx` (page parts), `src/components/brand/` (logo and Cal), `src/lib/caliber-brand.ts` (artwork, also used by `pnpm brand`), tokens in `src/app/globals.css`.
 
-- `<i>word</i>`: Instrument Serif italic in cobalt. *"Practice **smarter**"*.
-- `<hl>word</hl>`: bold with a hand-drawn lilac underline that draws in on scroll. "From 1200 to **1500**".
-- `<b>word</b>`: bold, for key numbers ("**1460** estimated score").
+## 8. Cal the tutor
 
-At most **one emphasis per headline**. The brand tagline is the only exception: it pairs *planned* with **proven**. Never use emphasis in the test interface: questions and passages stay plain and exam-like.
+The glass orb from the brand kit: a cyan glass ball lit from below, two ink eyes, no cap. Moods: calm, happy, thinking, wow, focused, oops, love. It floats gently, blinks every few seconds and its eyes pop into a new mood. Loader: the eyes melt into the C and spin. Avatar sizes 96, 64, 40, 28, 20. Cal appears in empty states, the AI counselor, answer feedback and the loader. Never more than one Cal on a screen.
 
-## Spacing and layout
+## 9. Logo
 
-- 8px grid. Content max width **1200px**; side padding **24px** on mobile, **48px** on desktop (`section-inner`, `Container`).
-- Landing sections are **160px** apart on desktop and **96px** on mobile (`.section`), alternating `background` and `section-tint` instead of using lines.
-- Card padding: **32px** desktop, **20px** mobile. Bento grids: at most 3 cards per row, 24px gaps, one purpose per card.
-- Radius: **20px** large cards (`rounded-xl`, `rounded-[20px]`), **14px** cards (`rounded-lg`), **12px** buttons and inputs, **999px** pills.
-- Elevation: soft layered shadows in light mode (a tight one plus a large faint one); in dark mode, borders with a faint inner top highlight.
-- Tap targets are at least 44px.
+The Cal mark (a bold cyan C with two ink eyes) and the lowercase "caliber" wordmark in ink with a coral dot on the i. On dark backgrounds the wordmark is white and the C stays cyan. The favicon is the flat C on a cyan tile.
 
-### Landing section pattern
+## 10. Pages
 
-One idea per section: a pill label with a colored icon (`SectionPill`), a big headline on the left and a short paragraph on the right (`SectionHead`), one CTA, then a large product mockup or bento. Vary the composition every 2–3 sections: centered head + path, full-width mockup, two columns with Pip and a speech bubble, tilted mockup with floating cards, bento. Mockups are **real components with sample data** (`src/components/marketing/mockups.tsx`), never screenshots. **No invented statistics, testimonials or user counts.** Real figures need `site.config.ts › publicStats` thresholds.
+- **Landing.** Top bar with logo, three links, Sign in and a primary "Get started". Hero: a 48px headline ("Get into the right US college."), one line under it, two buttons, Cal floating beside a clean product card. Then three short feature rows (Find colleges, Plan every deadline, Prep for the SAT), one quote band and a footer. White, lots of air.
+- **Sign in.** A centered 400px panel: logo, title, Google and email options, demo link.
+- **Home.** Greeting, a "Next up" panel with the three most urgent steps, deadlines list, my-list summary, SAT snapshot.
+- **Lists (Colleges, Deadlines, Essays, Question bank).** Page header, a filter bar (search, two filters, "More filters"), then a row list inside one panel.
+- **Detail (college page).** Header with name and key facts as stats, then panels in a single column with a sticky side summary on wide screens.
+- **SAT practice and tests.** Focus mode: no sidebar, a slim top bar with timer and tools, the question in the center with Source Serif passages, answers as large rows.
 
-## Components
+## 11. Do and don't
 
-| Component | File | Notes |
-|---|---|---|
-| Button | `ui/button.tsx` | `default` (cobalt), `secondary` (outline), `ghost`, `accent` (coral, upgrade/pricing only), `destructive`, `link`. Hover lifts 2px, press scales 0.97. |
-| Card | `ui/card.tsx` | 14px radius; `interactive` lifts on hover. |
-| SpotlightCard | `motion/interactive-card.tsx` | Bento card with a cursor spotlight (desktop); `tilt` only on landing feature cards. |
-| Tabs | `ui/tabs.tsx` | Active pill slides between options (`layoutId`). |
-| PageHeader | `layout/page-header.tsx` | Title, one-line description, primary action on the right. |
-| EmptyState | `layout/empty-state.tsx` | Always an Pip pose, one sentence, one action. |
-| ConfirmDialog | `ui/confirm-dialog.tsx` | For destructive actions. |
-| Skeleton | `ui/skeleton.tsx` | Shimmer, never a spinner for content. |
-| SkillMap / TrendChart | `learning/` | Tiles shaded by mastery; line chart that draws in. |
-| Odometer | `motion/odometer.tsx` | Numbers roll up from 0 and to new values. |
-| Command palette | `layout/command-palette.tsx` | Ctrl/Cmd + K, glass. |
-| AppShell | `layout/app-shell.tsx` | Sidebar (collapses, remembered in a cookie); on phones and tablets a side menu from the ☰ button (slides in, links stagger in, swipe left to close). |
+Do: lead with the answer, use rows before cards, keep one primary button, align everything to one left edge, use Cal sparingly.
+Don't: gradients on surfaces, more than two font weights in one block, colored backgrounds for whole sections inside the app, badges on everything, icons without labels in the main menu, emoji.
 
-Glass (`.glass`) is only for the sticky top bars, the command palette and floating panels (calculator, reference sheet).
+## 12. Definition of done
 
-## Pip, the mascot
-
-`<Mascot pose="..." />` (`src/components/mascot/mascot.tsx`) is Pip, an original lilac highlighter with a cobalt cap: glossy barrel with a specular stripe and ambient occlusion, a white label band carrying the logo, a pocket clip, a chisel nib, small arms and a simple face (dark oval eyes with highlights, coral cheeks). Pip marks what matters and glows when you get it right (the `cheer` pose has a soft lilac halo). All shading is SVG gradients, no filters or raster images. Replace the artwork **inside that one file** without touching anything else.
-
-| Pose | Where |
-|---|---|
-| `wave` | hero, dashboard greeting, OG image |
-| `think` | AI tutor while answering ("Ask Pip"), loading, estimate empty state |
-| `cheer` | correct answer pop-in (drills), finished test celebration, final CTA |
-| `focus` | tilted, highlighting a line (study moments) |
-| `sleepy` | streak reminder when the streak has lapsed |
-| `point` | onboarding tips, study plan bubble, "start here" empty states |
-| `juggle` | holding many tools at once (hero variants, error page) |
-| `confused` | 404 page |
-
-Pip is personality, not decoration: use Pip in the hero, empty states, onboarding, the tutor, celebrations and reminders. **Never inside test questions.** Pip blinks, poses cross-fade, raised arms wave or bob, and reacts on hover in the hero.
-
-## Logo
-
-The mark is the **Rising S**: the S of Satify finishing as an upward stroke with an arrow tip (progress), in a cobalt squircle with a 28% corner radius and smoothed corners (`src/lib/brand-mark.ts`). Two renderings:
-
-- **Flat** (16–48px, `<BrandMark>`): solid squircle, the S in one color with slightly heavier strokes. Follows the theme.
-- **Gloss** (64px and up, `<BrandMarkGloss>`): gradient squircle with an inner glow, darker lower edge and rim light; the S is a soft 3D ribbon with a highlight and ambient occlusion. Brighter edges in dark mode.
-
-Wordmark: Geist 700, tracking −0.035em. Mark height = cap height (0.71em) × 1.3; gap 0.35em (`components/layout/logo.tsx`).
-
-Three concepts were drawn (Rising S, Steps, Bubble) and compared at 16/32/64/256px. **Rising S** won: it carries the name and the promise (it rises) and stays crisp from a 16px favicon to a 256px icon; Steps reads as a signal icon and Bubble turns into a plain dot at 16px.
-
-`pnpm brand` writes everything to `public/brand/` (plus `public/favicon.ico`): `logo(-dark).svg` and `logo-flat(-dark).svg`, `mark.svg` (theme-aware favicon), `mark-small(-dark).svg`, `mark-gloss(-dark).svg`, `favicon-16/32/48.png`, `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png`, `mark-1024.png`, `logo-email.png` and the 1200×630 `og.png`.
-
-## Motion
-
-Tokens in `src/lib/motion.ts`; use them everywhere:
-
-- `spring.soft` = visual duration 350ms, bounce 0.1: reveals, fills, sheets.
-- `spring.snappy` = 250ms, bounce 0.1: pills, sidebar, toggles, docked panels.
-- `spring.bouncy` = 400ms, bounce 0.35: **celebrations only**.
-- `ease.out` = [0.22, 1, 0.36, 1]; `fade` = 150ms (what reduced motion gets).
-- **Nothing takes longer than 400ms.** Springs are set by visual duration, not stiffness, so don't override `stiffness`/`damping`. The only exceptions are ambient loops (floating hero cards, mesh gradient, Pip's idle float), which stop with reduced motion.
-
-Rules:
-
-- Animate only **transform, opacity and filter**. No layout thrashing, no layout shift. Use `layout` / `layoutId` for size changes and shared elements.
-- Page transitions: a quick 180ms fade + 4px rise, no blur (a slow entrance makes every click feel slower). Sections reveal once on scroll (fade, rise, scale 0.98→1, staggered).
-- Hero: words rise in one by one (40ms), the emphasized word last, then its underline draws. Floating mini-cards bob on a 6s loop and drift slightly on scroll.
-- Answers: the selection fills from the click point. After "Check answer": the picked card turns green with a check that draws itself, or red with a cross that draws itself (the correct card turns green); a slim result strip springs in ("Correct · 0:42" / "Incorrect · Correct answer: B"); the neutral explanation card then expands. **No shaking, no red box.** In drills Pip pops in cheering on a correct answer.
-- Celebrations last at most 1 second, and never happen during a test. The test interface only animates selection, feedback and panels.
-- `useLiteMotion()` turns off tilt, spotlight, parallax, cursor-reactive gradients and heavy blur on small, touch or weak devices. `prefers-reduced-motion` keeps only short fades (Pip's idle loops stop too).
-
-## Product surfaces
-
-**Question page** (`components/test/`). Top bar: Exit (or "Back to bank") and title · centered timer · tools. Tool icons have hover/focus labels with their shortcut key; on phones they collapse into a **Tools** menu. The question sits in a card about 680px wide on the tinted background: a header row with the number, a "Section · Skill" chip, a difficulty chip with a colored dot (green/amber/red; practice only, never in practice tests), and Mark for review. Stem 1.0625em, line height 1.65, KaTeX at 1.08em; everything scales with the zoom control. Choices are full-width cards with A–D badges and a cross-out button each (Shift + letter). Typed answers get a large box, a live preview (fractions stacked) and the rules folded under "Answer format". Phones: bottom bar Back · navigator · Next with safe-area padding; the navigator is a bottom sheet (popover on desktop) with current / answered / unanswered / flagged tiles. **Question IDs never appear here**, only in the question bank.
-
-**Desmos** (`components/test/calculator.tsx`). Official graphing and scientific calculators, one instance per session. Desktop: docked panel (left by default, can be dragged to the right), resizable from its inner edge; the question reflows. Phones: full-height bottom sheet. See README › Desmos calculator for keys, terms and the security policy.
-
-**Reference sheet.** Our own line diagrams (stroke `foreground/70`, fill `primary-soft`, cobalt for the measured line, italic serif labels) beside each formula. Side panel on desktop, bottom sheet on phones.
-
-**Question bank** (`/question-bank`). Filters in the URL; section tabs, domain and skill chips, difficulty chips with counts, status chips, search and sort. Rows show ID (monospace, the only place students see it), skill, difficulty, a plain-text preview, my status and my last time. Table on desktop, cards on phones with the filters in a bottom sheet.
-
-**Charts** (`components/learning/analytics-charts.tsx`). Plain HTML/CSS. Correct and incorrect use `--chart-correct` / `--chart-incorrect` (validated against both surfaces; incorrect also gets a hatch). Magnitude uses one cobalt ramp. Every chart has a legend when it has two series, a hover tooltip and a screen-reader table. One axis per chart.
-
-**Navigation.** Desktop sidebar in three groups: Study (Home, Plan, Analytics, Mistakes, Vocabulary), Practice (Question bank, Drills, Mock tests, History), Account (Settings, Plan and payments, Official resources, Manage for owners); it collapses to icons. Phones: Home, Practice, Question bank, Tests, More, with a sliding pill. The demo notice is 32px and can be hidden for the session (`NEXT_PUBLIC_DEMO_BANNER`).
-
-**States.** Every data page has a loading skeleton (`PageSkeleton`), an error state with retry (`RouteError`) and an empty state (`EmptyState`, a Pip pose + one sentence + one action). Checked at 360/390/768/1440px in both themes with no horizontal scrolling.
-
-### Animated controls (`src/components/fx`)
-
-Copied from React Bits and themed with our tokens (they take colors as props, we pass `var(--…)`). Where they're used:
-
-| Control | Where |
-|---|---|
-| `FlipCard` | vocabulary flashcards (the "Show meaning" button still works for keyboard users) |
-| `CodeSlots` | the six-digit email sign-in code (one real input underneath, so paste, autofill and screen readers work) |
-| `LatticeLoader` | page loading skeletons and the AI tutor's "Thinking" state |
-| `RubberSegment` | the Reading and Writing / Math switch in the question bank |
-| `SquishSwitch` | notification toggles and the dark mode switch in Settings |
-| `BellToggle` | "Remind me to practise" in Settings (study reminders on every channel the student can receive) |
-| `GradientWaves` | a faint cobalt and lilac wave behind the landing hero (WebGL, loaded after the page, still for reduced motion) |
-
-## Micro-details
-
-- Keyboard shortcuts appear as key caps (`<kbd>`) in tooltips; Ctrl/Cmd + K opens the palette.
-- Theme: light / dark / system with a circular View Transitions reveal (200ms fade fallback); the favicon and theme-color follow the chosen theme.
-- Test-day countdown in the app top bar.
-- Microcopy: short and friendly, with consistent verbs ("Start test" → "Test started").
+Every screen passes: tokens only, AA contrast in both themes, one primary action, one left edge, works at 390px and 1440px, keyboard reachable, reduced motion respected, and nothing on it that a student would not miss if removed.

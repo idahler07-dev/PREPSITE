@@ -7,7 +7,7 @@
  * User-facing *text* (tagline, page copy) lives in /messages/en.json. Colors and
  * fonts are design tokens in src/app/globals.css (see DESIGN.md). This file
  * holds names, logo files, contact details and links. Regenerate the logo
- * files with `pnpm tsx scripts/make-brand.ts`.
+ * files with `pnpm brand`.
  */
 
 /** Your Telegram channel or group, from the environment so it can change without a code edit. */
@@ -20,11 +20,11 @@ function telegramHandle(url: string): string {
 
 export const siteConfig = {
   /** Brand name shown in the header, emails and page titles. */
-  name: "Satify",
+  name: "Caliber",
   /** Short name used by the installable app (PWA) and small screens. */
-  shortName: "Satify",
+  shortName: "Caliber",
   /** Legal name of the learning centre, used on legal pages and receipts. */
-  legalName: "Satify Learning Centre LLC",
+  legalName: "Caliber",
 
   logo: {
     /**
@@ -33,7 +33,7 @@ export const siteConfig = {
      * contains the name, set showName to false and use `light` / `dark`.
      */
     mark: "/brand/mark.svg",
-    markDark: "/brand/mark-small-dark.svg",
+    markDark: "/brand/mark-dark.svg",
     light: "/brand/logo.svg",
     dark: "/brand/logo-dark.svg",
     /** 1200×630 image for link previews (Telegram, Instagram, WhatsApp). */

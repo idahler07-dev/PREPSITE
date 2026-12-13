@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  *
  * Every page is built from the same few parts so widths, spacing and headings
  * line up everywhere:
- * - Container: the page column. Every page shares one 1080px column, so the
+ * - Container: the page column. Every page shares one 1120px column, so the
  *   page tabs and every page start at the same left edge. `narrow` keeps the
  *   blocks inside to 720px (forms, settings, editors, reading) without moving
  *   that edge; `wide` is kept as a name for list and dashboard pages.
@@ -32,7 +32,7 @@ export function Container({ children, className, size = "default" }: { children:
     <div
       data-layout="page"
       data-size={size}
-      className={cn("mx-auto w-full max-w-[1080px] space-y-8 px-4 pt-6 pb-16 sm:px-6 lg:space-y-10 lg:px-10 lg:pt-10", size === "narrow" && NARROW, className)}
+      className={cn("mx-auto w-full max-w-[1120px] space-y-6 px-4 pt-5 pb-12 sm:px-6 lg:space-y-10 lg:px-10 lg:pt-10 lg:pb-16", size === "narrow" && NARROW, className)}
     >
       {children}
     </div>
@@ -58,7 +58,7 @@ export function PageHeader({
   back?: { href: string; label: string };
 }) {
   return (
-    <header data-slot="page-header" className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+    <header data-slot="page-header" className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 lg:mb-8">
       <div className="min-w-0 flex-1 basis-[min(22rem,100%)] space-y-1.5">
         {back && (
           <Link
@@ -70,10 +70,11 @@ export function PageHeader({
           </Link>
         )}
         {eyebrow && <p className="text-sm font-medium text-muted-foreground">{eyebrow}</p>}
-        <h1 className="font-display text-[1.75rem] leading-tight font-bold tracking-tight text-balance lg:text-[2rem]">{title}</h1>
-        {description && <p className="max-w-[65ch] text-base text-muted-foreground">{description}</p>}
+        <h1 className="font-display text-[1.5rem] leading-tight font-bold tracking-[-0.025em] text-balance lg:text-[1.875rem]">{title}</h1>
+        {description && <p className="max-w-[65ch] text-[15px] text-muted-foreground lg:text-base">{description}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {/* Phones: actions take the full width under the title. Desktop: they sit on the right. */}
+      {actions && <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto max-sm:[&>*]:flex-1">{actions}</div>}
     </header>
   );
 }
@@ -99,7 +100,7 @@ export function Section({
     <section id={id} aria-labelledby={headingId} className={cn("scroll-mt-32 space-y-4", className)}>
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <div className="min-w-0 space-y-1">
-          <h2 id={headingId} className="text-lg font-semibold tracking-tight">
+          <h2 id={headingId} className="text-[17px] font-semibold tracking-tight lg:text-lg">
             {title}
           </h2>
           {description && <p className="max-w-[65ch] text-sm text-muted-foreground">{description}</p>}
@@ -116,7 +117,7 @@ export function Split({ children, aside, asideFirst = false, className }: { chil
   return (
     <div className={cn("grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10", className)}>
       <div className={cn("min-w-0 space-y-8 lg:space-y-10", asideFirst && "order-2 lg:order-1")}>{children}</div>
-      <aside className={cn("min-w-0 space-y-4 lg:sticky lg:top-32 lg:self-start", asideFirst && "order-1 lg:order-2")}>{aside}</aside>
+      <aside className={cn("min-w-0 space-y-4 lg:sticky lg:top-10 lg:self-start", asideFirst && "order-1 lg:order-2")}>{aside}</aside>
     </div>
   );
 }
@@ -174,7 +175,7 @@ export function PanelHeader({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-4 border-b bg-surface-2/60 px-5 py-5 sm:flex-row sm:items-center sm:justify-between", className)}>
+    <div className={cn("flex flex-col gap-4 border-b bg-surface-2/60 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-5", className)}>
       <div className="min-w-0 space-y-1">
         <h2 id={id} className="text-lg font-semibold tracking-tight">
           {title}
@@ -192,15 +193,15 @@ export function PanelHeader({
  */
 export function ViewTabs({ items, label, className }: { items: { href: string; label: ReactNode; active: boolean; icon?: ReactNode }[]; label: string; className?: string }) {
   return (
-    <nav aria-label={label} className={cn("grid auto-cols-fr grid-flow-col rounded-2xl bg-surface-2 p-1 sm:inline-grid", className)}>
+    <nav aria-label={label} className={cn("grid auto-cols-fr grid-flow-col rounded-[10px] bg-surface-2 p-[3px] sm:inline-grid", className)}>
       {items.map((it) => (
         <Link
           key={it.href}
           href={it.href}
           aria-current={it.active ? "page" : undefined}
           className={cn(
-            "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none",
-            it.active ? "bg-surface text-primary shadow-sm" : "text-muted-foreground hover:text-foreground",
+            "inline-flex h-9 items-center justify-center gap-2 rounded-[7px] px-4 text-sm font-semibold transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none",
+            it.active ? "bg-surface text-foreground shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(10_39_66/.06)]" : "text-muted-foreground hover:text-foreground",
           )}
         >
           {it.icon}

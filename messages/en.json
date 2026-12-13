@@ -163,7 +163,7 @@
       },
       "language": {
         "q": "Is everything in English?",
-        "a": "Yes. The real SAT is in English, and so is Satify: questions, explanations, study plans and messages."
+        "a": "Yes. The real SAT is in English, and so is Caliber: questions, explanations, study plans and messages."
       },
       "device": {
         "q": "Can I practice on my phone?",
@@ -2026,7 +2026,7 @@
     "reached": "Target reached!",
     "away": "{points} points to go",
     "shareTitle": "My estimated SAT score",
-    "shareFooter": "Estimated with satify. Not an official score.",
+    "shareFooter": "Estimated with Caliber. Not an official score.",
     "easierCap": "The easier Module 2 caps this section at about 600.",
     "rwShort": "R&W"
   },
@@ -2088,7 +2088,44 @@
         "title": "SAT prep",
         "body": "Practice by skill, take full practice tests and review your mistakes."
       }
-    ]
+    ],
+    "previewTitle": "Your applications",
+    "previewRows": [
+      {
+        "title": "Early Action list",
+        "meta": "6 colleges",
+        "status": "On track"
+      },
+      {
+        "title": "Personal statement",
+        "meta": "Draft 2 of 3",
+        "status": "In progress"
+      },
+      {
+        "title": "SAT practice test",
+        "meta": "Saturday",
+        "status": "Planned"
+      }
+    ],
+    "previewCal": "Next: finish your “Why this college” essay for your first choice.",
+    "previewNote": "Example of the app",
+    "stepsTitle": "How it works",
+    "steps": [
+      {
+        "title": "Build your list",
+        "body": "Pick reach, target and likely colleges that fit your goals and budget."
+      },
+      {
+        "title": "Follow your plan",
+        "body": "See what is due this week for every application and essay."
+      },
+      {
+        "title": "Raise your score",
+        "body": "Practice the SAT skills you miss most, a little every day."
+      }
+    ],
+    "ctaTitle": "Start your plan today.",
+    "ctaBody": "Free to start. Your list, deadlines and SAT plan in one account."
   },
   "adm": {
     "errors": {

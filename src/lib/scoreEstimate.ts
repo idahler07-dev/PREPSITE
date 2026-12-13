@@ -7,7 +7,7 @@
  * get the harder or the easier module 2, and the easier route caps the
  * section score. College Board scores with item response theory and does not
  * publish a raw-to-scaled table, so nobody outside it can convert raw counts
- * exactly. We use the same table as Satify's own practice tests
+ * exactly. We use the same table as Caliber's own practice tests
  * (`scoreAnchors` in src/config/mock-blueprint.ts):
  *
  *   share correct (both modules)   harder module 2   easier module 2

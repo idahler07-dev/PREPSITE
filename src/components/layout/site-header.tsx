@@ -25,11 +25,11 @@ export async function SiteHeader() {
     <ScrollHeader>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-action focus:px-3 focus:py-2 focus:text-action-foreground"
       >
         {c("skipToContent")}
       </a>
-      <div className="mx-auto flex h-full max-w-[1208px] items-center gap-2 px-4 sm:px-6">
+      <div className="mx-auto flex h-full max-w-[1160px] items-center gap-2 px-4 sm:px-6 lg:px-10">
         <MobileNav items={items} />
         <Logo href="/" />
         <nav className="ms-6 hidden items-center gap-1 md:flex" aria-label={t("mainNavigation")}>
