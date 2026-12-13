@@ -1,7 +1,7 @@
 "use client";
 
-import { type ReactNode } from "react";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { useEffect, useState, type ReactNode } from "react";
+import { m, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { fade, pageVariants } from "@/lib/motion";
 
@@ -13,18 +13,20 @@ const reducedVariants = {
 
 /**
  * Page transitions: each new route fades in with a 4px rise in 180ms; the
- * first page load shows at once. Enter only: an exit
- * animation needs the old router context frozen, and a frozen context can
- * catch a route mid-stream (its loading skeleton) and never show the page.
+ * first page load shows at once. Enter only, and with no AnimatePresence: an
+ * exit animation needs the old router context frozen, and holding the old page
+ * while the new one streams in could leave an action pressed early on the new
+ * page waiting forever ("Add to my list" stayed disabled in the e2e tests).
  */
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const reduce = useReducedMotion();
+  // No entrance on the first page load; every later route change remounts the wrapper and fades in.
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => setLoaded(true), []);
   return (
-    <AnimatePresence initial={false}>
-      <m.div key={pathname} variants={reduce ? reducedVariants : pageVariants} initial="initial" animate="enter" className="flex flex-1 flex-col">
-        {children}
-      </m.div>
-    </AnimatePresence>
+    <m.div key={pathname} variants={reduce ? reducedVariants : pageVariants} initial={loaded ? "initial" : false} animate="enter" className="flex flex-1 flex-col">
+      {children}
+    </m.div>
   );
 }
